@@ -38,6 +38,8 @@ button:focus-visible{outline:3px solid var(--lavd);outline-offset:2px}
 .seg button{flex:1;border:0;background:none;font:inherit;font-size:15px;color:var(--mute);border-radius:9px;min-height:38px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--lav);color:var(--ink);font-weight:600}
 button.btn{font:inherit;font-size:15px;border:0;border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer;background:var(--lav);color:var(--ink)}
+button.btn.dl{background:var(--mint);font-weight:600}
+button.btn:disabled{opacity:.6;cursor:progress}
 button.link{background:none;border:0;color:var(--lavd);font:inherit;font-size:14px;cursor:pointer;padding:4px 0;min-height:32px}
 .hero{display:grid;gap:16px}
 .status{border-radius:20px;padding:18px 20px;background:linear-gradient(135deg,var(--mint),var(--sky))}
@@ -99,8 +101,10 @@ footer{color:var(--mute);font-size:13px}
     <label>จ่ายเมื่อไร</label>
     <div class="seg" id="timing"><button type="button" data-v="end">สิ้นงวด</button><button type="button" data-v="begin">ต้นงวด</button></div>
     <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+      <button type="button" class="btn dl" id="dl1">⬇ ดาวน์โหลด Excel</button>
       <button type="button" class="btn" id="reset">ค่าตัวอย่าง</button>
     </div>
+    <p class="note dlmsg" role="status"></p>
   </form>
 
   <div class="hero">
@@ -129,7 +133,8 @@ footer{color:var(--mute);font-size:13px}
 
 <section class="band">
   <div class="card">
-    <h2>ตารางรับเงินรายงวด</h2>
+    <div class="form-h" style="justify-content:space-between;flex-wrap:wrap;margin-bottom:12px"><h2>ตารางรับเงินรายงวด</h2><button type="button" class="btn dl" id="dl2">⬇ ดาวน์โหลด Excel</button></div>
+    <p class="note dlmsg" role="status" style="margin:-4px 0 10px"></p>
     <div class="scroll"><table id="tbl"><thead><tr><th>งวด</th><th>วันที่</th><th>ดอกผล</th><th>เงินที่ถอน</th><th>ถอนพิเศษ</th><th>คงเหลือ</th></tr></thead><tbody></tbody></table></div>
     <p class="note">แถวสีม่วงคือเดือนแรกของแต่ละปี แถวสีพีชคืองวดที่เงินหมด</p>
   </div>
@@ -291,6 +296,55 @@ function draw() {
     tip.style.left = Math.min(Math.max(cx - tip.offsetWidth / 2, 0), W - tip.offsetWidth) + 'px'; tip.style.top = Math.max(cy - 44, 0) + 'px'; };
   svg.onpointerleave = () => { tip.style.display = 'none'; for (const s of ['#cur', '#dot']) svg.querySelector(s)?.setAttribute('opacity', 0); };
 }
+
+function loadXLSX() {
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  return new Promise((ok, bad) => { const s = document.createElement('script'); s.src = 'xlsx.mini.min.js';
+    s.onload = () => ok(window.XLSX); s.onerror = () => bad(new Error('load')); document.head.appendChild(s); });
+}
+async function exportXlsx(btn) {
+  const say = t => { for (const m of document.querySelectorAll('.dlmsg')) m.textContent = t; }; btn.disabled = true; say('กำลังสร้างไฟล์…');
+  try {
+    const X = await loadXLSX(); const wb = X.utils.book_new();
+    const day = d => (Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(1899, 11, 30)) / 864e5;
+    const M = '#,##0.00', I = '#,##0', Y = '0.0';
+    const sum = [['แผนถอนเงินหลังเกษียณ'], ['ประมาณการ ณ วันที่', day(new Date())], [],
+      ['ข้อมูลที่กรอก'], ['เงินรวมวันเกษียณ (บาท)', S.P], ['วันที่เกษียณ', day(R.rows[0].date)], ['อายุปัจจุบัน (ปี)', S.age],
+      ['ผลตอบแทนของแผน (%/ปี)', S.rate / 100], ['อัตราเงินเฟ้อ (%/ปี)', S.infl / 100], ['เงินที่นำออกต่องวด (ค่าเงินวันนี้)', S.W],
+      ['รับเงิน', S.freq === 'Monthly' ? 'รายเดือน' : 'รายปี'], ['จ่ายเมื่อไร', S.timing === 'begin' ? 'ต้นงวด' : 'สิ้นงวด'], [],
+      ['ผลลัพธ์'], [R.yrs >= 0 ? 'เวลาก่อนเกษียณ (ปี)' : 'เกษียณมาแล้ว (ปี)', Math.abs(R.yrs)], ['อายุเมื่อเกษียณ (ปี)', R.ageRet],
+      ['เงินงวดแรกที่นำออก (บาท)', R.first], ['จำนวนงวดที่จ่ายออก', R.n],
+      [R.depleted ? 'เงินหมดเมื่ออายุ (ปี)' : 'เงินยังไม่หมดภายใน', R.depleted ? R.ageOut : '100 ปี'],
+      ['เงินงวดสุดท้าย (บาท)', R.lastW], ['ผลประโยชน์รวม (บาท)', R.totalInt], ['จำนวนเงินรวมที่นำออก (บาท)', R.totalOut], [],
+      ['ผลลัพธ์เป็นการประมาณการ ไม่ใช่คำแนะนำการลงทุน']];
+    const ws1 = X.utils.aoa_to_sheet(sum);
+    const fm = { B2: 'd mmm yyyy', B5: I, B6: 'd mmm yyyy', B8: '0.00%', B9: '0.00%', B10: I, B15: Y, B16: Y, B17: M, B18: I, B19: Y, B20: M, B21: M, B22: M };
+    for (const k in fm) if (ws1[k] && ws1[k].t === 'n') ws1[k].z = fm[k];
+    ws1['!cols'] = [{ wch: 34 }, { wch: 18 }];
+    X.utils.book_append_sheet(wb, ws1, 'สรุป');
+    const head = ['งวด', 'วันที่', 'อายุ (ปี)', 'ดอกผล', 'เงินที่ถอน', 'ถอนพิเศษ', 'คงเหลือ'];
+    const rows = R.rows.map(r => [r.n, day(r.date), R.ageRet + r.n / R.ppy, r.int, r.w, r.extra, r.bal]);
+    const tot = ['รวม', '', '', R.totalInt, R.rows.reduce((s, r) => s + r.w, 0), R.rows.reduce((s, r) => s + r.extra, 0), ''];
+    const ws2 = X.utils.aoa_to_sheet([head, ...rows, tot]);
+    const fmts = ['0', 'd mmm yyyy', Y, M, M, M, M];
+    for (let i = 1; i <= rows.length + 1; i++) fmts.forEach((f, c) => { const a = X.utils.encode_cell({ r: i, c }); if (ws2[a] && ws2[a].t !== 's') ws2[a].z = f; });
+    ws2['!cols'] = [{ wch: 6 }, { wch: 13 }, { wch: 9 }, { wch: 14 }, { wch: 14 }, { wch: 12 }, { wch: 16 }];
+    ws2['!freeze'] = { xSplit: 0, ySplit: 1 };
+    X.utils.book_append_sheet(wb, ws2, 'ตารางรับเงิน');
+    const ex = S.exp.map(e => [e[0], num(e[1])]);
+    const ws3 = X.utils.aoa_to_sheet([['รายการ', 'บาทต่อเดือน'], ...ex, ['รวม', ex.reduce((s, e) => s + e[1], 0)]]);
+    for (let i = 1; i <= ex.length + 1; i++) { const a = 'B' + (i + 1); if (ws3[a]) ws3[a].z = I; }
+    ws3['!cols'] = [{ wch: 22 }, { wch: 14 }];
+    X.utils.book_append_sheet(wb, ws3, 'ค่าใช้จ่าย');
+    if (S.ext.length) { const ws4 = X.utils.aoa_to_sheet([['งวดที่', 'จำนวนเงิน (บาท)'], ...S.ext.map(e => [+e[0], num(e[1])])]);
+      ws4['!cols'] = [{ wch: 10 }, { wch: 16 }]; X.utils.book_append_sheet(wb, ws4, 'ถอนพิเศษ'); }
+    const t = new Date(), p = n => String(n).padStart(2, '0');
+    X.writeFile(wb, `แผนถอนเงิน-${t.getFullYear()}-${p(t.getMonth() + 1)}-${p(t.getDate())}.xlsx`, { compression: true });
+    say('ดาวน์โหลดไฟล์ Excel แล้ว ดูได้ในโฟลเดอร์ดาวน์โหลด');
+  } catch (e) { say('สร้างไฟล์ไม่สำเร็จ ลองใหม่อีกครั้ง หรือเปิดหน้านี้ในเบราว์เซอร์ปกติ'); }
+  btn.disabled = false;
+}
+for (const id of ['dl1', 'dl2']) $(id).onclick = e => exportXlsx(e.currentTarget);
 const ro = new ResizeObserver(draw); ro.observe(svg);
 fillForm(); run();
 }
