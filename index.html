@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แผนถอนเงินหลังเกษียณ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: อบอุ่น เรียบ อ่านง่ายสำหรับวัยเกษียณ ตัวเลขชัด
+   IDEA: สมุดบัญชีเงินฝาก — เงินก้อนที่ค่อย ๆ ถูกถอนออกทีละงวด
+   PICTURE: กราฟพื้นที่ยอดเงินคงเหลือตามอายุ พร้อมหมุดจุดที่เงินหมด
+   COLOUR and TYPE: พาสเทลมิ้นต์เป็นหลัก พีชเป็นตัวรอง ลาเวนเดอร์เน้น / Mitr หัวข้อ + Noto Sans Thai
+   LAYOUT: ฟอร์มคอลัมน์ซ้าย ผลลัพธ์ใหญ่ขวา; ใต้ลงมาเป็นค่าใช้จ่าย ถอนพิเศษ และตารางงวด */
+:root{color-scheme:light;--bg:#fdf6fb;--card:#ffffff;--ink:#2b2640;--mute:#6b6480;--mint:#c8f0dc;--mintd:#3a9a74;--peach:#ffdccb;--peachd:#d06a42;--lav:#e3d9ff;--lavd:#7a5fd0;--pink:#ffe0ee;--sky:#d6ecff;--butter:#fff8dc;--field:#fffdf3;--fieldline:#c9b8f5;--line:#ece4f3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(160deg,var(--pink) 0,var(--bg) 28%,var(--bg) 60%,var(--sky) 100%) fixed;background-color:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Mitr,"Noto Sans Thai",sans-serif;font-weight:500;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,4vw,40px)}h2{font-size:22px;margin-bottom:12px}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+header.band{padding-bottom:8px}header p{color:var(--mute);margin:6px 0 0}
+.grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:20px;align-items:start}
+.card{background:var(--card);border-radius:22px;padding:20px;border:1.5px solid var(--line);box-shadow:0 1px 0 var(--line),0 8px 24px -16px rgba(30,80,60,.25)}
+label{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:500;color:var(--ink);margin:14px 0 6px}label:first-child{margin-top:0}
+label::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--lavd)}
+.form-h{display:flex;align-items:center;gap:10px;margin:0 0 4px}
+.form-h h2{margin:0}
+.chip{font-size:13px;background:var(--butter);color:var(--ink);border:1.5px dashed var(--fieldline);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.hint{font-size:13px;color:var(--mute);margin:0 0 14px}
+input,select{width:100%;font:inherit;font-size:17px;font-weight:500;color:var(--ink);background:var(--field);border:2px solid var(--fieldline);border-radius:14px;padding:10px 12px;min-height:48px;box-shadow:inset 0 2px 0 rgba(120,90,200,.06);transition:border-color .15s,box-shadow .15s,background .15s}
+input:hover{border-color:var(--lavd)}
+input::placeholder{color:var(--mute);font-weight:400}
+input:focus,select:focus{outline:none;border-color:var(--lavd);background:var(--card);box-shadow:0 0 0 4px var(--lav)}
+button:focus-visible{outline:3px solid var(--lavd);outline-offset:2px}
+.unit{position:relative}.unit input{padding-right:52px}.unit span{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--mute);pointer-events:none}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.seg{display:flex;background:var(--field);border:2px solid var(--fieldline);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:none;font:inherit;font-size:15px;color:var(--mute);border-radius:9px;min-height:38px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--lav);color:var(--ink);font-weight:600}
+button.btn{font:inherit;font-size:15px;border:0;border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer;background:var(--lav);color:var(--ink)}
+button.link{background:none;border:0;color:var(--lavd);font:inherit;font-size:14px;cursor:pointer;padding:4px 0;min-height:32px}
+.hero{display:grid;gap:16px}
+.status{border-radius:20px;padding:18px 20px;background:linear-gradient(135deg,var(--mint),var(--sky))}
+.status.warn{background:linear-gradient(135deg,var(--peach),var(--pink))}
+.status .big{font-size:clamp(34px,6vw,52px)}
+.status p{margin:4px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-size:20px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--mute)}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px;white-space:nowrap;display:none;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.list{display:grid;gap:8px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) 130px 36px;gap:8px;align-items:center}
+.item button{width:36px;height:36px;border:0;border-radius:10px;background:var(--pink);color:var(--mute);cursor:pointer;font-size:18px}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.sum b{font-size:20px}
+.scroll{overflow:auto;max-height:520px;border-radius:12px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th{position:sticky;top:0;background:var(--lav);font-weight:600;text-align:right;padding:8px 10px;font-size:14px}
+td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+tr.yr td{background:var(--lav)}
+tr.end td{background:var(--peach)}
+footer{color:var(--mute);font-size:13px}
+@media(max-width:820px){.grid,.two{grid-template-columns:minmax(0,1fr)}.hero{order:-1}}
+@media(max-width:600px){table{font-size:13px}.item{grid-template-columns:minmax(0,1fr) 110px 36px}}
+@media(prefers-reduced-motion:no-preference){#area{transition:d .3s}}
+</style>
+</head>
+<body>
+<header class="band">
+  <h1>แผนถอนเงินหลังเกษียณ</h1>
+  <p>ใส่เงินก้อนวันเกษียณกับเงินที่จะถอนใช้ แล้วดูว่าเงินจะอยู่ได้ถึงอายุเท่าไร</p>
+</header>
+
+<main>
+<section class="band grid" style="padding-top:12px">
+  <form class="card" id="f" autocomplete="off" style="background:linear-gradient(180deg,var(--butter),var(--card) 140px)">
+    <div class="form-h"><h2>ข้อมูลของคุณ</h2><span class="chip">✎ กรอกได้</span></div>
+    <p class="hint">กรอกหรือแก้ตัวเลขในช่องกรอบม่วง ผลลัพธ์จะเปลี่ยนทันที</p>
+    <label for="P">เงินรวมวันเกษียณ</label>
+    <div class="unit"><input id="P" inputmode="numeric" data-money placeholder="เช่น 5,000,000"><span>บาท</span></div>
+    <div class="row2">
+      <div><label for="retire">วันที่เกษียณ</label><input id="retire" type="date"></div>
+      <div><label for="age">อายุปัจจุบัน</label><div class="unit"><input id="age" type="number" min="0" max="120" step="1"><span>ปี</span></div></div>
+    </div>
+    <div class="row2">
+      <div><label for="rate">ผลตอบแทน</label><div class="unit"><input id="rate" type="number" step="0.1"><span>%/ปี</span></div></div>
+      <div><label for="infl">เงินเฟ้อ</label><div class="unit"><input id="infl" type="number" step="0.1"><span>%/ปี</span></div></div>
+    </div>
+    <label for="W">เงินที่นำออกต่องวด (ค่าเงินวันนี้)</label>
+    <div class="unit"><input id="W" inputmode="numeric" data-money placeholder="เช่น 25,000"><span>บาท</span></div>
+    <button type="button" class="link" id="useExp">ใช้ยอดรวมค่าใช้จ่ายด้านล่าง</button>
+    <label>รับเงิน</label>
+    <div class="seg" id="freq"><button type="button" data-v="Monthly">รายเดือน</button><button type="button" data-v="Annually">รายปี</button></div>
+    <label>จ่ายเมื่อไร</label>
+    <div class="seg" id="timing"><button type="button" data-v="end">สิ้นงวด</button><button type="button" data-v="begin">ต้นงวด</button></div>
+    <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+      <button type="button" class="btn" id="reset">ค่าตัวอย่าง</button>
+    </div>
+  </form>
+
+  <div class="hero">
+    <div class="status" id="status"><span id="stLabel">เงินหมดเมื่ออายุ</span><div class="big" id="stBig">–</div><p id="stSub"></p></div>
+    <div class="card">
+      <div class="fig" id="fig"><svg id="chart" role="img" aria-label="กราฟยอดเงินคงเหลือตามอายุ"></svg><div class="tip" id="tip"></div></div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+  </div>
+</section>
+
+<section class="band two">
+  <div class="card">
+    <div class="form-h"><h2>ค่าใช้จ่ายต่อเดือน</h2><span class="chip">✎ กรอกได้</span></div>
+    <div class="list" id="exp"></div>
+    <button type="button" class="link" id="addExp">+ เพิ่มรายการ</button>
+    <div class="sum"><span>รวม</span><b id="expSum">0</b></div>
+  </div>
+  <div class="card">
+    <div class="form-h"><h2>ถอนเงินก้อนพิเศษ</h2><span class="chip">✎ กรอกได้</span></div>
+    <p class="note" style="margin:0 0 10px">เช่น ซ่อมบ้าน ท่องเที่ยว ระบุงวดที่ถอน (งวด 0 = วันเกษียณ)</p>
+    <div class="list" id="ext"></div>
+    <button type="button" class="link" id="addExt">+ เพิ่มการถอนพิเศษ</button>
+  </div>
+</section>
+
+<section class="band">
+  <div class="card">
+    <h2>ตารางรับเงินรายงวด</h2>
+    <div class="scroll"><table id="tbl"><thead><tr><th>งวด</th><th>วันที่</th><th>ดอกผล</th><th>เงินที่ถอน</th><th>ถอนพิเศษ</th><th>คงเหลือ</th></tr></thead><tbody></tbody></table></div>
+    <p class="note">แถวสีม่วงคือเดือนแรกของแต่ละปี แถวสีพีชคืองวดที่เงินหมด</p>
+  </div>
+</section>
+</main>
+<footer class="band">คำนวณตามสูตรจากไฟล์ Excel ของคุณ (Retirement Withdrawal Calculator) ผลลัพธ์เป็นการประมาณการ ไม่ใช่คำแนะนำการลงทุน</footer>
+
+<script>
+// แกนคำนวณ — ถอดจากสูตรใน retirement-withdrawal.xlsx (ชีต WithdrawalCalculator)
+const r2 = x => Math.sign(x) * Math.round((Math.abs(x) + Number.EPSILON) * 100) / 100;
+function edate(d, m) {
+  const y = d.getFullYear(), mo = d.getMonth() + m, day = d.getDate();
+  const last = new Date(y, mo + 1, 0).getDate();
+  return new Date(y, mo, Math.min(day, last));
+}
+function calcWithdrawal(o) {
+  const ppy = o.freq === 'Annually' ? 1 : 12;            // G9
+  const rper = o.rate / ppy;                              // G8 (cp = ppy)
+  const gper = o.infl / ppy;                              // G11
+  const type = o.timing === 'begin' ? 1 : 0;              // G10
+  const yrs = (o.retire - o.today) / 864e5 / 365;         // D15
+  const ageRet = o.age + yrs;                             // D16
+  const first = o.W * Math.pow(1 + o.infl, yrs);          // D17 = FV(inflation,D15,,-D9)
+  const ex = o.extras || {};
+  const rows = [];
+  let w0 = type ? first : 0, e0 = ex[0] || 0;
+  rows.push({ n: 0, date: o.retire, int: 0, w: w0, extra: e0, bal: o.P - w0 - e0 });
+  const MAX = o.maxPeriods || 1200;
+  let depleted = false;
+  for (let k = 1; k <= MAX; k++) {
+    const prev = rows[k - 1].bal;
+    if (prev <= 0) { depleted = true; break; }
+    const int = r2(prev * rper);
+    const w = Math.min(r2(prev + int), r2(first * Math.pow(1 + gper, type ? k : k - 1)));
+    const extra = ex[k] || 0;
+    rows.push({ n: k, date: edate(o.retire, ppy === 1 ? 12 * k : k), int, w, extra, bal: r2(prev - w - extra + int) });
+  }
+  if (!depleted && rows[rows.length - 1].bal <= 0) depleted = true;
+  const last = rows[rows.length - 1];
+  const n = last.n;                                       // D18
+  const totalInt = rows.reduce((s, r) => s + r.int, 0);  // D21
+  const totalOut = rows.reduce((s, r) => s + r.w + r.extra, 0); // D22
+  return { ppy, yrs, ageRet, first, rows, n, depleted,
+    ageOut: ageRet + n / ppy,                             // D19
+    lastW: last.w, totalInt, totalOut };                  // D20
+}
+
+
+{
+const $ = id => document.getElementById(id);
+const fmt = (x, d = 0) => (x ?? 0).toLocaleString('th-TH', { minimumFractionDigits: d, maximumFractionDigits: d });
+const num = s => +String(s).replace(/[^\d.\-]/g, '') || 0;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const thDate = d => d.toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric' });
+const thMonth = d => d.toLocaleDateString('th-TH', { year: '2-digit', month: 'short' });
+
+const DEF = { P: 5000000, retire: '2019-10-01', age: 60, rate: 4, infl: 3, W: 25000, freq: 'Monthly', timing: 'end',
+  exp: [['ค่าอาหาร', 6000], ['ค่าเดินทาง', 2000], ['ค่าท่องเที่ยว', 0], ['ค่าบริจาค', 0], ['ซื้อของเข้าบ้าน', 3000], ['Entertain', 0], ['ค่าบำรุงตัวเอง', 10000], ['เหมา', 4000]],
+  ext: [] };
+let S;
+try { S = JSON.parse(localStorage.getItem('rw-state')) } catch (e) {}
+if (!S || !S.exp) S = JSON.parse(JSON.stringify(DEF));
+const save = () => { try { localStorage.setItem('rw-state', JSON.stringify(S)) } catch (e) {} };
+
+function fillForm() {
+  $('P').value = fmt(S.P); $('W').value = fmt(S.W); $('retire').value = S.retire;
+  $('age').value = S.age; $('rate').value = S.rate; $('infl').value = S.infl;
+  for (const g of ['freq', 'timing']) for (const b of $(g).children) b.setAttribute('aria-pressed', b.dataset.v === S[g]);
+  renderLists();
+}
+function renderLists() {
+  $('exp').innerHTML = S.exp.map((e, i) => `<div class="item"><input aria-label="รายการ" placeholder="ชื่อรายการ" data-i="${i}" data-k="0" value="${esc(e[0])}"><input aria-label="บาทต่อเดือน" placeholder="บาท" inputmode="numeric" data-i="${i}" data-k="1" value="${fmt(e[1])}"><button type="button" data-del="${i}" aria-label="ลบ">×</button></div>`).join('');
+  $('ext').innerHTML = S.ext.length ? S.ext.map((e, i) => `<div class="item"><input aria-label="งวดที่" type="number" min="0" data-i="${i}" data-k="0" value="${esc(e[0])}" placeholder="งวดที่"><input aria-label="จำนวนเงิน" placeholder="บาท" inputmode="numeric" data-i="${i}" data-k="1" value="${fmt(e[1])}"><button type="button" data-del="${i}" aria-label="ลบ">×</button></div>`).join('')
+    : '<p class="note" style="margin:0">ยังไม่มีการถอนพิเศษ</p>';
+  sumExp();
+}
+const sumExp = () => $('expSum').textContent = fmt(S.exp.reduce((s, e) => s + num(e[1]), 0)) + ' บาท';
+
+function listHandlers(id, key, isNum0) {
+  const box = $(id);
+  box.addEventListener('input', e => { const t = e.target, i = +t.dataset.i, k = +t.dataset.k; if (isNaN(i)) return;
+    S[key][i][k] = k === 1 ? num(t.value) : (isNum0 ? Math.max(0, Math.round(num(t.value))) : t.value); if (key === 'exp') sumExp(); run(); });
+  box.addEventListener('change', e => { if (+e.target.dataset.k === 1) e.target.value = fmt(num(e.target.value)); });
+  box.addEventListener('click', e => { const d = e.target.dataset.del; if (d == null) return; S[key].splice(+d, 1); renderLists(); run(); });
+}
+listHandlers('exp', 'exp', false); listHandlers('ext', 'ext', true);
+$('addExp').onclick = () => { S.exp.push(['รายการใหม่', 0]); renderLists(); };
+$('addExt').onclick = () => { S.ext.push([12, 100000]); renderLists(); run(); };
+$('useExp').onclick = () => { S.W = S.exp.reduce((s, e) => s + num(e[1]), 0); $('W').value = fmt(S.W); run(); };
+$('reset').onclick = () => { S = JSON.parse(JSON.stringify(DEF)); fillForm(); run(); };
+
+$('f').addEventListener('input', e => { const t = e.target; if (!t.id) return;
+  S[t.id] = t.type === 'date' ? t.value : num(t.value); run(); });
+for (const el of document.querySelectorAll('[data-money]')) el.addEventListener('change', () => el.value = fmt(num(el.value)));
+for (const g of ['freq', 'timing']) $(g).addEventListener('click', e => { const v = e.target.dataset.v; if (!v) return; S[g] = v;
+  for (const b of $(g).children) b.setAttribute('aria-pressed', b.dataset.v === v); run(); });
+
+let R;
+function run() {
+  save();
+  const [y, m, d] = (S.retire || '2019-10-01').split('-').map(Number);
+  const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const extras = {}; for (const [n, a] of S.ext) extras[n] = (extras[n] || 0) + num(a);
+  R = calcWithdrawal({ P: S.P, retire: new Date(y, m - 1, d), today, rate: S.rate / 100, infl: S.infl / 100, W: S.W, freq: S.freq, timing: S.timing, age: S.age, extras });
+  const unit = R.ppy === 12 ? 'เดือน' : 'ปี';
+  const st = $('status');
+  if (R.depleted) {
+    const yrsLast = R.n / R.ppy;
+    $('stLabel').textContent = 'เงินหมดเมื่ออายุ'; $('stBig').textContent = fmt(R.ageOut, 1) + ' ปี';
+    $('stSub').textContent = `ถอนได้ ${fmt(R.n)} งวด (ประมาณ ${fmt(yrsLast, 1)} ปีหลังเกษียณ)`;
+    st.classList.toggle('warn', R.ageOut < 85);
+  } else {
+    $('stLabel').textContent = 'เงินยังไม่หมด'; $('stBig').textContent = 'เกิน 100 ปี';
+    $('stSub').textContent = `หลัง ${fmt(R.n)} งวด ยังเหลือ ${fmt(R.rows.at(-1).bal)} บาท`; st.classList.remove('warn');
+  }
+  const k = [
+    ['อายุเมื่อเกษียณ', fmt(R.ageRet, 1) + ' ปี'],
+    [R.yrs >= 0 ? 'เวลาก่อนเกษียณ' : 'เกษียณมาแล้ว', fmt(Math.abs(R.yrs), 1) + ' ปี'],
+    ['เงินงวดแรกที่นำออก', fmt(R.first) + ' บาท'],
+    ['เงินงวดสุดท้าย', fmt(R.lastW) + ' บาท'],
+    ['ผลประโยชน์รวม', fmt(R.totalInt) + ' บาท'],
+    ['จำนวนเงินรวมที่นำออก', fmt(R.totalOut) + ' บาท'],
+  ];
+  $('kpis').innerHTML = k.map(([a, b]) => b ? `<div class="kpi"><b>${b}</b><span>${a}</span></div>` : `<div class="kpi"><b>&nbsp;</b><span>${a}</span></div>`).join('');
+  draw(); table(unit);
+}
+
+function table() {
+  const last = R.rows.length - 1;
+  $('tbl').tBodies[0].innerHTML = R.rows.map((r, i) =>
+    `<tr class="${R.depleted && i === last ? 'end' : (R.ppy === 12 && r.n > 0 && r.date.getMonth() === 0 ? 'yr' : '')}"><td>${r.n}</td><td>${thDate(r.date)}</td><td>${fmt(r.int, 2)}</td><td>${fmt(r.w, 2)}</td><td>${r.extra ? fmt(r.extra, 2) : ''}</td><td>${fmt(r.bal, 2)}</td></tr>`).join('');
+}
+
+const svg = $('chart'), tip = $('tip');
+function draw() {
+  if (!R) return;
+  const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
+  const sm = W < 520, L = sm ? 44 : 64, Rp = 16, T = 16, B = 30;
+  const rows = R.rows, maxB = Math.max(...rows.map(r => r.bal), 1);
+  const ages = rows.map(r => R.ageRet + r.n / R.ppy);
+  const a0 = ages[0], a1 = Math.max(ages.at(-1), a0 + 1);
+  const x = a => L + (a - a0) / (a1 - a0) * (W - L - Rp), yv = v => T + (1 - Math.max(v, 0) / maxB) * (H - T - B);
+  const pts = rows.map((r, i) => `${x(ages[i]).toFixed(1)},${yv(r.bal).toFixed(1)}`);
+  const area = `M${x(a0)},${yv(0)}L${pts.join('L')}L${x(ages.at(-1))},${yv(0)}Z`;
+  const step = maxB > 4e6 ? 1e6 : maxB > 1.5e6 ? 5e5 : maxB > 4e5 ? 1e5 : 5e4;
+  let g = '';
+  for (let v = 0; v <= maxB; v += step) g += `<line x1="${L}" x2="${W - Rp}" y1="${yv(v)}" y2="${yv(v)}" stroke="var(--line)"/><text x="${L - 8}" y="${yv(v) + 4}" text-anchor="end" font-size="12" fill="var(--mute)">${v >= 1e6 ? fmt(v / 1e6, v % 1e6 ? 1 : 0) + ' ล.' : fmt(v / 1e3) + 'K'}</text>`;
+  const span = a1 - a0, ast = span > 30 ? 10 : span > 12 ? 5 : span > 5 ? 2 : 1;
+  for (let a = Math.ceil(a0 / ast) * ast; a <= a1; a += ast) g += `<text x="${x(a)}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--mute)">${sm ? a : 'อายุ ' + a}</text>`;
+  let pin = '';
+  if (R.depleted) { const px = x(R.ageOut); pin = `<line x1="${px}" x2="${px}" y1="${T}" y2="${yv(0)}" stroke="var(--peachd)" stroke-dasharray="4 4"/><circle cx="${px}" cy="${yv(0)}" r="6" fill="var(--peachd)"/>`; }
+  svg.innerHTML = `<defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--lavd)" stop-opacity=".45"/><stop offset="1" stop-color="var(--pink)" stop-opacity=".3"/></linearGradient></defs>${g}<path id="area" d="${area}" fill="url(#gr)"/><polyline points="${pts.join(' ')}" fill="none" stroke="var(--lavd)" stroke-width="2.5" stroke-linejoin="round"/>${pin}<line id="cur" y1="${T}" y2="${yv(0)}" stroke="var(--mintd)" opacity="0"/><circle id="dot" r="5" fill="var(--mintd)" opacity="0"/>`;
+  svg.onpointermove = e => { const rc = svg.getBoundingClientRect(), mx = e.clientX - rc.left;
+    const a = a0 + (mx - L) / (W - L - Rp) * (a1 - a0); let i = Math.round((a - a0) * R.ppy); i = Math.max(0, Math.min(rows.length - 1, i));
+    const r = rows[i], cx = x(ages[i]), cy = yv(r.bal);
+    svg.querySelector('#cur').setAttribute('x1', cx); svg.querySelector('#cur').setAttribute('x2', cx); svg.querySelector('#cur').setAttribute('opacity', 1);
+    const dt = svg.querySelector('#dot'); dt.setAttribute('cx', cx); dt.setAttribute('cy', cy); dt.setAttribute('opacity', 1);
+    tip.style.display = 'block'; tip.textContent = `${thMonth(r.date)} · อายุ ${fmt(ages[i], 1)} · คงเหลือ ${fmt(r.bal)} บาท`;
+    tip.style.left = Math.min(Math.max(cx - tip.offsetWidth / 2, 0), W - tip.offsetWidth) + 'px'; tip.style.top = Math.max(cy - 44, 0) + 'px'; };
+  svg.onpointerleave = () => { tip.style.display = 'none'; for (const s of ['#cur', '#dot']) svg.querySelector(s)?.setAttribute('opacity', 0); };
+}
+const ro = new ResizeObserver(draw); ro.observe(svg);
+fillForm(); run();
+}
+</script>
+</body>
+</html>
