@@ -299,49 +299,120 @@ function draw() {
 
 function loadXLSX() {
   if (window.XLSX) return Promise.resolve(window.XLSX);
-  return new Promise((ok, bad) => { const s = document.createElement('script'); s.src = 'xlsx.mini.min.js';
+  return new Promise((ok, bad) => { const s = document.createElement('script'); s.src = 'xlsx-style.min.js';
     s.onload = () => ok(window.XLSX); s.onerror = () => bad(new Error('load')); document.head.appendChild(s); });
+}
+const XC = { lav: 'E3D9FF', lavd: '6A4FC4', mint: 'D4F3E3', mintd: '2E7D5B', peach: 'FFDCCB', peachd: 'A8461F', pink: 'FFEAF3',
+  butter: 'FFF8DC', band: 'F7F3FF', line: 'D9CEF2', ink: '2B2640', mute: '6B6480', white: 'FFFFFF' };
+const XF = 'Tahoma';
+function xs(o = {}) {
+  const ln = { style: 'thin', color: { rgb: XC.line } };
+  return { font: { name: XF, sz: o.sz || 11, bold: !!o.b, italic: !!o.i, color: { rgb: o.c || XC.ink } },
+    fill: o.f ? { patternType: 'solid', fgColor: { rgb: o.f } } : undefined,
+    alignment: { horizontal: o.h || 'left', vertical: 'center', wrapText: !!o.w, indent: o.ind || 0 },
+    border: o.bd === false ? {} : { top: o.tb ? { style: 'medium', color: { rgb: XC.lavd } } : ln, bottom: ln, left: ln, right: ln },
+    numFmt: o.nf };
+}
+function put(X, ws, r, c, v, s) { const a = X.utils.encode_cell({ r, c }); ws[a] = v == null || v === '' ? { t: 's', v: '', s } : { t: typeof v === 'number' ? 'n' : 's', v, s }; }
+function sheetOf(X, nr, nc) { const ws = {}; ws['!ref'] = X.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: nr - 1, c: nc - 1 } }); ws['!merges'] = []; ws['!rows'] = []; return ws; }
+function title(X, ws, text, sub, nc) {
+  put(X, ws, 0, 0, text, xs({ sz: 18, b: true, c: XC.lavd, f: XC.pink, bd: false, ind: 1 }));
+  put(X, ws, 1, 0, sub, xs({ sz: 10, i: true, c: XC.mute, f: XC.pink, bd: false, ind: 1 }));
+  for (let c = 1; c < nc; c++) { put(X, ws, 0, c, '', xs({ f: XC.pink, bd: false })); put(X, ws, 1, c, '', xs({ f: XC.pink, bd: false })); }
+  ws['!merges'].push({ s: { r: 0, c: 0 }, e: { r: 0, c: nc - 1 } }, { s: { r: 1, c: 0 }, e: { r: 1, c: nc - 1 } });
+  ws['!rows'][0] = { hpt: 34 }; ws['!rows'][1] = { hpt: 20 }; ws['!rows'][2] = { hpt: 8 };
 }
 async function exportXlsx(btn) {
   const say = t => { for (const m of document.querySelectorAll('.dlmsg')) m.textContent = t; }; btn.disabled = true; say('กำลังสร้างไฟล์…');
   try {
     const X = await loadXLSX(); const wb = X.utils.book_new();
     const day = d => (Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(1899, 11, 30)) / 864e5;
-    const M = '#,##0.00', I = '#,##0', Y = '0.0';
-    const sum = [['แผนถอนเงินหลังเกษียณ'], ['ประมาณการ ณ วันที่', day(new Date())], [],
-      ['ข้อมูลที่กรอก'], ['เงินรวมวันเกษียณ (บาท)', S.P], ['วันที่เกษียณ', day(R.rows[0].date)], ['อายุปัจจุบัน (ปี)', S.age],
-      ['ผลตอบแทนของแผน (%/ปี)', S.rate / 100], ['อัตราเงินเฟ้อ (%/ปี)', S.infl / 100], ['เงินที่นำออกต่องวด (ค่าเงินวันนี้)', S.W],
-      ['รับเงิน', S.freq === 'Monthly' ? 'รายเดือน' : 'รายปี'], ['จ่ายเมื่อไร', S.timing === 'begin' ? 'ต้นงวด' : 'สิ้นงวด'], [],
-      ['ผลลัพธ์'], [R.yrs >= 0 ? 'เวลาก่อนเกษียณ (ปี)' : 'เกษียณมาแล้ว (ปี)', Math.abs(R.yrs)], ['อายุเมื่อเกษียณ (ปี)', R.ageRet],
-      ['เงินงวดแรกที่นำออก (บาท)', R.first], ['จำนวนงวดที่จ่ายออก', R.n],
-      [R.depleted ? 'เงินหมดเมื่ออายุ (ปี)' : 'เงินยังไม่หมดภายใน', R.depleted ? R.ageOut : '100 ปี'],
-      ['เงินงวดสุดท้าย (บาท)', R.lastW], ['ผลประโยชน์รวม (บาท)', R.totalInt], ['จำนวนเงินรวมที่นำออก (บาท)', R.totalOut], [],
-      ['ผลลัพธ์เป็นการประมาณการ ไม่ใช่คำแนะนำการลงทุน']];
-    const ws1 = X.utils.aoa_to_sheet(sum);
-    const fm = { B2: 'd mmm yyyy', B5: I, B6: 'd mmm yyyy', B8: '0.00%', B9: '0.00%', B10: I, B15: Y, B16: Y, B17: M, B18: I, B19: Y, B20: M, B21: M, B22: M };
-    for (const k in fm) if (ws1[k] && ws1[k].t === 'n') ws1[k].z = fm[k];
-    ws1['!cols'] = [{ wch: 34 }, { wch: 18 }];
+    const M = '#,##0.00', I = '#,##0', Y = '0.0', D = '[$-107041E]d mmm yyyy', P = '0.00%';
+    const today = thDate(new Date()), freqT = S.freq === 'Monthly' ? 'รายเดือน' : 'รายปี', timT = S.timing === 'begin' ? 'ต้นงวด' : 'สิ้นงวด';
+    const sub = `ประมาณการ ณ วันที่ ${today}  ·  รับเงิน${freqT} ${timT}`;
+
+    // ---- สรุป ----
+    const ws1 = sheetOf(X, 30, 3); title(X, ws1, 'แผนถอนเงินหลังเกษียณ', sub, 3);
+    let r = 3;
+    const sec = (t, f) => { put(X, ws1, r, 0, t, xs({ b: true, sz: 12, f, c: XC.ink, ind: 1 })); put(X, ws1, r, 1, '', xs({ f })); put(X, ws1, r, 2, '', xs({ f }));
+      ws1['!merges'].push({ s: { r, c: 0 }, e: { r, c: 2 } }); ws1['!rows'][r] = { hpt: 24 }; r++; };
+    const line = (lab, v, unit, nf, o = {}) => { put(X, ws1, r, 0, lab, xs({ ind: 1, f: o.f, b: o.b, sz: o.sz }));
+      put(X, ws1, r, 1, v, xs({ h: 'right', nf, f: o.vf || o.f, b: o.b || o.vb, sz: o.sz, c: o.c }));
+      put(X, ws1, r, 2, unit, xs({ c: XC.mute, f: o.f, sz: o.sz ? 11 : 10 })); ws1['!rows'][r] = { hpt: o.sz ? 28 : 20 }; r++; };
+    sec('ข้อมูลที่กรอก', XC.lav);
+    line('เงินรวมวันเกษียณ', S.P, 'บาท', I, { vf: XC.butter });
+    line('วันที่เกษียณ', day(R.rows[0].date), '', D, { vf: XC.butter });
+    line('อายุปัจจุบัน', S.age, 'ปี', '0', { vf: XC.butter });
+    line('ผลตอบแทนของแผน', S.rate / 100, 'ต่อปี', P, { vf: XC.butter });
+    line('อัตราเงินเฟ้อ', S.infl / 100, 'ต่อปี', P, { vf: XC.butter });
+    line('เงินที่นำออกต่องวด (ค่าเงินวันนี้)', S.W, 'บาท', I, { vf: XC.butter });
+    line('รับเงิน', `${freqT} · จ่าย${timT}`, '', undefined, { vf: XC.butter });
+    r++;
+    sec('ผลลัพธ์', XC.mint);
+    if (R.depleted) line('เงินหมดเมื่ออายุ', R.ageOut, 'ปี', Y, { f: XC.peach, b: true, sz: 14, c: XC.peachd });
+    else line('เงินยังไม่หมดภายใน', '100 ปี', '', undefined, { f: XC.mint, b: true, sz: 14, c: XC.mintd });
+    line(R.yrs >= 0 ? 'เวลาก่อนเกษียณ' : 'เกษียณมาแล้ว', Math.abs(R.yrs), 'ปี', Y);
+    line('อายุเมื่อเกษียณ', R.ageRet, 'ปี', Y);
+    line('จำนวนงวดที่จ่ายออก', R.n, 'งวด', I);
+    line('เงินงวดแรกที่นำออก', R.first, 'บาท', M, { vb: true });
+    line('เงินงวดสุดท้าย', R.lastW, 'บาท', M);
+    line('ผลประโยชน์รวม (ดอกผล)', R.totalInt, 'บาท', M, { vb: true, c: XC.mintd });
+    line('จำนวนเงินรวมที่นำออก', R.totalOut, 'บาท', M, { vb: true });
+    r++;
+    put(X, ws1, r, 0, 'ผลลัพธ์เป็นการประมาณการ ไม่ใช่คำแนะนำการลงทุน  ·  ช่องสีครีมคือข้อมูลที่กรอก', xs({ i: true, sz: 9, c: XC.mute, bd: false }));
+    ws1['!merges'].push({ s: { r, c: 0 }, e: { r, c: 2 } });
+    ws1['!ref'] = X.utils.encode_range({ s: { r: 0, c: 0 }, e: { r, c: 2 } });
+    ws1['!cols'] = [{ wch: 36 }, { wch: 20 }, { wch: 8 }];
+    ws1['!margins'] = { left: 0.5, right: 0.5, top: 0.5, bottom: 0.5, header: 0.3, footer: 0.3 };
     X.utils.book_append_sheet(wb, ws1, 'สรุป');
+
+    // ---- ตารางรับเงิน ----
     const head = ['งวด', 'วันที่', 'อายุ (ปี)', 'ดอกผล', 'เงินที่ถอน', 'ถอนพิเศษ', 'คงเหลือ'];
-    const rows = R.rows.map(r => [r.n, day(r.date), R.ageRet + r.n / R.ppy, r.int, r.w, r.extra, r.bal]);
-    const tot = ['รวม', '', '', R.totalInt, R.rows.reduce((s, r) => s + r.w, 0), R.rows.reduce((s, r) => s + r.extra, 0), ''];
-    const ws2 = X.utils.aoa_to_sheet([head, ...rows, tot]);
-    const fmts = ['0', 'd mmm yyyy', Y, M, M, M, M];
-    for (let i = 1; i <= rows.length + 1; i++) fmts.forEach((f, c) => { const a = X.utils.encode_cell({ r: i, c }); if (ws2[a] && ws2[a].t !== 's') ws2[a].z = f; });
-    ws2['!cols'] = [{ wch: 6 }, { wch: 13 }, { wch: 9 }, { wch: 14 }, { wch: 14 }, { wch: 12 }, { wch: 16 }];
-    ws2['!freeze'] = { xSplit: 0, ySplit: 1 };
+    const nf = ['0', D, Y, M, M, M, M], NC = head.length, H0 = 3;
+    const ws2 = sheetOf(X, R.rows.length + H0 + 2, NC);
+    title(X, ws2, 'ตารางรับเงินรายงวด', `เงินตั้งต้น ${fmt(S.P)} บาท  ·  ${sub}`, NC);
+    head.forEach((t, c) => put(X, ws2, H0, c, t, xs({ b: true, f: XC.lav, h: 'center', w: true })));
+    ws2['!rows'][H0] = { hpt: 26 };
+    const y0 = R.rows[0].date.getFullYear(), last = R.rows.length - 1;
+    R.rows.forEach((row, i) => {
+      const rr = H0 + 1 + i, endRow = R.depleted && i === last;
+      const f = endRow ? XC.peach : ((R.ppy === 12 ? row.date.getFullYear() - y0 : i) % 2 ? XC.band : XC.white);
+      const vals = [row.n, day(row.date), R.ageRet + row.n / R.ppy, row.int, row.w, row.extra || null, row.bal];
+      vals.forEach((v, c) => put(X, ws2, rr, c, v, xs({ f, h: c === 1 ? 'left' : 'right', nf: nf[c], b: c === 6 || endRow, c: c === 3 ? XC.mintd : (c === 5 && v ? XC.peachd : XC.ink) })));
+    });
+    const tr = H0 + 1 + R.rows.length;
+    ['รวม', '', '', R.totalInt, R.rows.reduce((s, x) => s + x.w, 0), R.rows.reduce((s, x) => s + x.extra, 0), ''].forEach((v, c) =>
+      put(X, ws2, tr, c, v, xs({ b: true, f: XC.mint, h: c === 0 ? 'center' : 'right', nf: M, tb: true })));
+    ws2['!rows'][tr] = { hpt: 24 };
+    ws2['!cols'] = [{ wch: 6 }, { wch: 13 }, { wch: 8 }, { wch: 13 }, { wch: 13 }, { wch: 12 }, { wch: 15 }];
+    ws2['!margins'] = { left: 0.4, right: 0.4, top: 0.5, bottom: 0.5, header: 0.3, footer: 0.3 };
+    ws2['!autofilter'] = { ref: X.utils.encode_range({ s: { r: H0, c: 0 }, e: { r: tr - 1, c: NC - 1 } }) };
     X.utils.book_append_sheet(wb, ws2, 'ตารางรับเงิน');
+
+    // ---- ค่าใช้จ่าย ----
     const ex = S.exp.map(e => [e[0], num(e[1])]);
-    const ws3 = X.utils.aoa_to_sheet([['รายการ', 'บาทต่อเดือน'], ...ex, ['รวม', ex.reduce((s, e) => s + e[1], 0)]]);
-    for (let i = 1; i <= ex.length + 1; i++) { const a = 'B' + (i + 1); if (ws3[a]) ws3[a].z = I; }
-    ws3['!cols'] = [{ wch: 22 }, { wch: 14 }];
+    const ws3 = sheetOf(X, ex.length + 5, 2); title(X, ws3, 'ค่าใช้จ่ายต่อเดือน', `ประมาณการ ณ วันที่ ${today}`, 2);
+    put(X, ws3, 3, 0, 'รายการ', xs({ b: true, f: XC.lav, ind: 1 })); put(X, ws3, 3, 1, 'บาทต่อเดือน', xs({ b: true, f: XC.lav, h: 'center' }));
+    ex.forEach((e, i) => { const f = i % 2 ? XC.band : XC.white; put(X, ws3, 4 + i, 0, e[0], xs({ f, ind: 1 })); put(X, ws3, 4 + i, 1, e[1], xs({ f, h: 'right', nf: I, c: e[1] ? XC.ink : XC.mute })); });
+    const t3 = 4 + ex.length;
+    put(X, ws3, t3, 0, 'รวม', xs({ b: true, f: XC.mint, ind: 1, tb: true })); put(X, ws3, t3, 1, ex.reduce((s, e) => s + e[1], 0), xs({ b: true, f: XC.mint, h: 'right', nf: I, tb: true }));
+    ws3['!rows'][3] = { hpt: 24 }; ws3['!rows'][t3] = { hpt: 24 };
+    ws3['!cols'] = [{ wch: 26 }, { wch: 16 }];
     X.utils.book_append_sheet(wb, ws3, 'ค่าใช้จ่าย');
-    if (S.ext.length) { const ws4 = X.utils.aoa_to_sheet([['งวดที่', 'จำนวนเงิน (บาท)'], ...S.ext.map(e => [+e[0], num(e[1])])]);
-      ws4['!cols'] = [{ wch: 10 }, { wch: 16 }]; X.utils.book_append_sheet(wb, ws4, 'ถอนพิเศษ'); }
+
+    // ---- ถอนพิเศษ ----
+    if (S.ext.length) {
+      const ws4 = sheetOf(X, S.ext.length + 4, 2); title(X, ws4, 'ถอนเงินก้อนพิเศษ', 'งวด 0 = วันเกษียณ', 2);
+      put(X, ws4, 3, 0, 'งวดที่', xs({ b: true, f: XC.lav, h: 'center' })); put(X, ws4, 3, 1, 'จำนวนเงิน (บาท)', xs({ b: true, f: XC.lav, h: 'center' }));
+      S.ext.forEach((e, i) => { const f = i % 2 ? XC.band : XC.white; put(X, ws4, 4 + i, 0, +e[0], xs({ f, h: 'center' })); put(X, ws4, 4 + i, 1, num(e[1]), xs({ f, h: 'right', nf: I })); });
+      ws4['!rows'][3] = { hpt: 24 }; ws4['!cols'] = [{ wch: 18 }, { wch: 18 }];
+      X.utils.book_append_sheet(wb, ws4, 'ถอนพิเศษ');
+    }
+    wb.Props = { Title: 'แผนถอนเงินหลังเกษียณ' };
     const t = new Date(), p = n => String(n).padStart(2, '0');
     X.writeFile(wb, `แผนถอนเงิน-${t.getFullYear()}-${p(t.getMonth() + 1)}-${p(t.getDate())}.xlsx`, { compression: true });
     say('ดาวน์โหลดไฟล์ Excel แล้ว ดูได้ในโฟลเดอร์ดาวน์โหลด');
-  } catch (e) { say('สร้างไฟล์ไม่สำเร็จ ลองใหม่อีกครั้ง หรือเปิดหน้านี้ในเบราว์เซอร์ปกติ'); }
+  } catch (e) { console.error(e); say('สร้างไฟล์ไม่สำเร็จ ลองใหม่อีกครั้ง หรือเปิดหน้านี้ในเบราว์เซอร์ปกติ'); }
   btn.disabled = false;
 }
 for (const id of ['dl1', 'dl2']) $(id).onclick = e => exportXlsx(e.currentTarget);
