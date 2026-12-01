@@ -1,4 +1,4 @@
-# RetirementWithdrawal — แผนถอนเงินหลังเกษียณ
+# Retirement Withdrawal by ML.Kawin — แผนถอนเงินหลังเกษียณ
 
 เครื่องคิดเลขวางแผนถอนเงินใช้หลังเกษียณ (ภาษาไทย) ทำจากสูตรในไฟล์ Excel *Retirement Withdrawal Calculator*
 
@@ -8,7 +8,7 @@
 - ใส่การถอนเงินก้อนพิเศษได้
 - กราฟยอดคงเหลือ และตารางรับเงินครบทุกงวด
 
-เป็นไฟล์ `index.html` ไฟล์เดียว เปิดในเบราว์เซอร์ได้เลย หรือเปิดผ่าน GitHub Pages
+เปิดใช้งาน: https://peteuraipong.github.io/Retirement-Withdrawal-By-ML.Kawin/
 
 > ผลลัพธ์เป็นการประมาณการ ไม่ใช่คำแนะนำการลงทุน
 
@@ -17,4 +17,4 @@
 กดปุ่ม "ดาวน์โหลด Excel" เพื่อโหลดไฟล์ประมาณการ (.xlsx) ที่จัดรูปแบบไว้แล้ว (สีพาสเทล เส้นตาราง วันที่แบบไทย พอดีหน้า A4)
 มีชีต สรุป, ตารางรับเงิน, ค่าใช้จ่าย และ ถอนพิเศษ (ถ้ามี)
 
-ใช้ไลบรารี [xlsx-js-style](https://github.com/gitbrent/xlsx-js-style) 1.2.0 (`xlsx-style.min.js`, Apache-2.0 — ดู `LICENSE-xlsx-js-style`) ที่เก็บไว้ใน repo นี้
+ใช้ไลบรารี [xlsx-js-style](https://github.com/gitbrent/xlsx-js-style) 1.2.0 (`xlsx-style.min.js`, Apache-2.0 — ดู `third_party/xlsx-js-style-LICENSE`) ที่เก็บไว้ใน repo นี้
