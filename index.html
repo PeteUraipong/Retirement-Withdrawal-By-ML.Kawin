@@ -67,7 +67,7 @@ th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
 tr.yr td{background:var(--lav)}
 tr.end td{background:var(--peach)}
 footer{color:var(--mute);font-size:13px}
-/* ส่วนที่ 2 */
+/* ใส่สินทรัพย์ลงทุนเอง */
 .p2bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;background:linear-gradient(120deg,var(--lav),var(--sky));border-radius:20px;padding:14px 20px}
 .p2bar label.big{display:inline-flex;align-items:center;gap:10px;font-family:Mitr,"Noto Sans Thai",sans-serif;font-size:18px;font-weight:500;cursor:pointer;margin:0;color:var(--ink)}
 .p2bar label.big::before{display:none}
@@ -143,10 +143,62 @@ footer{color:var(--mute);font-size:13px}
 <main>
 <section class="band" style="padding-bottom:0;padding-top:12px">
   <div class="p2bar">
-    <label class="big"><input type="checkbox" id="useP2"> ใช้ส่วนที่ 2 · จัดพอร์ตและจำลองวิกฤต (SORR)</label>
-    <p id="p2hint">ติ๊กเพื่อใส่สัดส่วนสินทรัพย์ลงทุน แล้วดูว่าถ้าเจอวิกฤตช่วงเพิ่งเกษียณ เงินจะหมดเร็วกว่าที่คิดแค่ไหน</p>
+    <label class="big"><input type="checkbox" id="useP2"> จัดพอร์ตและจำลองวิกฤต (SORR)</label>
+    <p id="p2hint">ติ๊กเพื่อจัดพอร์ตเอง ผลตอบแทนเฉลี่ยของพอร์ตจะใช้ในการประมาณการถอนเงิน และดูว่าถ้าเจอวิกฤตช่วงเพิ่งเกษียณ (SORR) เงินจะหมดเร็วกว่าที่คิดแค่ไหน</p>
   </div>
-  <h2 class="part-h" id="p1h" style="margin-top:18px" hidden>ส่วนที่ 1 · แผนถอนเงิน</h2>
+</section>
+<div id="part2" hidden>
+<section class="band" style="padding-bottom:0">
+  <h2 class="part-h">จัดพอร์ตและจำลองวิกฤต (SORR)</h2>
+</section>
+<section class="band" style="padding-bottom:0">
+  <div class="card">
+    <div class="form-h"><h2>สัดส่วนสินทรัพย์ลงทุน</h2><span class="chip">✎ กรอกได้</span></div>
+    <p class="hint">ใส่สัดส่วนให้รวม 100% ผลตอบแทนเฉลี่ยของพอร์ตจะใช้แทน "ผลตอบแทน" ในส่วนที่ 1 และผลตอบแทนปีวิกฤตของพอร์ตคือ Max Drawdown ที่ใช้จำลองวิกฤตด้านล่าง</p>
+    <div class="pfgrid">
+      <div style="display:grid;gap:12px">
+        <div class="scroll" style="max-height:none"><table class="at"><thead><tr><th>ประเภทสินทรัพย์</th><th>สัดส่วน</th><th style="color:#2f5f9e">เฉลี่ย</th><th style="color:var(--peachd)">ปีแย่</th><th style="color:#c2415a">ปีวิกฤต</th><th></th></tr></thead>
+          <tbody id="atb"></tbody>
+          <tfoot><tr><td>รวม</td><td id="wsum" style="text-align:right">–</td><td colspan="4" id="wleft" style="text-align:right"></td></tr></tfoot></table></div>
+        <div class="acts">
+          <button type="button" class="btn" id="fillBond">เติมตราสารหนี้ให้ครบ 100%</button>
+          <button type="button" class="btn ghost" id="addAsset">+ เพิ่มสินทรัพย์</button>
+          <button type="button" class="btn ghost" id="resetR">คืนค่าผลตอบแทนเริ่มต้น</button>
+          <button type="button" class="btn ghost" id="clearW">ล้างสัดส่วน</button>
+        </div>
+        <p class="note" style="margin:0">ผลตอบแทน (% ต่อปี) เป็นค่าคาดการณ์ ไม่ใช่การรับประกัน แก้ไขได้ทุกช่อง สัดส่วนที่ใส่ไว้ให้เป็นตัวอย่าง สินทรัพย์ที่เพิ่มเองไม่ถูกนับในเงื่อนไขด้านขวา</p>
+      </div>
+      <div style="display:grid;gap:12px">
+        <div class="sc3">
+          <div class="s-avg"><span>เฉลี่ย</span><b id="pAvg">–</b><small>ต่อปี</small></div>
+          <div class="s-bad"><span>ปีแย่</span><b id="pBad">–</b><small>ต่อปี</small></div>
+          <div class="s-cri"><span>ปีวิกฤต (Max DD)</span><b id="pCri">–</b><small>ต่อปี</small></div>
+        </div>
+        <div class="mix" id="mix" aria-label="สัดส่วนสินทรัพย์"></div>
+        <div class="mixl" id="mixl"></div>
+        <div id="rules"></div>
+        <div class="verdict" id="verdict"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band" style="padding-bottom:0">
+  <div class="card" style="display:grid;gap:16px">
+    <div class="form-h"><h2>จำลองวิกฤตหลังเกษียณ (Sequence of Return Risk)</h2></div>
+    <div class="sorr-head"><span id="sorrLab">ถ้าเจอวิกฤตในปีแรกหลังเกษียณ</span><div class="big" id="sorrBig">–</div><p id="sorrSub"></p></div>
+    <div class="ctl">
+      <div><label>ความรุนแรงของวิกฤต</label><div class="seg" id="sev"><button type="button" data-v="cri">ปีวิกฤต (Max DD)</button><button type="button" data-v="bad">ปีแย่</button></div></div>
+      <div><label for="crashYr">เทียบกับวิกฤตในปีที่ (หลังเกษียณ)</label><div class="rng"><input type="range" id="crashYr" min="2" max="30" step="1"><output id="crashYrO"></output></div></div>
+    </div>
+    <div class="sc" id="sc"></div>
+    <div class="fig" style="min-height:320px"><svg id="sorrChart" role="img" aria-label="กราฟเปรียบเทียบเงินคงเหลือเมื่อเกิดวิกฤตต่างช่วงเวลา"></svg></div>
+    <div class="lg"><span><i style="background:var(--mintd)"></i>ไม่มีวิกฤต</span><span><i style="background:#c2415a"></i>วิกฤตปีแรกหลังเกษียณ</span><span><i style="background:var(--lavd)"></i><span id="lgK">วิกฤตปีที่ k</span></span></div>
+    <p class="note" style="margin:0">ทุกกรณีถอนเงินเท่ากันและใช้ผลตอบแทนเฉลี่ยเท่ากันในปีปกติ ต่างกันแค่ "ช่วงเวลา" ที่เจอวิกฤตเพียงครั้งเดียว ปีวิกฤตใช้ผลตอบแทนปีวิกฤตของพอร์ต (Max Drawdown) ทั้งปี ถ้าเจอตอนเงินต้นยังก้อนใหญ่และต้องถอนออกไปพร้อมกัน ความเสียหายจะทบไปทุกปีที่เหลือ</p>
+  </div>
+</section>
+</div>
+<section class="band" style="padding-bottom:0;padding-top:24px" id="p1hb" hidden>
+  <h2 class="part-h" id="p1h">ส่วนที่ 1 · ประมาณการถอนเงิน</h2>
 </section>
 <section class="band grid" style="padding-top:12px">
   <form class="card" id="f" autocomplete="off" style="background:linear-gradient(180deg,var(--butter),var(--card) 140px)">
@@ -185,56 +237,6 @@ footer{color:var(--mute);font-size:13px}
   </div>
 </section>
 
-<div id="part2" hidden>
-<section class="band" style="padding-bottom:0">
-  <h2 class="part-h">ส่วนที่ 2 · จัดพอร์ตและจำลองวิกฤต (SORR)</h2>
-</section>
-<section class="band" style="padding-bottom:0">
-  <div class="card">
-    <div class="form-h"><h2>2.1 สัดส่วนสินทรัพย์ลงทุน</h2><span class="chip">✎ กรอกได้</span></div>
-    <p class="hint">ใส่สัดส่วนให้รวม 100% ผลตอบแทนเฉลี่ยของพอร์ตจะใช้แทน "ผลตอบแทน" ในส่วนที่ 1 และผลตอบแทนปีวิกฤตของพอร์ตคือ Max Drawdown ที่ใช้จำลองในข้อ 2.2</p>
-    <div class="pfgrid">
-      <div style="display:grid;gap:12px">
-        <div class="scroll" style="max-height:none"><table class="at"><thead><tr><th>ประเภทสินทรัพย์</th><th>สัดส่วน</th><th style="color:#2f5f9e">เฉลี่ย</th><th style="color:var(--peachd)">ปีแย่</th><th style="color:#c2415a">ปีวิกฤต</th><th></th></tr></thead>
-          <tbody id="atb"></tbody>
-          <tfoot><tr><td>รวม</td><td id="wsum" style="text-align:right">–</td><td colspan="4" id="wleft" style="text-align:right"></td></tr></tfoot></table></div>
-        <div class="acts">
-          <button type="button" class="btn" id="fillBond">เติมตราสารหนี้ให้ครบ 100%</button>
-          <button type="button" class="btn ghost" id="addAsset">+ เพิ่มสินทรัพย์</button>
-          <button type="button" class="btn ghost" id="resetR">คืนค่าผลตอบแทนเริ่มต้น</button>
-          <button type="button" class="btn ghost" id="clearW">ล้างสัดส่วน</button>
-        </div>
-        <p class="note" style="margin:0">ผลตอบแทน (% ต่อปี) เป็นค่าคาดการณ์ ไม่ใช่การรับประกัน แก้ไขได้ทุกช่อง สัดส่วนที่ใส่ไว้ให้เป็นตัวอย่าง สินทรัพย์ที่เพิ่มเองไม่ถูกนับในเงื่อนไขด้านขวา</p>
-      </div>
-      <div style="display:grid;gap:12px">
-        <div class="sc3">
-          <div class="s-avg"><span>เฉลี่ย</span><b id="pAvg">–</b><small>ต่อปี</small></div>
-          <div class="s-bad"><span>ปีแย่</span><b id="pBad">–</b><small>ต่อปี</small></div>
-          <div class="s-cri"><span>ปีวิกฤต (Max DD)</span><b id="pCri">–</b><small>ต่อปี</small></div>
-        </div>
-        <div class="mix" id="mix" aria-label="สัดส่วนสินทรัพย์"></div>
-        <div class="mixl" id="mixl"></div>
-        <div id="rules"></div>
-        <div class="verdict" id="verdict"></div>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="band" style="padding-bottom:0">
-  <div class="card" style="display:grid;gap:16px">
-    <div class="form-h"><h2>2.2 จำลองวิกฤตหลังเกษียณ (Sequence of Return Risk)</h2></div>
-    <div class="sorr-head"><span id="sorrLab">ถ้าเจอวิกฤตในปีแรกหลังเกษียณ</span><div class="big" id="sorrBig">–</div><p id="sorrSub"></p></div>
-    <div class="ctl">
-      <div><label>ความรุนแรงของวิกฤต</label><div class="seg" id="sev"><button type="button" data-v="cri">ปีวิกฤต (Max DD)</button><button type="button" data-v="bad">ปีแย่</button></div></div>
-      <div><label for="crashYr">เทียบกับวิกฤตในปีที่ (หลังเกษียณ)</label><div class="rng"><input type="range" id="crashYr" min="2" max="30" step="1"><output id="crashYrO"></output></div></div>
-    </div>
-    <div class="sc" id="sc"></div>
-    <div class="fig" style="min-height:320px"><svg id="sorrChart" role="img" aria-label="กราฟเปรียบเทียบเงินคงเหลือเมื่อเกิดวิกฤตต่างช่วงเวลา"></svg></div>
-    <div class="lg"><span><i style="background:var(--mintd)"></i>ไม่มีวิกฤต</span><span><i style="background:#c2415a"></i>วิกฤตปีแรกหลังเกษียณ</span><span><i style="background:var(--lavd)"></i><span id="lgK">วิกฤตปีที่ k</span></span></div>
-    <p class="note" style="margin:0">ทุกกรณีถอนเงินเท่ากันและใช้ผลตอบแทนเฉลี่ยเท่ากันในปีปกติ ต่างกันแค่ "ช่วงเวลา" ที่เจอวิกฤตเพียงครั้งเดียว ปีวิกฤตใช้ผลตอบแทนปีวิกฤตของพอร์ต (Max Drawdown) ทั้งปี ถ้าเจอตอนเงินต้นยังก้อนใหญ่และต้องถอนออกไปพร้อมกัน ความเสียหายจะทบไปทุกปีที่เหลือ</p>
-  </div>
-</section>
-</div>
 
 <section class="band two">
   <div class="card">
@@ -454,7 +456,7 @@ async function exportXlsx(btn) {
     const sub = `ประมาณการ ณ วันที่ ${today}  ·  รับเงิน${freqT} ${timT}`;
 
     // ---- สรุป ----
-    const ws1 = sheetOf(X, 30, 3); title(X, ws1, 'แผนถอนเงินหลังเกษียณ', sub, 3);
+    const ws1 = sheetOf(X, 30, 3); title(X, ws1, 'ประมาณการถอนเงินหลังเกษียณ', sub, 3);
     let r = 3;
     const sec = (t, f) => { put(X, ws1, r, 0, t, xs({ b: true, sz: 12, f, c: XC.ink, ind: 1 })); put(X, ws1, r, 1, '', xs({ f })); put(X, ws1, r, 2, '', xs({ f }));
       ws1['!merges'].push({ s: { r, c: 0 }, e: { r, c: 2 } }); ws1['!rows'][r] = { hpt: 24 }; r++; };
@@ -530,10 +532,10 @@ async function exportXlsx(btn) {
       ws4['!rows'][3] = { hpt: 24 }; ws4['!cols'] = [{ wch: 18 }, { wch: 18 }];
       X.utils.book_append_sheet(wb, ws4, 'ถอนพิเศษ');
     }
-    // ---- ส่วนที่ 2 ----
+    // ---- ใส่สินทรัพย์ลงทุนเอง ----
     if (P2.on && SR) {
       const live = P2.assets.filter(a => n2(a.w) > 0);
-      const ws5 = sheetOf(X, live.length + 12, 5); title(X, ws5, 'ส่วนที่ 2.1 · สัดส่วนสินทรัพย์ลงทุน', `ประมาณการ ณ วันที่ ${today}`, 5);
+      const ws5 = sheetOf(X, live.length + 12, 5); title(X, ws5, 'จัดพอร์ต · สัดส่วนสินทรัพย์ลงทุน', `ประมาณการ ณ วันที่ ${today}`, 5);
       ['ประเภทสินทรัพย์', 'สัดส่วน', 'เฉลี่ย', 'ปีแย่', 'ปีวิกฤต'].forEach((t, c) => put(X, ws5, 3, c, t, xs({ b: true, f: XC.lav, h: c ? 'center' : 'left', ind: c ? 0 : 1 })));
       live.forEach((a, i) => { const f = i % 2 ? XC.band : XC.white;
         put(X, ws5, 4 + i, 0, a.n, xs({ f, ind: 1 })); put(X, ws5, 4 + i, 1, n2(a.w) / 100, xs({ f, h: 'right', nf: P, f: XC.butter }));
@@ -541,7 +543,7 @@ async function exportXlsx(btn) {
       const t5 = 4 + live.length;
       put(X, ws5, t5, 0, 'พอร์ตรวม', xs({ b: true, f: XC.mint, ind: 1, tb: true })); put(X, ws5, t5, 1, port.sum / 100, xs({ b: true, f: XC.mint, h: 'right', nf: P, tb: true }));
       [port.avg, port.bad, port.cri].forEach((v, j) => put(X, ws5, t5, 2 + j, v / 100, xs({ b: true, f: XC.mint, h: 'right', nf: P, tb: true, c: v < 0 ? 'C2415A' : XC.ink })));
-      put(X, ws5, t5 + 2, 0, port.valid ? 'พอร์ตผ่านเงื่อนไขทั้งหมด · ผลตอบแทนเฉลี่ยใช้เป็นผลตอบแทนของแผนในส่วนที่ 1' : 'พอร์ตยังไม่ครบ 100% หรือยังไม่ผ่านเงื่อนไข', xs({ i: true, sz: 10, c: port.valid ? XC.mintd : 'C2415A', bd: false }));
+      put(X, ws5, t5 + 2, 0, port.valid ? 'พอร์ตผ่านเงื่อนไขทั้งหมด · ผลตอบแทนเฉลี่ยใช้ในการประมาณการถอนเงิน' : 'พอร์ตยังไม่ครบ 100% หรือยังไม่ผ่านเงื่อนไข', xs({ i: true, sz: 10, c: port.valid ? XC.mintd : 'C2415A', bd: false }));
       ws5['!merges'].push({ s: { r: t5 + 2, c: 0 }, e: { r: t5 + 2, c: 4 } });
       ws5['!ref'] = X.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: t5 + 2, c: 4 } });
       ws5['!rows'][3] = { hpt: 24 }; ws5['!rows'][t5] = { hpt: 24 };
@@ -551,7 +553,7 @@ async function exportXlsx(btn) {
       const sc = [['ไม่มีวิกฤต', SR.none], [`${SR.sevT}ปีแรกหลังเกษียณ`, SR.early], [`${SR.sevT}ปีที่ ${SR.k} หลังเกษียณ`, SR.late]];
       const ppy = SR.none.ppy, yrs = Math.ceil(Math.max(...sc.map(([, s]) => s.n)) / ppy);
       const ws6 = sheetOf(X, yrs + 14, 4);
-      title(X, ws6, 'ส่วนที่ 2.2 · จำลองวิกฤตหลังเกษียณ (SORR)', `ความรุนแรง: ${SR.sevT} ${pc(SR.dd)} ทั้งปี · ปีปกติผลตอบแทน ${pc(S.rate)} · ถอนเงินเท่ากันทุกกรณี`, 4);
+      title(X, ws6, 'จำลองวิกฤตหลังเกษียณ (SORR)', `ความรุนแรง: ${SR.sevT} ${pc(SR.dd)} ทั้งปี · ปีปกติผลตอบแทน ${pc(S.rate)} · ถอนเงินเท่ากันทุกกรณี`, 4);
       ['', ...sc.map(x => x[0])].forEach((t, c) => put(X, ws6, 3, c, t, xs({ b: true, f: XC.lav, h: 'center', w: true })));
       const cols = ['', XC.mint, 'FFD6DE', XC.lav];
       const lines = [['เงินหมดเมื่ออายุ (ปี)', s => s.depleted ? s.ageOut : 'เกิน 100 ปี', Y], ['จำนวนงวดที่ถอนได้', s => s.n, I], ['จำนวนเงินรวมที่นำออก (บาท)', s => s.totalOut, M], ['ผลประโยชน์รวม (บาท)', s => s.totalInt, M]];
@@ -579,7 +581,7 @@ async function exportXlsx(btn) {
   btn.disabled = false;
 }
 
-/* ================= ส่วนที่ 2 · จัดพอร์ต + SORR ================= */
+/* ================= ใส่สินทรัพย์ลงทุนเอง · จัดพอร์ต + SORR ================= */
 const BASE = [
   { k: 'bond', n: 'ตราสารหนี้ไทย', r: [2, 2, 2], c: '#9fb4c9', w: 50 },
   { k: 're', n: 'อสังหาทั่วโลก', r: [5.5, -10, -20], c: '#e0a77d', w: 10 },
@@ -636,13 +638,13 @@ function calcPort() {
 }
 function syncRate() {
   const on = !!P2.on, box = $('rateBox'), hint = $('rateHint');
-  $('useP2').checked = on; $('part2').hidden = !on; $('p1h').hidden = !on;
+  $('useP2').checked = on; $('part2').hidden = !on; $('p1hb').hidden = !on;
   $('rate').readOnly = on; box.classList.toggle('linked', on); hint.hidden = !on;
   if (on) {
     const v = Math.round(port.avg * 100) / 100;
     if (S.rate !== v) { S.rate = v; $('rate').value = v; }
     hint.className = 'rhint' + (port.valid ? '' : ' no');
-    hint.textContent = port.valid ? 'มาจากพอร์ตในส่วนที่ 2' : 'พอร์ตในส่วนที่ 2 ยังไม่ครบ 100% หรือไม่ผ่านเงื่อนไข';
+    hint.textContent = port.valid ? 'มาจากพอร์ตด้านบน' : 'พอร์ตด้านบนยังไม่ครบ 100% หรือไม่ผ่านเงื่อนไข';
   }
   run();
 }
