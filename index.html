@@ -251,6 +251,17 @@ label.own input{flex:none;width:16px;height:16px;min-height:0;padding:0;accent-c
     <button type="button" class="link" id="addExt">+ เพิ่มการถอนพิเศษ</button>
   </div>
 </section>
+
+
+
+<section class="band">
+  <div class="card">
+    <div class="form-h" style="justify-content:space-between;flex-wrap:wrap;margin-bottom:12px"><h2>ตารางรับเงินรายงวด</h2><button type="button" class="btn dl" id="dl2">⬇ ดาวน์โหลด Excel</button></div>
+    <p class="note dlmsg" role="status" style="margin:-4px 0 10px"></p>
+    <div class="scroll"><table id="tbl"><thead><tr><th>งวด</th><th>วันที่</th><th>ดอกผล</th><th>เงินที่ถอน</th><th>ถอนพิเศษ</th><th>คงเหลือ</th></tr></thead><tbody></tbody></table></div>
+    <p class="note">แถวสีม่วงคือเดือนแรกของแต่ละปี แถวสีพีชคืองวดที่เงินหมด</p>
+  </div>
+</section>
 <section class="band" style="padding-bottom:0" id="secMc" hidden>
   <div class="card" style="display:grid;gap:16px">
     <div class="form-h" style="justify-content:space-between;flex-wrap:wrap"><h2>ประเมินผลกระทบจาก SORR · สุ่ม 30 สถานการณ์ (วิกฤต 5 ครั้งใน 40 ปีหลังเกษียณ)</h2><button type="button" class="btn" id="reroll">🎲 สุ่มใหม่</button></div>
@@ -272,17 +283,6 @@ label.own input{flex:none;width:16px;height:16px;min-height:0;padding:0;accent-c
     <p class="insight" id="mcInsight"></p>
     <div class="scroll" style="max-height:420px"><table class="mct" id="mcTbl"><thead><tr><th>อันดับ</th><th>สถานการณ์</th><th>ปีที่เกิดวิกฤต (หลังเกษียณ)</th><th>ผลตอบแทน 5 ปีแรก</th><th>ผลตอบแทนเฉลี่ย 40 ปี</th><th>เงินหมดเมื่ออายุ</th></tr></thead><tbody></tbody></table></div>
     <p class="note" style="margin:0">วิธีสุ่ม: แต่ละสถานการณ์สุ่มปีที่เกิดวิกฤต 5 ครั้งในช่วง 40 ปีหลังเกษียณ ห่างกันอย่างน้อย 5 ปี ปีวิกฤตได้ผลตอบแทนเท่ากับ Max DD ปีอื่นสุ่มขึ้นลงตามความผันผวน (SD) แล้วปรับให้ผลตอบแทนเฉลี่ยทบต้นตลอด 40 ปีเท่ากับผลตอบแทนเฉลี่ยของพอร์ตพอดี หลังปีที่ 40 ใช้ผลตอบแทนเฉลี่ย ถอนเงินเท่ากันทุกสถานการณ์ เรียงจากเงินหมดเร็วไปช้า แถวสีครีม = เงินหมดก่อนอายุเป้าหมาย เป็นการจำลองเพื่อให้เห็นภาพความเสี่ยง ไม่ใช่การพยากรณ์</p>
-  </div>
-</section>
-
-
-
-<section class="band">
-  <div class="card">
-    <div class="form-h" style="justify-content:space-between;flex-wrap:wrap;margin-bottom:12px"><h2>ตารางรับเงินรายงวด</h2><button type="button" class="btn dl" id="dl2">⬇ ดาวน์โหลด Excel</button></div>
-    <p class="note dlmsg" role="status" style="margin:-4px 0 10px"></p>
-    <div class="scroll"><table id="tbl"><thead><tr><th>งวด</th><th>วันที่</th><th>ดอกผล</th><th>เงินที่ถอน</th><th>ถอนพิเศษ</th><th>คงเหลือ</th></tr></thead><tbody></tbody></table></div>
-    <p class="note">แถวสีม่วงคือเดือนแรกของแต่ละปี แถวสีพีชคืองวดที่เงินหมด</p>
   </div>
 </section>
 </main>
