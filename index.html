@@ -624,6 +624,10 @@ const RULES = [
 const p2fresh = () => ({ pOn: false, sOn: false, eOn: false, assets: BASE.map(a => ({ ...a, r: a.r.slice() })), rules: { re: true, gold: true, gr: true, multi: true }, sev: 'cri', k: 10, manualRate: null, manualW: null, seq: 0, dd: -16, sd: 8, tgt: 85, seed: 20261216, rOwn: false, wOwn: false });
 let P2 = p2fresh();
 try { const d = JSON.parse(localStorage.getItem('rw-p3')); if (d && Array.isArray(d.assets)) P2 = Object.assign(p2fresh(), d); } catch (e) {}
+// ช่องติ๊กด้านบนเริ่มแบบไม่ติ๊กทุกครั้งที่เปิดหน้า (จำแค่ข้อมูลที่กรอกไว้)
+P2.pOn = false; P2.sOn = false; P2.eOn = false; P2.rOwn = false; P2.wOwn = false;
+if (P2.manualRate != null) S.rate = P2.manualRate;
+if (P2.manualW != null) S.W = P2.manualW;
 const p2save = () => { try { localStorage.setItem('rw-p3', JSON.stringify(P2)) } catch (e) {} };
 const n2 = v => { const x = parseFloat(String(v).replace(/,/g, '').replace('−', '-')); return isFinite(x) ? x : 0; };
 const pc = v => (v < -0.0049 ? '−' : '') + Math.abs(v).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
