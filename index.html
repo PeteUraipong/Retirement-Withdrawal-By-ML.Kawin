@@ -164,6 +164,14 @@ label.own input{flex:none;width:16px;height:16px;min-height:0;padding:0;accent-c
     <p>ติ๊กเพื่อเปิดส่วนที่ต้องการ: รายการค่าใช้จ่ายจะใช้เป็นเงินที่นำออกต่องวด · พอร์ตลงทุนจะใช้เป็นผลตอบแทน · SORR จะสุ่ม 30 สถานการณ์ที่มีวิกฤตหลังเกษียณ</p>
   </div>
 </section>
+<section class="band" style="padding-bottom:0" id="secExpB" hidden>
+  <div class="card" id="secExp">
+    <div class="form-h"><h2>ค่าใช้จ่ายต่อเดือน</h2><span class="chip">✎ กรอกได้</span></div>
+    <div class="list" id="exp"></div>
+    <button type="button" class="link" id="addExp">+ เพิ่มรายการ</button>
+    <div class="sum"><span>รวม</span><b id="expSum">0</b></div>
+  </div>
+</section>
 <section class="band" style="padding-bottom:0" id="secPort" hidden>
   <div class="card">
     <div class="form-h"><h2>ใส่สินทรัพย์ลงทุนเอง</h2><span class="chip">✎ กรอกได้</span></div>
@@ -195,6 +203,54 @@ label.own input{flex:none;width:16px;height:16px;min-height:0;padding:0;accent-c
     </div>
   </div>
 </section>
+<section class="band" style="padding-bottom:0;padding-top:24px" id="p1hb">
+  <h2 class="part-h" id="p1h">ส่วนที่ 1 · ประมาณการถอนเงิน</h2>
+</section>
+<section class="band grid" style="padding-top:12px">
+  <form class="card" id="f" autocomplete="off" style="background:linear-gradient(180deg,var(--butter),var(--card) 140px)">
+    <div class="form-h"><h2>ข้อมูลของคุณ</h2><span class="chip">✎ กรอกได้</span></div>
+    <p class="hint">กรอกหรือแก้ตัวเลขในช่องกรอบม่วง ผลลัพธ์จะเปลี่ยนทันที</p>
+    <label for="P">เงินรวมวันเกษียณ</label>
+    <div class="unit"><input id="P" inputmode="numeric" data-money placeholder="เช่น 5,000,000"><span>บาท</span></div>
+    <div class="row2">
+      <div><label for="retire">วันที่เกษียณ</label><input id="retire" type="date"></div>
+      <div><label for="age">อายุปัจจุบัน</label><div class="unit"><input id="age" type="number" min="0" max="120" step="1"><span>ปี</span></div></div>
+    </div>
+    <div class="row2">
+      <div><div class="lblrow"><label for="rate">ผลตอบแทนคาดหวัง</label><label class="own" id="rOwnL" hidden><input type="checkbox" id="rOwn"> ใส่เอง</label></div><div class="unit" id="rateBox"><input id="rate" type="number" step="0.1"><span>%/ปี</span></div><p class="rhint" id="rateHint" hidden></p></div>
+      <div><label for="infl">เงินเฟ้อ</label><div class="unit"><input id="infl" type="number" step="0.1"><span>%/ปี</span></div></div>
+    </div>
+    <div class="lblrow"><label for="W">เงินที่นำออกต่องวด (ค่าเงินวันนี้)</label><label class="own" id="wOwnL" hidden><input type="checkbox" id="wOwn"> ใส่เอง</label></div>
+    <div class="unit" id="wBox"><input id="W" inputmode="numeric" data-money placeholder="เช่น 25,000"><span>บาท</span></div>
+    <p class="rhint" id="wHint" hidden>มาจากรายการค่าใช้จ่ายด้านบน</p>
+    <label>รับเงิน</label>
+    <div class="seg" id="freq"><button type="button" data-v="Monthly">รายเดือน</button><button type="button" data-v="Annually">รายปี</button></div>
+    <label>จ่ายเมื่อไร</label>
+    <div class="seg" id="timing"><button type="button" data-v="end">สิ้นงวด</button><button type="button" data-v="begin">ต้นงวด</button></div>
+    <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+      <button type="button" class="btn dl" id="dl1">⬇ ดาวน์โหลด Excel</button>
+      <button type="button" class="btn" id="reset">ค่าตัวอย่าง</button>
+    </div>
+    <p class="note dlmsg" role="status"></p>
+  </form>
+
+  <div class="hero">
+    <div class="status" id="status"><span id="stLabel">เงินหมดเมื่ออายุ</span><div class="big" id="stBig">–</div><p id="stSub"></p></div>
+    <div class="card">
+      <div class="fig" id="fig"><svg id="chart" role="img" aria-label="กราฟยอดเงินคงเหลือตามอายุ"></svg><div class="tip" id="tip"></div></div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+  </div>
+</section>
+
+<section class="band" id="twoBox" style="padding-bottom:0">
+  <div class="card">
+    <div class="form-h"><h2>ถอนเงินก้อนพิเศษ</h2><span class="chip">✎ กรอกได้</span></div>
+    <p class="note" style="margin:0 0 10px">เช่น ซ่อมบ้าน ท่องเที่ยว ระบุงวดที่ถอน (งวด 0 = วันเกษียณ)</p>
+    <div class="list" id="ext"></div>
+    <button type="button" class="link" id="addExt">+ เพิ่มการถอนพิเศษ</button>
+  </div>
+</section>
 <section class="band" style="padding-bottom:0" id="secMc" hidden>
   <div class="card" style="display:grid;gap:16px">
     <div class="form-h" style="justify-content:space-between;flex-wrap:wrap"><h2>ประเมินผลกระทบจาก SORR · สุ่ม 30 สถานการณ์ (วิกฤต 5 ครั้งใน 40 ปีหลังเกษียณ)</h2><button type="button" class="btn" id="reroll">🎲 สุ่มใหม่</button></div>
@@ -218,61 +274,8 @@ label.own input{flex:none;width:16px;height:16px;min-height:0;padding:0;accent-c
     <p class="note" style="margin:0">วิธีสุ่ม: แต่ละสถานการณ์สุ่มปีที่เกิดวิกฤต 5 ครั้งในช่วง 40 ปีหลังเกษียณ ห่างกันอย่างน้อย 5 ปี ปีวิกฤตได้ผลตอบแทนเท่ากับ Max DD ปีอื่นสุ่มขึ้นลงตามความผันผวน (SD) แล้วปรับให้ผลตอบแทนเฉลี่ยทบต้นตลอด 40 ปีเท่ากับผลตอบแทนเฉลี่ยของพอร์ตพอดี หลังปีที่ 40 ใช้ผลตอบแทนเฉลี่ย ถอนเงินเท่ากันทุกสถานการณ์ เรียงจากเงินหมดเร็วไปช้า แถวสีครีม = เงินหมดก่อนอายุเป้าหมาย เป็นการจำลองเพื่อให้เห็นภาพความเสี่ยง ไม่ใช่การพยากรณ์</p>
   </div>
 </section>
-<section class="band" style="padding-bottom:0;padding-top:24px" id="p1hb">
-  <h2 class="part-h" id="p1h">ส่วนที่ 1 · ประมาณการถอนเงิน</h2>
-</section>
-<section class="band grid" style="padding-top:12px">
-  <form class="card" id="f" autocomplete="off" style="background:linear-gradient(180deg,var(--butter),var(--card) 140px)">
-    <div class="form-h"><h2>ข้อมูลของคุณ</h2><span class="chip">✎ กรอกได้</span></div>
-    <p class="hint">กรอกหรือแก้ตัวเลขในช่องกรอบม่วง ผลลัพธ์จะเปลี่ยนทันที</p>
-    <label for="P">เงินรวมวันเกษียณ</label>
-    <div class="unit"><input id="P" inputmode="numeric" data-money placeholder="เช่น 5,000,000"><span>บาท</span></div>
-    <div class="row2">
-      <div><label for="retire">วันที่เกษียณ</label><input id="retire" type="date"></div>
-      <div><label for="age">อายุปัจจุบัน</label><div class="unit"><input id="age" type="number" min="0" max="120" step="1"><span>ปี</span></div></div>
-    </div>
-    <div class="row2">
-      <div><div class="lblrow"><label for="rate">ผลตอบแทนคาดหวัง</label><label class="own" id="rOwnL" hidden><input type="checkbox" id="rOwn"> ใส่เอง</label></div><div class="unit" id="rateBox"><input id="rate" type="number" step="0.1"><span>%/ปี</span></div><p class="rhint" id="rateHint" hidden></p></div>
-      <div><label for="infl">เงินเฟ้อ</label><div class="unit"><input id="infl" type="number" step="0.1"><span>%/ปี</span></div></div>
-    </div>
-    <div class="lblrow"><label for="W">เงินที่นำออกต่องวด (ค่าเงินวันนี้)</label><label class="own" id="wOwnL" hidden><input type="checkbox" id="wOwn"> ใส่เอง</label></div>
-    <div class="unit" id="wBox"><input id="W" inputmode="numeric" data-money placeholder="เช่น 25,000"><span>บาท</span></div>
-    <p class="rhint" id="wHint" hidden>มาจากรายการค่าใช้จ่ายด้านล่าง</p>
-    <label>รับเงิน</label>
-    <div class="seg" id="freq"><button type="button" data-v="Monthly">รายเดือน</button><button type="button" data-v="Annually">รายปี</button></div>
-    <label>จ่ายเมื่อไร</label>
-    <div class="seg" id="timing"><button type="button" data-v="end">สิ้นงวด</button><button type="button" data-v="begin">ต้นงวด</button></div>
-    <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
-      <button type="button" class="btn dl" id="dl1">⬇ ดาวน์โหลด Excel</button>
-      <button type="button" class="btn" id="reset">ค่าตัวอย่าง</button>
-    </div>
-    <p class="note dlmsg" role="status"></p>
-  </form>
-
-  <div class="hero">
-    <div class="status" id="status"><span id="stLabel">เงินหมดเมื่ออายุ</span><div class="big" id="stBig">–</div><p id="stSub"></p></div>
-    <div class="card">
-      <div class="fig" id="fig"><svg id="chart" role="img" aria-label="กราฟยอดเงินคงเหลือตามอายุ"></svg><div class="tip" id="tip"></div></div>
-    </div>
-    <div class="kpis" id="kpis"></div>
-  </div>
-</section>
 
 
-<section class="band two" id="twoBox">
-  <div class="card" id="secExp" hidden>
-    <div class="form-h"><h2>ค่าใช้จ่ายต่อเดือน</h2><span class="chip">✎ กรอกได้</span></div>
-    <div class="list" id="exp"></div>
-    <button type="button" class="link" id="addExp">+ เพิ่มรายการ</button>
-    <div class="sum"><span>รวม</span><b id="expSum">0</b></div>
-  </div>
-  <div class="card">
-    <div class="form-h"><h2>ถอนเงินก้อนพิเศษ</h2><span class="chip">✎ กรอกได้</span></div>
-    <p class="note" style="margin:0 0 10px">เช่น ซ่อมบ้าน ท่องเที่ยว ระบุงวดที่ถอน (งวด 0 = วันเกษียณ)</p>
-    <div class="list" id="ext"></div>
-    <button type="button" class="link" id="addExt">+ เพิ่มการถอนพิเศษ</button>
-  </div>
-</section>
 
 <section class="band">
   <div class="card">
@@ -666,7 +669,7 @@ function syncRate() {
   const on = !!P2.pOn, box = $('rateBox'), hint = $('rateHint');
   $('usePort').checked = on; $('useSorr').checked = !!P2.sOn; $('useExpT').checked = !!P2.eOn;
   $('secPort').hidden = !on; $('secMc').hidden = !P2.sOn;
-  $('secExp').hidden = !P2.eOn; $('twoBox').classList.toggle('one', !P2.eOn);
+  $('secExpB').hidden = !P2.eOn;
   const rLink = on && !P2.rOwn, wLink = !!P2.eOn && !P2.wOwn;
   $('rOwnL').hidden = !on; $('rOwn').checked = !!P2.rOwn; $('wOwnL').hidden = !P2.eOn; $('wOwn').checked = !!P2.wOwn;
   $('rate').readOnly = rLink; box.classList.toggle('linked', rLink); hint.hidden = !on;
@@ -677,7 +680,7 @@ function syncRate() {
     hint.textContent = !rLink ? `ใส่เอง · พอร์ตที่จัดได้เฉลี่ย ${pc(port.avg)}` : port.valid ? 'มาจากพอร์ตที่ใส่เอง' : 'พอร์ตที่ใส่เองยังไม่ครบ 100% หรือไม่ผ่านเงื่อนไข';
   }
   $('W').readOnly = wLink; $('wBox').classList.toggle('linked', wLink); $('wHint').hidden = !P2.eOn;
-  $('wHint').textContent = wLink ? 'มาจากรายการค่าใช้จ่ายด้านล่าง' : `ใส่เอง · รายการค่าใช้จ่ายรวม ${fmt(S.exp.reduce((s, e) => s + num(e[1]), 0))} บาท`;
+  $('wHint').textContent = wLink ? 'มาจากรายการค่าใช้จ่ายด้านบน' : `ใส่เอง · รายการค่าใช้จ่ายรวม ${fmt(S.exp.reduce((s, e) => s + num(e[1]), 0))} บาท`;
   if (wLink) sumExp();
   $('manualRisk').hidden = on;
   $('ddIn').value = P2.dd; $('sdIn').value = P2.sd; $('tgtAge').value = P2.tgt;
@@ -714,7 +717,7 @@ $('usePort').addEventListener('change', e => {
 $('useExpT').addEventListener('change', e => {
   const on = e.target.checked;
   if (on) P2.manualW = S.W; else { S.W = P2.manualW ?? DEF.W; $('W').value = fmt(S.W); }
-  P2.eOn = on; p2save(); syncRate(); if (on) goTo('secExp');
+  P2.eOn = on; p2save(); syncRate(); if (on) goTo('secExpB');
 });
 $('useSorr').addEventListener('change', e => { P2.sOn = e.target.checked; p2save(); syncRate(); if (P2.sOn) goTo('secMc'); });
 $('rOwn').addEventListener('change', e => { P2.rOwn = e.target.checked; p2save(); syncRate(); if (P2.rOwn) $('rate').focus(); });
