@@ -67,7 +67,69 @@ th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
 tr.yr td{background:var(--lav)}
 tr.end td{background:var(--peach)}
 footer{color:var(--mute);font-size:13px}
+/* ส่วนที่ 2 */
+.p2bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;background:linear-gradient(120deg,var(--lav),var(--sky));border-radius:20px;padding:14px 20px}
+.p2bar label.big{display:inline-flex;align-items:center;gap:10px;font-family:Mitr,"Noto Sans Thai",sans-serif;font-size:18px;font-weight:500;cursor:pointer;margin:0;color:var(--ink)}
+.p2bar label.big::before{display:none}
+.p2bar input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--lavd)}
+.p2bar p{margin:0;font-size:14px;color:var(--ink);opacity:.8;flex:1 1 280px}
+.part-h{font-family:Mitr,"Noto Sans Thai",sans-serif;font-weight:500;font-size:clamp(22px,3vw,28px);margin:0}
+.unit.linked input{background:var(--sky);border-color:#9cc3ea}
+.rhint{font-size:12.5px;color:var(--lavd);margin:4px 0 0}
+.rhint.no{color:var(--peachd)}
+.pfgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+.at{min-width:600px;font-size:14px}
+.at th{position:static;background:none;color:var(--mute);font-size:13px;border-bottom:2px solid var(--line);padding:6px 4px}
+.at td{padding:5px 4px;border-bottom:1px solid var(--line)}
+.at td:first-child,.at th:first-child{text-align:left}
+.at td.c{width:92px}.at td.x{width:40px;text-align:center}
+.at input{min-height:38px;padding:6px 26px 6px 6px;font-size:15px;text-align:right}
+.at .nmin{padding:6px 8px;text-align:left}
+.at .pin{position:relative}.at .pin span{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--mute);pointer-events:none}
+.at .pin.w input{background:var(--butter)}
+.at input.neg{color:#c2415a}
+.at tfoot td{font-weight:700;border:0;border-top:2px solid var(--line);padding-top:8px}
+.nmw{display:flex;align-items:center;gap:8px}
+.sw{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
+.at button.del{width:32px;height:32px;border:0;border-radius:10px;background:var(--pink);color:var(--mute);cursor:pointer;font-size:16px}
+.sc3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sc3>div{border-radius:16px;padding:12px 14px}
+.sc3 span{font-size:13.5px;font-weight:600}
+.sc3 b{display:block;font-family:Mitr,sans-serif;font-weight:500;font-size:clamp(20px,2.6vw,28px);white-space:nowrap}
+.sc3 small{font-size:12px;color:var(--mute)}
+.s-avg{background:var(--sky)}.s-bad{background:var(--peach)}.s-cri{background:#ffd6de}
+.s-avg b{color:#2f5f9e}.s-bad b{color:var(--peachd)}.s-cri b{color:#c2415a}
+.mix{display:flex;height:18px;border-radius:999px;overflow:hidden;background:var(--bg);border:1px solid var(--line)}
+.mix span{height:100%}
+.mixl{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--mute)}
+.mixl span{display:inline-flex;align-items:center;gap:6px}
+.rule{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px;cursor:pointer;margin:0;color:var(--ink);font-weight:400}
+.rule::before{display:none}
+.rule input{width:18px;height:18px;min-height:0;accent-color:var(--lavd)}
+.st{font-size:12.5px;font-weight:600;white-space:nowrap}.st.ok{color:var(--mintd)}.st.no{background:#c2415a;color:#fff;border-radius:999px;padding:2px 10px}.st.off{color:var(--mute);font-weight:400}
+.verdict{font-weight:600}.verdict.ok{color:var(--mintd)}.verdict.no{color:#c2415a}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts .btn{min-height:40px;font-size:14px}
+.btn.ghost{background:var(--card);border:1.5px solid var(--line);color:var(--mute)}
+.sorr-head{border-radius:20px;padding:18px 22px;background:linear-gradient(135deg,#ffd6de,var(--peach))}
+.sorr-head .big{font-size:clamp(26px,4.4vw,40px);color:#9c2f44}
+.sorr-head p{margin:6px 0 0}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:end}
+.ctl>div{min-width:0}
+.ctl .rng{display:flex;align-items:center;gap:10px;min-width:260px}
+.ctl input[type=range]{flex:1;accent-color:#c2415a;min-height:0;padding:0;border:0;background:none}
+.ctl output{font-weight:600;min-width:64px}
+.sc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sc>div{border-radius:16px;padding:12px 14px;border:2px solid transparent;background:var(--card)}
+.sc .k1{border-color:var(--mintd)}.sc .k2{border-color:#c2415a}.sc .k3{border-color:var(--lavd)}
+.sc span{font-size:13.5px;font-weight:600}
+.sc b{display:block;font-family:Mitr,sans-serif;font-weight:500;font-size:clamp(20px,2.6vw,26px);white-space:nowrap}
+.sc small{display:block;font-size:12.5px;color:var(--mute)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute)}
+.lg i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
 @media(max-width:820px){.grid,.two{grid-template-columns:minmax(0,1fr)}.hero{order:-1}}
+@media(max-width:880px){.pfgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.sc,.sc3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}.item{grid-template-columns:minmax(0,1fr) 110px 36px}}
 @media(prefers-reduced-motion:no-preference){#area{transition:d .3s}}
 </style>
@@ -79,6 +141,13 @@ footer{color:var(--mute);font-size:13px}
 </header>
 
 <main>
+<section class="band" style="padding-bottom:0;padding-top:12px">
+  <div class="p2bar">
+    <label class="big"><input type="checkbox" id="useP2"> ใช้ส่วนที่ 2 · จัดพอร์ตและจำลองวิกฤต (SORR)</label>
+    <p id="p2hint">ติ๊กเพื่อใส่สัดส่วนสินทรัพย์ลงทุน แล้วดูว่าถ้าเจอวิกฤตช่วงเพิ่งเกษียณ เงินจะหมดเร็วกว่าที่คิดแค่ไหน</p>
+  </div>
+  <h2 class="part-h" id="p1h" style="margin-top:18px" hidden>ส่วนที่ 1 · แผนถอนเงิน</h2>
+</section>
 <section class="band grid" style="padding-top:12px">
   <form class="card" id="f" autocomplete="off" style="background:linear-gradient(180deg,var(--butter),var(--card) 140px)">
     <div class="form-h"><h2>ข้อมูลของคุณ</h2><span class="chip">✎ กรอกได้</span></div>
@@ -90,7 +159,7 @@ footer{color:var(--mute);font-size:13px}
       <div><label for="age">อายุปัจจุบัน</label><div class="unit"><input id="age" type="number" min="0" max="120" step="1"><span>ปี</span></div></div>
     </div>
     <div class="row2">
-      <div><label for="rate">ผลตอบแทน</label><div class="unit"><input id="rate" type="number" step="0.1"><span>%/ปี</span></div></div>
+      <div><label for="rate">ผลตอบแทน</label><div class="unit" id="rateBox"><input id="rate" type="number" step="0.1"><span>%/ปี</span></div><p class="rhint" id="rateHint" hidden></p></div>
       <div><label for="infl">เงินเฟ้อ</label><div class="unit"><input id="infl" type="number" step="0.1"><span>%/ปี</span></div></div>
     </div>
     <label for="W">เงินที่นำออกต่องวด (ค่าเงินวันนี้)</label>
@@ -115,6 +184,57 @@ footer{color:var(--mute);font-size:13px}
     <div class="kpis" id="kpis"></div>
   </div>
 </section>
+
+<div id="part2" hidden>
+<section class="band" style="padding-bottom:0">
+  <h2 class="part-h">ส่วนที่ 2 · จัดพอร์ตและจำลองวิกฤต (SORR)</h2>
+</section>
+<section class="band" style="padding-bottom:0">
+  <div class="card">
+    <div class="form-h"><h2>2.1 สัดส่วนสินทรัพย์ลงทุน</h2><span class="chip">✎ กรอกได้</span></div>
+    <p class="hint">ใส่สัดส่วนให้รวม 100% ผลตอบแทนเฉลี่ยของพอร์ตจะใช้แทน "ผลตอบแทน" ในส่วนที่ 1 และผลตอบแทนปีวิกฤตของพอร์ตคือ Max Drawdown ที่ใช้จำลองในข้อ 2.2</p>
+    <div class="pfgrid">
+      <div style="display:grid;gap:12px">
+        <div class="scroll" style="max-height:none"><table class="at"><thead><tr><th>ประเภทสินทรัพย์</th><th>สัดส่วน</th><th style="color:#2f5f9e">เฉลี่ย</th><th style="color:var(--peachd)">ปีแย่</th><th style="color:#c2415a">ปีวิกฤต</th><th></th></tr></thead>
+          <tbody id="atb"></tbody>
+          <tfoot><tr><td>รวม</td><td id="wsum" style="text-align:right">–</td><td colspan="4" id="wleft" style="text-align:right"></td></tr></tfoot></table></div>
+        <div class="acts">
+          <button type="button" class="btn" id="fillBond">เติมตราสารหนี้ให้ครบ 100%</button>
+          <button type="button" class="btn ghost" id="addAsset">+ เพิ่มสินทรัพย์</button>
+          <button type="button" class="btn ghost" id="resetR">คืนค่าผลตอบแทนเริ่มต้น</button>
+          <button type="button" class="btn ghost" id="clearW">ล้างสัดส่วน</button>
+        </div>
+        <p class="note" style="margin:0">ผลตอบแทน (% ต่อปี) เป็นค่าคาดการณ์ ไม่ใช่การรับประกัน แก้ไขได้ทุกช่อง สัดส่วนที่ใส่ไว้ให้เป็นตัวอย่าง สินทรัพย์ที่เพิ่มเองไม่ถูกนับในเงื่อนไขด้านขวา</p>
+      </div>
+      <div style="display:grid;gap:12px">
+        <div class="sc3">
+          <div class="s-avg"><span>เฉลี่ย</span><b id="pAvg">–</b><small>ต่อปี</small></div>
+          <div class="s-bad"><span>ปีแย่</span><b id="pBad">–</b><small>ต่อปี</small></div>
+          <div class="s-cri"><span>ปีวิกฤต (Max DD)</span><b id="pCri">–</b><small>ต่อปี</small></div>
+        </div>
+        <div class="mix" id="mix" aria-label="สัดส่วนสินทรัพย์"></div>
+        <div class="mixl" id="mixl"></div>
+        <div id="rules"></div>
+        <div class="verdict" id="verdict"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band" style="padding-bottom:0">
+  <div class="card" style="display:grid;gap:16px">
+    <div class="form-h"><h2>2.2 จำลองวิกฤตหลังเกษียณ (Sequence of Return Risk)</h2></div>
+    <div class="sorr-head"><span id="sorrLab">ถ้าเจอวิกฤตในปีแรกหลังเกษียณ</span><div class="big" id="sorrBig">–</div><p id="sorrSub"></p></div>
+    <div class="ctl">
+      <div><label>ความรุนแรงของวิกฤต</label><div class="seg" id="sev"><button type="button" data-v="cri">ปีวิกฤต (Max DD)</button><button type="button" data-v="bad">ปีแย่</button></div></div>
+      <div><label for="crashYr">เทียบกับวิกฤตในปีที่ (หลังเกษียณ)</label><div class="rng"><input type="range" id="crashYr" min="2" max="30" step="1"><output id="crashYrO"></output></div></div>
+    </div>
+    <div class="sc" id="sc"></div>
+    <div class="fig" style="min-height:320px"><svg id="sorrChart" role="img" aria-label="กราฟเปรียบเทียบเงินคงเหลือเมื่อเกิดวิกฤตต่างช่วงเวลา"></svg></div>
+    <div class="lg"><span><i style="background:var(--mintd)"></i>ไม่มีวิกฤต</span><span><i style="background:#c2415a"></i>วิกฤตปีแรกหลังเกษียณ</span><span><i style="background:var(--lavd)"></i><span id="lgK">วิกฤตปีที่ k</span></span></div>
+    <p class="note" style="margin:0">ทุกกรณีถอนเงินเท่ากันและใช้ผลตอบแทนเฉลี่ยเท่ากันในปีปกติ ต่างกันแค่ "ช่วงเวลา" ที่เจอวิกฤตเพียงครั้งเดียว ปีวิกฤตใช้ผลตอบแทนปีวิกฤตของพอร์ต (Max Drawdown) ทั้งปี ถ้าเจอตอนเงินต้นยังก้อนใหญ่และต้องถอนออกไปพร้อมกัน ความเสียหายจะทบไปทุกปีที่เหลือ</p>
+  </div>
+</section>
+</div>
 
 <section class="band two">
   <div class="card">
@@ -167,7 +287,7 @@ function calcWithdrawal(o) {
   for (let k = 1; k <= MAX; k++) {
     const prev = rows[k - 1].bal;
     if (prev <= 0) { depleted = true; break; }
-    const int = r2(prev * rper);
+    const int = r2(prev * (o.rateAt ? o.rateAt(k, rper) : rper));
     const w = Math.min(r2(prev + int), r2(first * Math.pow(1 + gper, type ? k : k - 1)));
     const extra = ex[k] || 0;
     rows.push({ n: k, date: edate(o.retire, ppy === 1 ? 12 * k : k), int, w, extra, bal: r2(prev - w - extra + int) });
@@ -224,7 +344,7 @@ listHandlers('exp', 'exp', false); listHandlers('ext', 'ext', true);
 $('addExp').onclick = () => { S.exp.push(['รายการใหม่', 0]); renderLists(); };
 $('addExt').onclick = () => { S.ext.push([12, 100000]); renderLists(); run(); };
 $('useExp').onclick = () => { S.W = S.exp.reduce((s, e) => s + num(e[1]), 0); $('W').value = fmt(S.W); run(); };
-$('reset').onclick = () => { S = JSON.parse(JSON.stringify(DEF)); fillForm(); run(); };
+$('reset').onclick = () => { S = JSON.parse(JSON.stringify(DEF)); fillForm(); if (P2.on) { P2.manualRate = S.rate; calcPort(); } run(); };
 
 $('f').addEventListener('input', e => { const t = e.target; if (!t.id) return;
   S[t.id] = t.type === 'date' ? t.value : num(t.value); run(); });
@@ -232,13 +352,14 @@ for (const el of document.querySelectorAll('[data-money]')) el.addEventListener(
 for (const g of ['freq', 'timing']) $(g).addEventListener('click', e => { const v = e.target.dataset.v; if (!v) return; S[g] = v;
   for (const b of $(g).children) b.setAttribute('aria-pressed', b.dataset.v === v); run(); });
 
-let R;
+let R, LAST;
 function run() {
   save();
   const [y, m, d] = (S.retire || '2019-10-01').split('-').map(Number);
   const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const extras = {}; for (const [n, a] of S.ext) extras[n] = (extras[n] || 0) + num(a);
-  R = calcWithdrawal({ P: S.P, retire: new Date(y, m - 1, d), today, rate: S.rate / 100, infl: S.infl / 100, W: S.W, freq: S.freq, timing: S.timing, age: S.age, extras });
+  LAST = { P: S.P, retire: new Date(y, m - 1, d), today, rate: S.rate / 100, infl: S.infl / 100, W: S.W, freq: S.freq, timing: S.timing, age: S.age, extras };
+  R = calcWithdrawal(LAST);
   const unit = R.ppy === 12 ? 'เดือน' : 'ปี';
   const st = $('status');
   if (R.depleted) {
@@ -260,6 +381,7 @@ function run() {
   ];
   $('kpis').innerHTML = k.map(([a, b]) => b ? `<div class="kpi"><b>${b}</b><span>${a}</span></div>` : `<div class="kpi"><b>&nbsp;</b><span>${a}</span></div>`).join('');
   draw(); table(unit);
+  if (P2.on) sorr();
 }
 
 function table() {
@@ -408,6 +530,47 @@ async function exportXlsx(btn) {
       ws4['!rows'][3] = { hpt: 24 }; ws4['!cols'] = [{ wch: 18 }, { wch: 18 }];
       X.utils.book_append_sheet(wb, ws4, 'ถอนพิเศษ');
     }
+    // ---- ส่วนที่ 2 ----
+    if (P2.on && SR) {
+      const live = P2.assets.filter(a => n2(a.w) > 0);
+      const ws5 = sheetOf(X, live.length + 12, 5); title(X, ws5, 'ส่วนที่ 2.1 · สัดส่วนสินทรัพย์ลงทุน', `ประมาณการ ณ วันที่ ${today}`, 5);
+      ['ประเภทสินทรัพย์', 'สัดส่วน', 'เฉลี่ย', 'ปีแย่', 'ปีวิกฤต'].forEach((t, c) => put(X, ws5, 3, c, t, xs({ b: true, f: XC.lav, h: c ? 'center' : 'left', ind: c ? 0 : 1 })));
+      live.forEach((a, i) => { const f = i % 2 ? XC.band : XC.white;
+        put(X, ws5, 4 + i, 0, a.n, xs({ f, ind: 1 })); put(X, ws5, 4 + i, 1, n2(a.w) / 100, xs({ f, h: 'right', nf: P, f: XC.butter }));
+        a.r.forEach((v, j) => put(X, ws5, 4 + i, 2 + j, n2(v) / 100, xs({ f, h: 'right', nf: P, c: n2(v) < 0 ? 'C2415A' : XC.ink }))); });
+      const t5 = 4 + live.length;
+      put(X, ws5, t5, 0, 'พอร์ตรวม', xs({ b: true, f: XC.mint, ind: 1, tb: true })); put(X, ws5, t5, 1, port.sum / 100, xs({ b: true, f: XC.mint, h: 'right', nf: P, tb: true }));
+      [port.avg, port.bad, port.cri].forEach((v, j) => put(X, ws5, t5, 2 + j, v / 100, xs({ b: true, f: XC.mint, h: 'right', nf: P, tb: true, c: v < 0 ? 'C2415A' : XC.ink })));
+      put(X, ws5, t5 + 2, 0, port.valid ? 'พอร์ตผ่านเงื่อนไขทั้งหมด · ผลตอบแทนเฉลี่ยใช้เป็นผลตอบแทนของแผนในส่วนที่ 1' : 'พอร์ตยังไม่ครบ 100% หรือยังไม่ผ่านเงื่อนไข', xs({ i: true, sz: 10, c: port.valid ? XC.mintd : 'C2415A', bd: false }));
+      ws5['!merges'].push({ s: { r: t5 + 2, c: 0 }, e: { r: t5 + 2, c: 4 } });
+      ws5['!ref'] = X.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: t5 + 2, c: 4 } });
+      ws5['!rows'][3] = { hpt: 24 }; ws5['!rows'][t5] = { hpt: 24 };
+      ws5['!cols'] = [{ wch: 24 }, { wch: 11 }, { wch: 11 }, { wch: 11 }, { wch: 11 }];
+      X.utils.book_append_sheet(wb, ws5, 'พอร์ตลงทุน');
+
+      const sc = [['ไม่มีวิกฤต', SR.none], [`${SR.sevT}ปีแรกหลังเกษียณ`, SR.early], [`${SR.sevT}ปีที่ ${SR.k} หลังเกษียณ`, SR.late]];
+      const ppy = SR.none.ppy, yrs = Math.ceil(Math.max(...sc.map(([, s]) => s.n)) / ppy);
+      const ws6 = sheetOf(X, yrs + 14, 4);
+      title(X, ws6, 'ส่วนที่ 2.2 · จำลองวิกฤตหลังเกษียณ (SORR)', `ความรุนแรง: ${SR.sevT} ${pc(SR.dd)} ทั้งปี · ปีปกติผลตอบแทน ${pc(S.rate)} · ถอนเงินเท่ากันทุกกรณี`, 4);
+      ['', ...sc.map(x => x[0])].forEach((t, c) => put(X, ws6, 3, c, t, xs({ b: true, f: XC.lav, h: 'center', w: true })));
+      const cols = ['', XC.mint, 'FFD6DE', XC.lav];
+      const lines = [['เงินหมดเมื่ออายุ (ปี)', s => s.depleted ? s.ageOut : 'เกิน 100 ปี', Y], ['จำนวนงวดที่ถอนได้', s => s.n, I], ['จำนวนเงินรวมที่นำออก (บาท)', s => s.totalOut, M], ['ผลประโยชน์รวม (บาท)', s => s.totalInt, M]];
+      lines.forEach(([lab, fn, nf], i) => { put(X, ws6, 4 + i, 0, lab, xs({ ind: 1, b: i === 0 }));
+        sc.forEach(([, s], c) => put(X, ws6, 4 + i, c + 1, fn(s), xs({ h: 'right', nf, b: i === 0, sz: i === 0 ? 13 : 11, f: i === 0 ? cols[c + 1] : undefined }))); });
+      ws6['!rows'][3] = { hpt: 30 }; ws6['!rows'][4] = { hpt: 24 };
+      const h0 = 9;
+      ['อายุสิ้นปี', 'คงเหลือ · ไม่มีวิกฤต', 'คงเหลือ · ' + sc[1][0], 'คงเหลือ · ' + sc[2][0]].forEach((t, c) => put(X, ws6, h0, c, t, xs({ b: true, f: XC.lav, h: 'center', w: true })));
+      ws6['!rows'][h0] = { hpt: 32 };
+      const balAt = (s, yr) => { const r = s.rows.find(q => q.n === yr * ppy); return r ? Math.max(0, r.bal) : (yr * ppy > s.n ? 0 : null); };
+      for (let yr = 1; yr <= yrs; yr++) { const rr = h0 + yr, f = (yr === 1 || yr === SR.k) ? XC.peach : (yr % 2 ? XC.white : XC.band);
+        put(X, ws6, rr, 0, SR.none.ageRet + yr, xs({ f, h: 'center', nf: Y }));
+        sc.forEach(([, s], c) => put(X, ws6, rr, c + 1, balAt(s, yr), xs({ f, h: 'right', nf: M, c: balAt(s, yr) === 0 ? XC.mute : XC.ink }))); }
+      put(X, ws6, h0 + yrs + 2, 0, `แถวสีพีช = ปีที่เกิด${SR.sevT} (ปีที่ 1 และปีที่ ${SR.k})`, xs({ i: true, sz: 10, c: XC.mute, bd: false }));
+      ws6['!merges'].push({ s: { r: h0 + yrs + 2, c: 0 }, e: { r: h0 + yrs + 2, c: 3 } });
+      ws6['!ref'] = X.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: h0 + yrs + 2, c: 3 } });
+      ws6['!cols'] = [{ wch: 30 }, { wch: 19 }, { wch: 19 }, { wch: 19 }];
+      X.utils.book_append_sheet(wb, ws6, 'จำลองวิกฤต');
+    }
     wb.Props = { Title: 'แผนถอนเงินหลังเกษียณ' };
     const t = new Date(), p = n => String(n).padStart(2, '0');
     X.writeFile(wb, `แผนถอนเงิน-${t.getFullYear()}-${p(t.getMonth() + 1)}-${p(t.getDate())}.xlsx`, { compression: true });
@@ -415,9 +578,161 @@ async function exportXlsx(btn) {
   } catch (e) { console.error(e); say('สร้างไฟล์ไม่สำเร็จ ลองใหม่อีกครั้ง หรือเปิดหน้านี้ในเบราว์เซอร์ปกติ'); }
   btn.disabled = false;
 }
+
+/* ================= ส่วนที่ 2 · จัดพอร์ต + SORR ================= */
+const BASE = [
+  { k: 'bond', n: 'ตราสารหนี้ไทย', r: [2, 2, 2], c: '#9fb4c9', w: 50 },
+  { k: 're', n: 'อสังหาทั่วโลก', r: [5.5, -10, -20], c: '#e0a77d', w: 10 },
+  { k: 'geq', n: 'หุ้นทั่วโลก', r: [6.6, -10, -35], c: '#6f9fd8', w: 20 },
+  { k: 'teq', n: 'หุ้นไทย', r: [5.3, -10, -40], c: '#3f6aa3', w: 20 },
+  { k: 'gold', n: 'ทองคำ', r: [2, 0, 5], c: '#f0c75e', w: 0 },
+  { k: 'multi', n: 'Multi assets', r: [6, -3, -10], c: '#5fb8a3', w: 0 }];
+const EXTRA_C = ['#b49be6', '#e58fa3', '#8fd0c2', '#f2a07b', '#9cc3ea', '#c9a27e'];
+const EPS = 1e-9, LAB = ['เฉลี่ย', 'ปีแย่', 'ปีวิกฤต'];
+const RULES = [
+  { k: 're', t: 'อสังหาไม่เกิน 25%', f: w => w.re <= 25 + EPS, why: w => `ตอนนี้ ${pw(w.re)}` },
+  { k: 'gold', t: 'ทองคำไม่เกิน 12%', f: w => w.gold <= 12 + EPS, why: w => `ตอนนี้ ${pw(w.gold)}` },
+  { k: 'gr', t: 'ทองคำ + อสังหา รวมไม่เกิน 25%', f: w => w.gold + w.re <= 25 + EPS, why: w => `ตอนนี้ ${pw(w.gold + w.re)}` },
+  { k: 'multi', t: 'Multi assets ใช้ร่วมกับหุ้นทั่วโลกหรืออสังหาไม่ได้', f: w => !(w.multi > 0 && (w.geq > 0 || w.re > 0)), why: () => 'มีทั้งสองอย่างในพอร์ต' }];
+const p2fresh = () => ({ on: false, assets: BASE.map(a => ({ ...a, r: a.r.slice() })), rules: { re: true, gold: true, gr: true, multi: true }, sev: 'cri', k: 10, manualRate: null, seq: 0 });
+let P2 = p2fresh();
+try { const d = JSON.parse(localStorage.getItem('rw-p2')); if (d && Array.isArray(d.assets)) P2 = Object.assign(p2fresh(), d); } catch (e) {}
+const p2save = () => { try { localStorage.setItem('rw-p2', JSON.stringify(P2)) } catch (e) {} };
+const n2 = v => { const x = parseFloat(String(v).replace(/,/g, '').replace('−', '-')); return isFinite(x) ? x : 0; };
+const pc = v => (v < -0.0049 ? '−' : '') + Math.abs(v).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
+const pw = v => v.toLocaleString('th-TH', { maximumFractionDigits: 2 }) + '%';
+let port = { avg: 0, bad: 0, cri: 0, valid: false, sum: 0 };
+
+function renderRows() {
+  $('atb').innerHTML = P2.assets.map((a, i) => `<tr data-i="${i}">
+    <td><div class="nmw"><span class="sw" style="background:${a.c}"></span>${a.k ? esc(a.n) : `<input class="nmin" data-f="n" value="${esc(a.n)}" aria-label="ชื่อสินทรัพย์">`}</div></td>
+    <td class="c"><span class="pin w"><input data-f="w" inputmode="decimal" value="${esc(a.w)}" aria-label="สัดส่วน ${esc(a.n)}"><span>%</span></span></td>
+    ${a.r.map((v, j) => `<td class="c"><span class="pin"><input data-f="r${j}" inputmode="decimal" value="${esc(v)}" class="${n2(v) < 0 ? 'neg' : ''}" aria-label="${esc(a.n)} ผลตอบแทน${LAB[j]}"><span>%</span></span></td>`).join('')}
+    <td class="x">${a.k ? '' : `<button type="button" class="del" data-del="${i}" aria-label="ลบ ${esc(a.n)}">×</button>`}</td></tr>`).join('');
+}
+function renderRules() {
+  $('rules').innerHTML = '<h2 style="font-size:17px;margin:0 0 2px">เงื่อนไขการจัดพอร์ต</h2>' + RULES.map(r => `<label class="rule"><input type="checkbox" data-rule="${r.k}" ${P2.rules[r.k] !== false ? 'checked' : ''}><span>${r.t}</span><span class="st" id="st-${r.k}"></span></label>`).join('');
+}
+function calcPort() {
+  let sum = 0; const res = [0, 0, 0], w = { bond: 0, re: 0, geq: 0, teq: 0, gold: 0, multi: 0 };
+  for (const a of P2.assets) { const v = Math.max(0, n2(a.w)); sum += v; if (a.k) w[a.k] += v; a.r.forEach((x, j) => res[j] += v * n2(x) / 100); }
+  const sumOk = Math.abs(sum - 100) < 1e-6;
+  $('wsum').textContent = pw(sum); $('wsum').style.color = sumOk ? 'var(--mintd)' : '#c2415a';
+  $('wleft').textContent = sumOk ? 'ครบ 100%' : sum < 100 ? `ขาดอีก ${pw(100 - sum)}` : `เกิน ${pw(sum - 100)}`;
+  $('wleft').style.color = sumOk ? 'var(--mintd)' : '#c2415a';
+  const bad = [];
+  for (const r of RULES) { const st = $('st-' + r.k);
+    if (P2.rules[r.k] === false) { st.className = 'st off'; st.textContent = 'ไม่ใช้'; continue; }
+    const ok = r.f(w); st.className = 'st ' + (ok ? 'ok' : 'no'); st.textContent = ok ? '✓ ผ่าน' : 'ไม่ผ่าน · ' + r.why(w); if (!ok) bad.push(r.t); }
+  const valid = sumOk && !bad.length;
+  $('verdict').className = 'verdict ' + (valid ? 'ok' : 'no');
+  $('verdict').textContent = valid ? 'พอร์ตนี้ผ่านเงื่อนไขทั้งหมด' : 'ยังไม่ผ่าน: ' + [...(sumOk ? [] : ['สัดส่วนต้องรวมเป็น 100%']), ...bad].join(' / ');
+  $('pAvg').textContent = pc(res[0]); $('pBad').textContent = pc(res[1]); $('pCri').textContent = pc(res[2]);
+  const live = P2.assets.filter(a => n2(a.w) > 0);
+  $('mix').innerHTML = live.map(a => `<span style="width:${n2(a.w) / Math.max(sum, 100) * 100}%;background:${a.c}" title="${esc(a.n)} ${pw(n2(a.w))}"></span>`).join('');
+  $('mixl').innerHTML = live.map(a => `<span><i class="sw" style="background:${a.c}"></i>${esc(a.n)} ${pw(n2(a.w))}</span>`).join('');
+  port = { avg: res[0], bad: res[1], cri: res[2], valid, sumOk, sum };
+  syncRate();
+}
+function syncRate() {
+  const on = !!P2.on, box = $('rateBox'), hint = $('rateHint');
+  $('useP2').checked = on; $('part2').hidden = !on; $('p1h').hidden = !on;
+  $('rate').readOnly = on; box.classList.toggle('linked', on); hint.hidden = !on;
+  if (on) {
+    const v = Math.round(port.avg * 100) / 100;
+    if (S.rate !== v) { S.rate = v; $('rate').value = v; }
+    hint.className = 'rhint' + (port.valid ? '' : ' no');
+    hint.textContent = port.valid ? 'มาจากพอร์ตในส่วนที่ 2' : 'พอร์ตในส่วนที่ 2 ยังไม่ครบ 100% หรือไม่ผ่านเงื่อนไข';
+  }
+  run();
+}
+
+/* ---- SORR ---- */
+function sim(year) {
+  const dd = (P2.sev === 'bad' ? port.bad : port.cri) / 100, ppy = R.ppy;
+  const per = ppy === 1 ? dd : Math.pow(1 + dd, 1 / 12) - 1;
+  if (!year) return calcWithdrawal(LAST);
+  return calcWithdrawal({ ...LAST, rateAt: (k, rp) => (k > (year - 1) * ppy && k <= year * ppy) ? per : rp });
+}
+const yrsOf = s => s.depleted ? s.n / s.ppy : Infinity;
+const ageTxt = s => s.depleted ? fmt(s.ageOut, 1) + ' ปี' : 'เกิน 100 ปี';
+const lossIn = (s, year) => s.rows.filter(r => r.n > (year - 1) * s.ppy && r.n <= year * s.ppy).reduce((t, r) => t + r.int, 0);
+let SR = null;
+function sorr() {
+  const none = R, kmax = Math.max(2, Math.min(40, isFinite(yrsOf(none)) ? Math.ceil(yrsOf(none)) : 40));
+  const rng = $('crashYr'); rng.max = kmax; if (P2.k > kmax) P2.k = kmax; if (P2.k < 2) P2.k = 2; rng.value = P2.k;
+  $('crashYrO').textContent = 'ปีที่ ' + P2.k; $('lgK').textContent = `วิกฤตปีที่ ${P2.k} หลังเกษียณ`;
+  for (const b of $('sev').children) b.setAttribute('aria-pressed', b.dataset.v === P2.sev);
+  const early = sim(1), late = sim(P2.k);
+  const dd = P2.sev === 'bad' ? port.bad : port.cri, sevT = P2.sev === 'bad' ? 'ปีแย่' : 'วิกฤต';
+  SR = { none, early, late, dd, sevT, k: P2.k };
+  $('sorrLab').textContent = `ถ้าเจอ${sevT} ${pc(dd)} ในปีแรกหลังเกษียณ เงินหมดเมื่ออายุ`;
+  $('sorrBig').textContent = ageTxt(early);
+  const gap = (a, b) => isFinite(yrsOf(a)) && isFinite(yrsOf(b)) ? yrsOf(b) - yrsOf(a) : null;
+  const g1 = gap(early, none), g2 = gap(early, late);
+  const parts = [];
+  if (!isFinite(yrsOf(none)) && isFinite(yrsOf(early))) parts.push('ทั้งที่ถ้าไม่มีวิกฤต เงินอยู่ได้เกิน 100 ปี');
+  else if (g1 !== null) parts.push(g1 > 0.05 ? `เร็วกว่ากรณีไม่มีวิกฤต ${fmt(g1, 1)} ปี (อายุ ${fmt(none.ageOut, 1)})` : 'ใกล้เคียงกรณีไม่มีวิกฤต');
+  if (g2 !== null && g2 > 0.05) parts.push(`และเร็วกว่าเจอ${sevT}ครั้งเดียวกันในปีที่ ${P2.k} อยู่ ${fmt(g2, 1)} ปี`);
+  $('sorrSub').textContent = parts.join(' ');
+  const card = (cls, t, s, yr) => `<div class="${cls}"><span>${t}</span><b>${ageTxt(s)}</b><small>${s.depleted ? `ถอนได้ ${fmt(s.n)} งวด` : `ยังเหลือ ${fmt(s.rows.at(-1).bal)} บาท`}</small>${yr ? `<small>ปี${sevT}เงินลดจากผลตอบแทน ${fmt(-lossIn(s, yr))} บาท</small>` : `<small>ผลตอบแทน ${pc(S.rate)} ทุกปี</small>`}</div>`;
+  $('sc').innerHTML = card('k1', 'ไม่มีวิกฤต', none, 0) + card('k2', `${sevT}ปีแรกหลังเกษียณ`, early, 1) + card('k3', `${sevT}ปีที่ ${P2.k} หลังเกษียณ`, late, P2.k);
+  drawSorr();
+}
+const sv = $('sorrChart');
+function drawSorr() {
+  if (!SR || $('part2').hidden) return;
+  const W = sv.clientWidth, H = sv.clientHeight; if (!W || !H) return;
+  const sm = W < 520, L = sm ? 44 : 64, Rp = 16, T = 18, B = 30, ppy = SR.none.ppy, a0 = SR.none.ageRet;
+  const ser = [[SR.none, 'var(--mintd)'], [SR.early, '#c2415a'], [SR.late, 'var(--lavd)']];
+  const span = Math.min(100, Math.max(...ser.map(([s]) => s.n / ppy)) + 1);
+  const a1 = a0 + Math.max(span, 2);
+  const maxB = Math.max(...ser.map(([s]) => Math.max(...s.rows.map(r => r.bal))), 1);
+  const x = a => L + (a - a0) / (a1 - a0) * (W - L - Rp), y = v => T + (1 - Math.max(v, 0) / maxB) * (H - T - B);
+  let g = '';
+  const band = (yr, c) => `<rect x="${x(a0 + yr - 1)}" y="${T}" width="${Math.max(1, x(a0 + yr) - x(a0 + yr - 1))}" height="${H - T - B}" fill="${c}" opacity=".18"/>`;
+  g += band(1, '#c2415a') + band(SR.k, '#7a5fd0');
+  const step = maxB > 4e6 ? 1e6 : maxB > 1.5e6 ? 5e5 : maxB > 4e5 ? 1e5 : 5e4;
+  for (let v = 0; v <= maxB; v += step) g += `<line x1="${L}" x2="${W - Rp}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="var(--mute)">${v >= 1e6 ? fmt(v / 1e6, v % 1e6 ? 1 : 0) + ' ล.' : fmt(v / 1e3) + 'K'}</text>`;
+  const sp = a1 - a0, ast = sp > 30 ? 10 : sp > 12 ? 5 : sp > 5 ? 2 : 1;
+  for (let a = Math.ceil(a0 / ast) * ast; a <= a1; a += ast) g += `<text x="${x(a)}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--mute)">${sm ? a : 'อายุ ' + a}</text>`;
+  ser.forEach(([s, c], si) => {
+    const pts = s.rows.filter(r => r.n % ppy === 0 || r === s.rows.at(-1)).map(r => `${x(a0 + r.n / ppy).toFixed(1)},${y(r.bal).toFixed(1)}`);
+    g += `<polyline points="${pts.join(' ')}" fill="none" stroke="${c}" stroke-width="${si ? 2.5 : 3}" stroke-linejoin="round"${si === 2 ? ' stroke-dasharray="7 5"' : ''}/>`;
+    if (s.depleted) { const px = x(s.ageOut); g += `<circle cx="${px}" cy="${y(0)}" r="6" fill="${c}" stroke="var(--card)" stroke-width="2"/>`;
+      g += `<text x="${px}" y="${y(0) - 12 - si * 16}" text-anchor="${px > W - 70 ? 'end' : 'middle'}" font-size="12.5" font-weight="600" fill="${c}">${sm ? fmt(s.ageOut, 1) : 'หมด อายุ ' + fmt(s.ageOut, 1)}</text>`; }
+  });
+  sv.innerHTML = g;
+}
+new ResizeObserver(drawSorr).observe(sv);
+
+$('atb').addEventListener('input', e => {
+  const tr = e.target.closest('tr'), f = e.target.dataset.f; if (!tr || !f) return;
+  const a = P2.assets[+tr.dataset.i];
+  if (f === 'n') a.n = e.target.value; else if (f === 'w') a.w = e.target.value; else { const j = +f[1]; a.r[j] = e.target.value; e.target.classList.toggle('neg', n2(e.target.value) < 0); }
+  p2save(); calcPort();
+});
+$('atb').addEventListener('click', e => { const d = e.target.dataset.del; if (d == null) return; P2.assets.splice(+d, 1); p2save(); renderRows(); calcPort(); });
+$('rules').addEventListener('change', e => { const k = e.target.dataset.rule; if (!k) return; P2.rules[k] = e.target.checked; p2save(); calcPort(); });
+$('fillBond').onclick = () => { const b = P2.assets.find(a => a.k === 'bond'); if (!b) return;
+  b.w = Math.max(0, Math.round((Math.max(0, n2(b.w)) + 100 - port.sum) * 100) / 100); p2save(); renderRows(); calcPort(); };
+$('addAsset').onclick = () => { P2.seq = (P2.seq || 0) + 1; const extra = P2.assets.filter(a => !a.k).length;
+  P2.assets.push({ n: `สินทรัพย์ใหม่ ${P2.seq}`, r: [0, 0, 0], w: 0, c: EXTRA_C[extra % EXTRA_C.length] });
+  p2save(); renderRows(); calcPort(); const inp = $('atb').querySelector('tr:last-child .nmin'); if (inp) { inp.focus(); inp.select(); } };
+$('resetR').onclick = () => { P2.assets.forEach(a => { const b = BASE.find(x => x.k && x.k === a.k); if (b) a.r = b.r.slice(); }); p2save(); renderRows(); calcPort(); };
+$('clearW').onclick = () => { P2.assets.forEach(a => a.w = 0); p2save(); renderRows(); calcPort(); };
+$('useP2').addEventListener('change', e => {
+  const on = e.target.checked;
+  if (on) P2.manualRate = S.rate; else { S.rate = P2.manualRate ?? DEF.rate; $('rate').value = S.rate; }
+  P2.on = on; p2save(); calcPort();
+  if (on) $('part2').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+});
+$('sev').addEventListener('click', e => { const v = e.target.dataset.v; if (!v) return; P2.sev = v; p2save(); sorr(); });
+$('crashYr').addEventListener('input', e => { P2.k = +e.target.value; p2save(); sorr(); });
+
 for (const id of ['dl1', 'dl2']) $(id).onclick = e => exportXlsx(e.currentTarget);
 const ro = new ResizeObserver(draw); ro.observe(svg);
-fillForm(); run();
+fillForm(); renderRows(); renderRules(); calcPort();
 }
 </script>
 </body>
