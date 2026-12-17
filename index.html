@@ -68,6 +68,21 @@ th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
 tr.yr td{background:var(--lav)}
 tr.end td{background:var(--peach)}
 footer{color:var(--mute);font-size:13px}
+/* แท็บด้านบน */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:4px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;width:max-content;max-width:100%}
+.tabs button{border:0;background:none;font:inherit;font-size:15px;font-weight:600;color:var(--mute);padding:10px 20px;border-radius:999px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:linear-gradient(120deg,var(--mint),var(--sky));color:var(--ink)}
+.pv-grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.pv-grid{grid-template-columns:minmax(0,1fr)}}
+.pv-res{border-radius:20px;padding:18px 22px;background:linear-gradient(135deg,var(--lav),var(--sky))}
+.pv-res .big{font-size:clamp(34px,6vw,52px)}
+.pv-res p{margin:4px 0 0}
+.bars{display:grid;gap:4px;font-size:13px}
+.bar{display:grid;grid-template-columns:52px minmax(0,1fr) 92px;gap:8px;align-items:center}
+.bar .tr{height:16px;border-radius:999px;background:var(--bg);position:relative;overflow:hidden}
+.bar .tr i{position:absolute;inset:0 auto 0 0;border-radius:999px}
+.bar .nom{background:var(--peach)}.bar .real{background:var(--lavd);opacity:.75}
+.bar b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 /* ใส่สินทรัพย์ลงทุนเอง */
 .p2bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;background:linear-gradient(120deg,var(--lav),var(--sky));border-radius:20px;padding:14px 20px}
 .p2bar label.big{display:inline-flex;align-items:center;gap:10px;font-family:Mitr,"Noto Sans Thai",sans-serif;font-size:18px;font-weight:500;cursor:pointer;margin:0;color:var(--ink)}
@@ -154,8 +169,14 @@ label.own input{flex:none;width:16px;height:16px;min-height:0;padding:0;accent-c
   <h1>แผนถอนเงินหลังเกษียณ</h1>
   <p>ใส่เงินก้อนวันเกษียณกับเงินที่จะถอนใช้ แล้วดูว่าเงินจะอยู่ได้ถึงอายุเท่าไร</p>
 </header>
+<nav class="band" style="padding-top:4px;padding-bottom:0" aria-label="เลือกหน้า">
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tabBtnW" data-t="w">ประมาณการถอนเงิน</button>
+    <button type="button" role="tab" id="tabBtnP" data-t="p">มูลค่ารายได้คงที่</button>
+  </div>
+</nav>
 
-<main>
+<main id="tabW">
 <section class="band" style="padding-bottom:0;padding-top:12px">
   <div class="p2bar">
     <label class="big"><input type="checkbox" id="useExpT"> ใส่รายการค่าใช้จ่ายเอง</label>
@@ -283,6 +304,35 @@ label.own input{flex:none;width:16px;height:16px;min-height:0;padding:0;accent-c
     <p class="insight" id="mcInsight"></p>
     <div class="scroll" style="max-height:420px"><table class="mct" id="mcTbl"><thead><tr><th>อันดับ</th><th>สถานการณ์</th><th>ปีที่เกิดวิกฤต (หลังเกษียณ)</th><th>ผลตอบแทน 5 ปีแรก</th><th>ผลตอบแทนเฉลี่ย 40 ปี</th><th>เงินหมดเมื่ออายุ</th></tr></thead><tbody></tbody></table></div>
     <p class="note" style="margin:0">วิธีสุ่ม: แต่ละสถานการณ์สุ่มปีที่เกิดวิกฤต 5 ครั้งในช่วง 40 ปีหลังเกษียณ ห่างกันอย่างน้อย 5 ปี ปีวิกฤตได้ผลตอบแทนเท่ากับ Max DD ปีอื่นสุ่มขึ้นลงตามความผันผวน (SD) แล้วปรับให้ผลตอบแทนเฉลี่ยทบต้นตลอด 40 ปีเท่ากับผลตอบแทนเฉลี่ยของพอร์ตพอดี หลังปีที่ 40 ใช้ผลตอบแทนเฉลี่ย ถอนเงินเท่ากันทุกสถานการณ์ เรียงจากเงินหมดเร็วไปช้า แถวสีครีม = เงินหมดก่อนอายุเป้าหมาย เป็นการจำลองเพื่อให้เห็นภาพความเสี่ยง ไม่ใช่การพยากรณ์</p>
+  </div>
+</section>
+</main>
+
+<main id="tabP" hidden>
+<section class="band" style="padding-top:16px">
+  <div class="pv-grid">
+    <form class="card" id="pvf" autocomplete="off" style="background:linear-gradient(180deg,var(--butter),var(--card) 140px)">
+      <div class="form-h"><h2>รายได้คงที่หลังเกษียณ</h2><span class="chip">✎ กรอกได้</span></div>
+      <p class="hint">เช่น บำนาญหรือเงินที่ได้เท่าเดิมทุกเดือนจนเสียชีวิต ตัวเลขเท่าเดิมแต่ค่าของเงินลดลงทุกปีตามเงินเฟ้อ</p>
+      <label for="pvP">รายได้คงที่ต่อเดือน</label>
+      <div class="unit"><input id="pvP" inputmode="numeric" placeholder="เช่น 5,000"><span>บาท</span></div>
+      <div class="row2">
+        <div><label for="pvR">อายุเกษียณ</label><div class="unit"><input id="pvR" type="number" step="1"><span>ปี</span></div></div>
+        <div><label for="pvL">อายุขัย</label><div class="unit"><input id="pvL" type="number" step="1"><span>ปี</span></div></div>
+      </div>
+      <label for="pvI">อัตราเงินเฟ้อ</label>
+      <div class="unit"><input id="pvI" type="number" step="0.1"><span>%/ปี</span></div>
+      <label>วิธีคิด</label>
+      <div class="seg" id="pvM"><button type="button" data-v="m">คิดเป็นรายเดือน</button><button type="button" data-v="l">คิดเป็นเงินก้อนในวันเกษียณ</button></div>
+      <div id="pvDBox"><label for="pvD">อัตราคิดลด (ผลตอบแทนหลังเกษียณ)</label><div class="unit"><input id="pvD" type="number" step="0.1"><span>%/ปี</span></div></div>
+      <div style="display:flex;gap:10px;margin-top:16px"><button type="button" class="btn" id="pvReset">ค่าตัวอย่าง</button></div>
+    </form>
+    <div class="hero">
+      <div class="pv-res"><span id="pvLab"></span><div class="big" id="pvBig">–</div><p id="pvSub"></p></div>
+      <div class="kpis" id="pvK"></div>
+      <div class="card"><h2 style="font-size:17px;margin:0 0 4px" id="pvBarsH"></h2><p class="note" style="margin:0 0 10px" id="pvBarsN"></p><div class="bars" id="pvBars"></div></div>
+      <p class="note" id="pvHow" style="margin:0"></p>
+    </div>
   </div>
 </section>
 </main>
@@ -805,7 +855,62 @@ new ResizeObserver(drawMc).observe(mv);
 
 for (const id of ['dl1', 'dl2']) $(id).onclick = e => exportXlsx(e.currentTarget);
 const ro = new ResizeObserver(draw); ro.observe(svg);
-fillForm(); renderRows(); renderRules(); calcPort();
+
+/* ================= แท็บ: มูลค่ารายได้คงที่ ================= */
+const PVDEF = { P: 5000, R: 60, L: 85, I: 3, D: 3, M: 'm' };
+let PV = { ...PVDEF }, TAB = 'w';
+try { const d = JSON.parse(localStorage.getItem('rw-pv')); if (d) PV = Object.assign({ ...PVDEF }, d); } catch (e) {}
+try { TAB = localStorage.getItem('rw-tab') || 'w'; } catch (e) {}
+const pvSave = () => { try { localStorage.setItem('rw-pv', JSON.stringify(PV)); localStorage.setItem('rw-tab', TAB); } catch (e) {} };
+function setTab(t) {
+  TAB = t === 'p' ? 'p' : 'w'; pvSave();
+  $('tabW').hidden = TAB !== 'w'; $('tabP').hidden = TAB !== 'p';
+  $('tabBtnW').setAttribute('aria-selected', TAB === 'w'); $('tabBtnP').setAttribute('aria-selected', TAB === 'p');
+  if (TAB === 'w') { draw(); if (P2.sOn) drawMc(); } else pvRun();
+}
+function pvFill() {
+  $('pvP').value = fmt(PV.P); $('pvR').value = PV.R; $('pvL').value = PV.L; $('pvI').value = PV.I; $('pvD').value = PV.D;
+  for (const b of $('pvM').children) b.setAttribute('aria-pressed', b.dataset.v === PV.M);
+}
+function pvRun() {
+  const P = num(PV.P), R = Math.round(num(PV.R)), L = Math.round(num(PV.L)), i = num(PV.I) / 100, d = num(PV.D) / 100, N = L - R;
+  const lump = PV.M === 'l';
+  $('pvDBox').hidden = !lump;
+  if (!(P > 0) || !(N > 0)) { $('pvLab').textContent = ''; $('pvBig').textContent = '–'; $('pvSub').textContent = !(N > 0) ? 'อายุขัยต้องมากกว่าอายุเกษียณ' : 'กรอกรายได้คงที่ต่อเดือน'; $('pvK').innerHTML = ''; $('pvBars').innerHTML = ''; $('pvHow').textContent = ''; return; }
+  // ปีที่ t (t = 0..N-1) นับจากวันเกษียณ: ได้ P บาท/เดือนเท่าเดิม แต่ค่าเงินจริง = P / (1+i)^t
+  const rows = Array.from({ length: N }, (_, t) => ({ t, age: R + t, real: P / Math.pow(1 + i, t), pv: 12 * P / Math.pow(1 + d, t) }));
+  const avgReal = rows.reduce((s, r) => s + r.real, 0) / N, lastReal = rows[N - 1].real, npv = rows.reduce((s, r) => s + r.pv, 0);
+  const total = 12 * P * N;
+  if (!lump) {
+    $('pvLab').textContent = `ได้ ${fmt(P)} บาท/เดือนคงที่ ตั้งแต่อายุ ${R} ถึง ${L} ปี มีค่าเท่ากับเงินที่ปรับตามเงินเฟ้อเฉลี่ยเดือนละ`;
+    $('pvBig').textContent = fmt(avgReal) + ' บาท';
+    $('pvSub').textContent = `(ค่าเงิน ณ วันเกษียณ) หรือประมาณ ${fmt(avgReal / P * 100)}% ของตัวเลขที่ได้รับ เพราะเงินเฟ้อ ${pc(num(PV.I))} ต่อปีทำให้ค่าเงินลดลงทุกปี`;
+    $('pvK').innerHTML = [[fmt(P) + ' บาท', 'ค่าจริงปีแรก (อายุ ' + R + ')'], [fmt(rows[Math.min(9, N - 1)].real) + ' บาท', `ค่าจริงปีที่ ${Math.min(10, N)} (อายุ ${rows[Math.min(9, N - 1)].age})`], [fmt(lastReal) + ' บาท', `ค่าจริงปีสุดท้าย (อายุ ${L - 1})`], [N + ' ปี', 'จำนวนปีที่ได้รับ']]
+      .map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+    $('pvHow').textContent = `วิธีคิด: ปีที่ t หลังเกษียณ (t = 0 ถึง ${N - 1}) เงิน ${fmt(P)} บาทมีค่าจริงเท่ากับ ${fmt(P)} ÷ (1 + ${pc(num(PV.I))})^t แล้วเฉลี่ยทุกปี ได้ ${fmt(avgReal)} บาท/เดือน คือถ้าวางแผนค่าใช้จ่ายแบบปรับตามเงินเฟ้อ รายได้ก้อนนี้ช่วยได้เท่ากับค่าใช้จ่ายเดือนละ ${fmt(avgReal)} บาท (ราคา ณ วันเกษียณ) ไม่ใช่ ${fmt(P)} บาท`;
+  } else {
+    $('pvLab').textContent = `ได้ ${fmt(P)} บาท/เดือนคงที่ ตั้งแต่อายุ ${R} ถึง ${L} ปี คิดเป็นเงินก้อน (NPV) ณ วันเกษียณ`;
+    $('pvBig').textContent = fmt(npv) + ' บาท';
+    $('pvSub').textContent = `คิดลดด้วย ${pc(num(PV.D))} ต่อปี เทียบกับรับรวมทั้งหมด ${fmt(total)} บาท (ตัวเลขยังไม่หักผลของเวลา)`;
+    $('pvK').innerHTML = [[fmt(total) + ' บาท', `รับรวม ${N} ปี (ไม่คิดลด)`], [fmt(npv) + ' บาท', 'มูลค่า ณ วันเกษียณ (NPV)'], [fmt(npv / total * 100) + '%', 'NPV เทียบกับรับรวม'], [N + ' ปี', 'จำนวนปีที่ได้รับ']]
+      .map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+    $('pvHow').textContent = `วิธีคิด: NPV = Σ 12 × ${fmt(P)} ÷ (1 + ${pc(num(PV.D))})^t สำหรับ t = 0 ถึง ${N - 1} (รับต้นปี คิดเป็นรายปี) คือเงินก้อนที่ต้องมี ณ วันเกษียณ ถ้าจะจ่ายตัวเองเดือนละ ${fmt(P)} บาทคงที่ไปจนอายุ ${L} ปี โดยเงินที่เหลือได้ผลตอบแทน ${pc(num(PV.D))} ต่อปี ใช้นำไปรวมกับเงินก้อนอื่นในวันเกษียณได้`;
+  }
+  // แถบเทียบรายปี (ทุก 5 ปี + ปีสุดท้าย)
+  const pick = rows.filter(r => r.t % 5 === 0 || r.t === N - 1);
+  const mx = lump ? 12 * P : P;
+  $('pvBarsH').textContent = lump ? 'มูลค่า ณ วันเกษียณของเงินที่ได้แต่ละปี' : 'ค่าจริงของเงินที่ได้แต่ละปี';
+  $('pvBarsN').textContent = lump ? `แถบส้ม = รับจริงปีละ ${fmt(12 * P)} บาท · แถบม่วง = มูลค่าเมื่อคิดลดกลับมาวันเกษียณ` : `แถบส้ม = ตัวเลขที่ได้รับ ${fmt(P)} บาท/เดือน · แถบม่วง = ค่าจริงหลังเงินเฟ้อ`;
+  $('pvBars').innerHTML = pick.map(r => { const v = lump ? r.pv : r.real;
+    return `<div class="bar"><span>อายุ ${r.age}</span><div class="tr"><i class="nom" style="width:100%"></i><i class="real" style="width:${(v / mx * 100).toFixed(1)}%"></i></div><b>${fmt(v)}</b></div>`; }).join('');
+}
+$('pvf').addEventListener('input', e => { const t = e.target, k = { pvP: 'P', pvR: 'R', pvL: 'L', pvI: 'I', pvD: 'D' }[t.id]; if (!k) return;
+  PV[k] = k === 'P' ? num(t.value) : t.value; if (k === 'P') { const p = t.value.length - t.selectionStart; t.value = fmt(num(t.value)); try { t.setSelectionRange(t.value.length - p, t.value.length - p) } catch (e) {} } pvSave(); pvRun(); });
+$('pvM').addEventListener('click', e => { const v = e.target.dataset.v; if (!v) return; PV.M = v; pvSave(); pvFill(); pvRun(); });
+$('pvReset').onclick = () => { PV = { ...PVDEF }; pvSave(); pvFill(); pvRun(); };
+for (const b of document.querySelectorAll('.tabs button')) b.onclick = () => { setTab(b.dataset.t); };
+
+fillForm(); renderRows(); renderRules(); calcPort(); pvFill(); setTab(TAB);
 }
 </script>
 </body>
