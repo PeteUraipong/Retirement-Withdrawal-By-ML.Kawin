@@ -208,7 +208,7 @@ label.own input{flex:none;width:16px;height:16px;min-height:0;padding:0;accent-c
 <main id="tabR" hidden>
 <section class="band" style="padding-top:12px;padding-bottom:0">
   <div class="card" style="display:grid;gap:14px">
-    <div class="form-h"><h2>B. ทุนที่มีแล้ว / จะได้ ณ วันเกษียณ</h2><span class="chip">✎ กรอกได้</span></div>
+    <div class="form-h"><h2>ทุนที่มีแล้ว / จะได้ ณ วันเกษียณ</h2><span class="chip">✎ กรอกได้</span></div>
     <p class="hint" style="margin:0">กรอกเงินก้อนที่จะมี ณ วันเกษียณ และรายได้ที่ได้เป็นรายเดือนแบบคงที่ ของแต่ละแหล่ง (ไม่มีให้เว้นว่าง)</p>
     <div class="scroll" style="max-height:none"><table class="src" id="srcT"><thead><tr><th colspan="2">แหล่งเงินทุน</th><th>เงินก้อน (บาท)</th><th>ต่อเดือน (บาท)</th></tr></thead><tbody></tbody>
       <tfoot><tr><td colspan="2">รวมข้อ 1–9</td><td id="srcL">–</td><td id="srcM">–</td></tr></tfoot></table></div>
@@ -242,7 +242,7 @@ label.own input{flex:none;width:16px;height:16px;min-height:0;padding:0;accent-c
     <div class="form-h"><h2>คำนวณการใช้เงินสำหรับผู้เกษียณ</h2></div>
     <p class="hint" style="margin:0">เริ่มจากเงินที่มีอยู่แล้ว → กันทุนพิเศษไว้ก่อน → ที่เหลือคือเงินใช้จ่ายประจำวัน</p>
     <div class="eqn">
-      <div class="term b"><small>B. ทุนที่มีแล้ว</small><b id="eqB">–</b><small id="eqBs"></small></div>
+      <div class="term b"><small>ทุนที่มีแล้ว</small><b id="eqB">–</b><small id="eqBs"></small></div>
       <div class="op">−</div>
       <div class="term s"><small>ทุนพิเศษ</small><b id="eqS">–</b><small>บ้าน รถ ค่ารักษา ท่องเที่ยว หนี้</small></div>
       <div class="op">=</div>
@@ -1046,14 +1046,14 @@ function rsRun() {
   $('rsDBox').hidden = RS.mt !== 'l';
   $('srcL').textContent = fmt(L); $('srcM').textContent = fmt(M);
   $('spSum').textContent = fmt(SP) + ' บาท';
-  $('fiHint').textContent = !(M > 0) ? 'ยังไม่มีรายได้ต่อเดือนในข้อ 1–9' : !(fv.N > 0) ? `รายได้ต่อเดือนคงที่รวม ${fmt(M)} บาท · กรอกอายุเกษียณและอายุขัย (อายุขัยต้องมากกว่าอายุเกษียณ) เพื่อตีเป็นเงินก้อน` : `รายได้ต่อเดือนคงที่รวม ${fmt(M)} บาท (ข้อ 1–9) ไม่เพิ่มตามเงินเฟ้อ ตีเป็นเงินก้อนเพื่อนำไปรวมใน B`;
+  $('fiHint').textContent = !(M > 0) ? 'ยังไม่มีรายได้ต่อเดือนในข้อ 1–9' : !(fv.N > 0) ? `รายได้ต่อเดือนคงที่รวม ${fmt(M)} บาท · กรอกอายุเกษียณและอายุขัย (อายุขัยต้องมากกว่าอายุเกษียณ) เพื่อตีเป็นเงินก้อน` : `รายได้ต่อเดือนคงที่รวม ${fmt(M)} บาท (ข้อ 1–9) ไม่เพิ่มตามเงินเฟ้อ ตีเป็นเงินก้อนเพื่อนำไปรวมในทุนที่มีแล้ว`;
   $('fiLab').textContent = fv.N > 0 && M > 0 ? (RS.mt === 'l' ? `NPV ${fv.N} ปี คิดลด ${pc(dRate)}` : `${fmt(fv.avg)} × 12 × ${fv.N} ปี (≈ ${fmt(fv.avg / M * 100)}%)`) : 'มูลค่ารายได้คงที่';
   $('fiVal').textContent = fmt(fv.v) + ' บาท';
   const empty = !(L > 0) && !(M > 0) && !(SP > 0);
   $('eqB').textContent = empty ? '–' : fmt(B); $('eqBs').textContent = `เงินก้อน ${fmt(L)} + รายได้คงที่ตีเป็นเงินก้อน ${fmt(fv.v)}`;
   $('eqS').textContent = empty ? '–' : fmt(SP); $('eqD').textContent = empty ? '–' : fmt(D);
   $('eqD').style.color = D < 0 ? '#c2415a' : '';
-  $('eqNote').textContent = empty ? 'กรอกเงินก้อนหรือรายได้ต่อเดือนในตาราง B และทุนพิเศษ ผลจะคำนวณให้ทันที' : D < 0 ? 'ทุนพิเศษมากกว่าเงินที่มี ลองทบทวนทุนพิเศษ หรือหาเงินก้อนเพิ่ม' : `กด "ส่งค่าไปใช้ในโปรแกรมถอนเงิน" เพื่อใช้ ${fmt(D)} บาท เป็น "เงินรวมวันเกษียณ" และเงินเฟ้อ ${pc(num(RS.I))} ในแท็บประมาณการถอนเงิน`;
+  $('eqNote').textContent = empty ? 'กรอกเงินก้อนหรือรายได้ต่อเดือนในตารางทุนที่มีแล้ว และทุนพิเศษ ผลจะคำนวณให้ทันที' : D < 0 ? 'ทุนพิเศษมากกว่าเงินที่มี ลองทบทวนทุนพิเศษ หรือหาเงินก้อนเพิ่ม' : `กด "ส่งค่าไปใช้ในโปรแกรมถอนเงิน" เพื่อใช้ ${fmt(D)} บาท เป็น "เงินรวมวันเกษียณ" และเงินเฟ้อ ${pc(num(RS.I))} ในแท็บประมาณการถอนเงิน`;
 }
 for (const id of ['srcT', 'spT']) $(id).addEventListener('input', e => { const t = e.target, g = t.dataset.g; if (!g) return;
   const p = t.value.length - t.selectionStart; RS[g][+t.dataset.i] = num(t.value); t.value = num(t.value) ? fmt(num(t.value)) : t.value.replace(/[^\d]/g, '');
