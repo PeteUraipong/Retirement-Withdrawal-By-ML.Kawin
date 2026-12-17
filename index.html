@@ -40,6 +40,8 @@ button:focus-visible{outline:3px solid var(--lavd);outline-offset:2px}
 .seg button[aria-pressed=true]{background:var(--lav);color:var(--ink);font-weight:600}
 button.btn{font:inherit;font-size:15px;border:0;border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer;background:var(--lav);color:var(--ink)}
 button.btn.dl{background:var(--mint);font-weight:600}
+button.btn.reset{background:var(--card);border:1.5px solid var(--line);color:var(--mute)}
+button.btn.reset.arm{background:#ffd6de;border-color:#c2415a;color:#9c2f44}
 button.btn:disabled{opacity:.6;cursor:progress}
 button.link{background:none;border:0;color:var(--lavd);font:inherit;font-size:14px;cursor:pointer;padding:4px 0;min-height:32px}
 .hero{display:grid;gap:16px}
@@ -250,7 +252,7 @@ label.own input{flex:none;width:16px;height:16px;min-height:0;padding:0;accent-c
     <div class="seg" id="timing"><button type="button" data-v="end">สิ้นงวด</button><button type="button" data-v="begin">ต้นงวด</button></div>
     <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
       <button type="button" class="btn dl" id="dl1">⬇ ดาวน์โหลด Excel</button>
-      <button type="button" class="btn" id="reset">ค่าตัวอย่าง</button>
+      <button type="button" class="btn reset" id="reset">↺ ล้างค่า</button>
     </div>
     <p class="note dlmsg" role="status"></p>
   </form>
@@ -325,7 +327,7 @@ label.own input{flex:none;width:16px;height:16px;min-height:0;padding:0;accent-c
       <label>วิธีคิด</label>
       <div class="seg" id="pvM"><button type="button" data-v="m">คิดเป็นรายเดือน</button><button type="button" data-v="l">คิดเป็นเงินก้อนในวันเกษียณ</button></div>
       <div id="pvDBox"><label for="pvD">อัตราคิดลด (ผลตอบแทนหลังเกษียณ)</label><div class="unit"><input id="pvD" type="number" step="0.1"><span>%/ปี</span></div></div>
-      <div style="display:flex;gap:10px;margin-top:16px"><button type="button" class="btn" id="pvReset">ค่าตัวอย่าง</button></div>
+      <div style="display:flex;gap:10px;margin-top:16px"><button type="button" class="btn reset" id="pvReset">↺ ล้างค่า</button></div>
     </form>
     <div class="hero">
       <div class="pv-res"><span id="pvLab"></span><div class="big" id="pvBig">–</div><p id="pvSub"></p></div>
@@ -421,7 +423,20 @@ function listHandlers(id, key, isNum0) {
 listHandlers('exp', 'exp', false); listHandlers('ext', 'ext', true);
 $('addExp').onclick = () => { S.exp.push(['รายการใหม่', 0]); renderLists(); };
 $('addExt').onclick = () => { S.ext.push([12, 100000]); renderLists(); run(); };
-$('reset').onclick = () => { S = JSON.parse(JSON.stringify(DEF)); P2.manualRate = S.rate; P2.manualW = S.W; fillForm(); calcPort(); };
+// ปุ่มล้างค่า: กดครั้งแรกขอยืนยัน กดซ้ำภายใน 4 วินาทีจึงล้าง
+function armReset(btn, label, doIt) {
+  let t = null;
+  btn.addEventListener('click', () => {
+    if (!btn.classList.contains('arm')) { btn.classList.add('arm'); btn.textContent = 'กดอีกครั้งเพื่อยืนยันล้างค่า'; t = setTimeout(() => { btn.classList.remove('arm'); btn.textContent = label; }, 4000); return; }
+    clearTimeout(t); btn.classList.remove('arm'); btn.textContent = label; doIt();
+  });
+}
+armReset($('reset'), '↺ ล้างค่า', () => {
+  S = JSON.parse(JSON.stringify(DEF));
+  P2 = p2fresh(); p2save();
+  fillForm(); renderRows(); renderRules(); calcPort();
+  window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+});
 
 $('f').addEventListener('input', e => { const t = e.target; if (!t.id) return;
   S[t.id] = t.type === 'date' ? t.value : num(t.value); run(); });
@@ -907,7 +922,7 @@ function pvRun() {
 $('pvf').addEventListener('input', e => { const t = e.target, k = { pvP: 'P', pvR: 'R', pvL: 'L', pvI: 'I', pvD: 'D' }[t.id]; if (!k) return;
   PV[k] = k === 'P' ? num(t.value) : t.value; if (k === 'P') { const p = t.value.length - t.selectionStart; t.value = fmt(num(t.value)); try { t.setSelectionRange(t.value.length - p, t.value.length - p) } catch (e) {} } pvSave(); pvRun(); });
 $('pvM').addEventListener('click', e => { const v = e.target.dataset.v; if (!v) return; PV.M = v; pvSave(); pvFill(); pvRun(); });
-$('pvReset').onclick = () => { PV = { ...PVDEF }; pvSave(); pvFill(); pvRun(); };
+armReset($('pvReset'), '↺ ล้างค่า', () => { PV = { ...PVDEF }; pvSave(); pvFill(); pvRun(); });
 for (const b of document.querySelectorAll('.tabs button')) b.onclick = () => { setTab(b.dataset.t); };
 
 fillForm(); renderRows(); renderRules(); calcPort(); pvFill(); setTab(TAB);
