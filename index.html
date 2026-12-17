@@ -209,7 +209,7 @@ label.own input{flex:none;width:16px;height:16px;min-height:0;padding:0;accent-c
 <section class="band" style="padding-top:12px;padding-bottom:0">
   <div class="card" style="display:grid;gap:14px">
     <div class="form-h"><h2>B. ทุนที่มีแล้ว / จะได้ ณ วันเกษียณ</h2><span class="chip">✎ กรอกได้</span></div>
-    <p class="hint" style="margin:0">กรอกเงินก้อนที่จะมี ณ วันเกษียณ และรายได้ที่ได้เป็นรายเดือนแบบคงที่ ของแต่ละแหล่ง (ไม่มีให้เว้นว่าง) ตัวเลขที่ใส่ไว้เป็นตัวอย่าง</p>
+    <p class="hint" style="margin:0">กรอกเงินก้อนที่จะมี ณ วันเกษียณ และรายได้ที่ได้เป็นรายเดือนแบบคงที่ ของแต่ละแหล่ง (ไม่มีให้เว้นว่าง)</p>
     <div class="scroll" style="max-height:none"><table class="src" id="srcT"><thead><tr><th colspan="2">แหล่งเงินทุน</th><th>เงินก้อน (บาท)</th><th>ต่อเดือน (บาท)</th></tr></thead><tbody></tbody>
       <tfoot><tr><td colspan="2">รวมข้อ 1–9</td><td id="srcL">–</td><td id="srcM">–</td></tr></tfoot></table></div>
   </div>
@@ -220,12 +220,12 @@ label.own input{flex:none;width:16px;height:16px;min-height:0;padding:0;accent-c
       <div class="form-h"><h2>รายได้ต่อเดือนคงที่ คิดเป็นเงินก้อน</h2></div>
       <p class="hint" style="margin:0" id="fiHint"></p>
       <div class="row2">
-        <div><label for="rsR">อายุเกษียณ</label><div class="unit"><input id="rsR" type="number" step="1"><span>ปี</span></div></div>
-        <div><label for="rsL">อายุขัย</label><div class="unit"><input id="rsL" type="number" step="1"><span>ปี</span></div></div>
+        <div><label for="rsR">อายุเกษียณ</label><div class="unit"><input id="rsR" type="number" step="1" placeholder="เช่น 60"><span>ปี</span></div></div>
+        <div><label for="rsL">อายุขัย</label><div class="unit"><input id="rsL" type="number" step="1" placeholder="เช่น 85"><span>ปี</span></div></div>
       </div>
       <div class="row2">
         <div><label for="rsI">เงินเฟ้อ</label><div class="unit"><input id="rsI" type="number" step="0.1"><span>%/ปี</span></div></div>
-        <div id="rsDBox"><label for="rsD">อัตราคิดลด</label><div class="unit"><input id="rsD" type="number" step="0.1"><span>%/ปี</span></div></div>
+        <div id="rsDBox"><label for="rsD">อัตราคิดลด</label><div class="unit"><input id="rsD" type="number" step="0.1" placeholder="= เงินเฟ้อ"><span>%/ปี</span></div></div>
       </div>
       <div><label>วิธีตีมูลค่า</label><div class="seg" id="rsM"><button type="button" data-v="m">ค่าจริงเฉลี่ย × 12 × ปี</button><button type="button" data-v="l">NPV ณ วันเกษียณ</button></div></div>
       <div class="sum" style="margin-top:0"><span id="fiLab">มูลค่ารายได้คงที่</span><b id="fiVal">–</b></div>
@@ -1019,11 +1019,10 @@ const SRC = [
   ['อสังหาฯ ให้เช่า / ที่ดิน', 'ค่าเช่ารายเดือน หรือ มูลค่าหากขาย'],
   ['อื่น ๆ', 'ธุรกิจส่วนตัว เงินจากลูกหลาน ฯลฯ']];
 const SPN = [['บ้าน / รถ', 'ซ่อมแซม ปรับปรุงบ้าน เปลี่ยนรถ'], ['ค่ารักษา / เบี้ยประกัน', 'เบี้ยประกันสุขภาพที่แพงขึ้นตามอายุ และค่ารักษาโรคร้าย'], ['ท่องเที่ยว', 'เที่ยวในฝันหลังเกษียณ ทั้งในและต่างประเทศ'], ['หนี้ที่ยังเหลือ ณ วันเกษียณ', 'ผ่อนบ้าน ผ่อนรถ หนี้อื่น ๆ'], ['อื่น ๆ', 'ทุนการศึกษาลูกหลาน ฯลฯ']];
-const RSDEF = { L: [5000000, 1500000, 0, 1000000, 1500000, 0, 1000000, 0, 0], M: [0, 0, 5000, 0, 0, 2000, 0, 3000, 0],
-  sp: [500000, 2000000, 300000, 0, 0], R: 60, Life: 85, I: 3, D: 3, mt: 'l' };
+const RSDEF = { L: Array(9).fill(0), M: Array(9).fill(0), sp: Array(5).fill(0), R: '', Life: '', I: 3, D: '', mt: 'm' };
 let RS = JSON.parse(JSON.stringify(RSDEF));
-try { const d = JSON.parse(localStorage.getItem('rw-rs')); if (d && Array.isArray(d.L)) RS = Object.assign(JSON.parse(JSON.stringify(RSDEF)), d); } catch (e) {}
-const rsSave = () => { try { localStorage.setItem('rw-rs', JSON.stringify(RS)) } catch (e) {} };
+try { const d = JSON.parse(localStorage.getItem('rw-rs2')); if (d && Array.isArray(d.L)) RS = Object.assign(JSON.parse(JSON.stringify(RSDEF)), d); } catch (e) {}
+const rsSave = () => { try { localStorage.setItem('rw-rs2', JSON.stringify(RS)) } catch (e) {} };
 const mIn = (k, i, v) => `<input inputmode="numeric" data-g="${k}" data-i="${i}" value="${v ? fmt(v) : ''}" placeholder="0" aria-label="${k}">`;
 function rsFill() {
   $('srcT').tBodies[0].innerHTML = SRC.map(([n, s], i) => `<tr><td class="no">${i + 1}</td><td>${n}<small>${s}</small></td><td class="in">${mIn('L', i, RS.L[i])}</td><td class="in">${mIn('M', i, RS.M[i])}</td></tr>`).join('');
@@ -1040,19 +1039,21 @@ function fixedValue(P, R, L, infl, disc, mt) {
 let RSR = null;
 function rsRun() {
   const L = RS.L.reduce((s, v) => s + num(v), 0), M = RS.M.reduce((s, v) => s + num(v), 0), SP = RS.sp.reduce((s, v) => s + num(v), 0);
-  const fv = fixedValue(M, num(RS.R), num(RS.Life), num(RS.I) / 100, num(RS.D) / 100, RS.mt);
+  const dRate = String(RS.D ?? '').trim() === '' ? num(RS.I) : num(RS.D);
+  const fv = fixedValue(M, num(RS.R), num(RS.Life), num(RS.I) / 100, dRate / 100, RS.mt);
   const B = L + fv.v, D = B - SP;
   RSR = { L, M, SP, fv, B, D };
   $('rsDBox').hidden = RS.mt !== 'l';
   $('srcL').textContent = fmt(L); $('srcM').textContent = fmt(M);
   $('spSum').textContent = fmt(SP) + ' บาท';
-  $('fiHint').textContent = M > 0 ? `รายได้ต่อเดือนคงที่รวม ${fmt(M)} บาท (ข้อ 1–9) ไม่เพิ่มตามเงินเฟ้อ ตีเป็นเงินก้อนเพื่อนำไปรวมใน B` : 'ยังไม่มีรายได้ต่อเดือนในข้อ 1–9';
-  $('fiLab').textContent = fv.N > 0 && M > 0 ? (RS.mt === 'l' ? `NPV ${fv.N} ปี คิดลด ${pc(num(RS.D))}` : `${fmt(fv.avg)} × 12 × ${fv.N} ปี (≈ ${fmt(fv.avg / M * 100)}%)`) : 'มูลค่ารายได้คงที่';
+  $('fiHint').textContent = !(M > 0) ? 'ยังไม่มีรายได้ต่อเดือนในข้อ 1–9' : !(fv.N > 0) ? `รายได้ต่อเดือนคงที่รวม ${fmt(M)} บาท · กรอกอายุเกษียณและอายุขัย (อายุขัยต้องมากกว่าอายุเกษียณ) เพื่อตีเป็นเงินก้อน` : `รายได้ต่อเดือนคงที่รวม ${fmt(M)} บาท (ข้อ 1–9) ไม่เพิ่มตามเงินเฟ้อ ตีเป็นเงินก้อนเพื่อนำไปรวมใน B`;
+  $('fiLab').textContent = fv.N > 0 && M > 0 ? (RS.mt === 'l' ? `NPV ${fv.N} ปี คิดลด ${pc(dRate)}` : `${fmt(fv.avg)} × 12 × ${fv.N} ปี (≈ ${fmt(fv.avg / M * 100)}%)`) : 'มูลค่ารายได้คงที่';
   $('fiVal').textContent = fmt(fv.v) + ' บาท';
-  $('eqB').textContent = fmt(B); $('eqBs').textContent = `เงินก้อน ${fmt(L)} + รายได้คงที่ตีเป็นเงินก้อน ${fmt(fv.v)}`;
-  $('eqS').textContent = fmt(SP); $('eqD').textContent = fmt(D);
+  const empty = !(L > 0) && !(M > 0) && !(SP > 0);
+  $('eqB').textContent = empty ? '–' : fmt(B); $('eqBs').textContent = `เงินก้อน ${fmt(L)} + รายได้คงที่ตีเป็นเงินก้อน ${fmt(fv.v)}`;
+  $('eqS').textContent = empty ? '–' : fmt(SP); $('eqD').textContent = empty ? '–' : fmt(D);
   $('eqD').style.color = D < 0 ? '#c2415a' : '';
-  $('eqNote').textContent = D < 0 ? 'ทุนพิเศษมากกว่าเงินที่มี ลองทบทวนทุนพิเศษ หรือหาเงินก้อนเพิ่ม' : `กด "ส่งค่าไปใช้ในโปรแกรมถอนเงิน" เพื่อใช้ ${fmt(D)} บาท เป็น "เงินรวมวันเกษียณ" และเงินเฟ้อ ${pc(num(RS.I))} ในแท็บประมาณการถอนเงิน`;
+  $('eqNote').textContent = empty ? 'กรอกเงินก้อนหรือรายได้ต่อเดือนในตาราง B และทุนพิเศษ ผลจะคำนวณให้ทันที' : D < 0 ? 'ทุนพิเศษมากกว่าเงินที่มี ลองทบทวนทุนพิเศษ หรือหาเงินก้อนเพิ่ม' : `กด "ส่งค่าไปใช้ในโปรแกรมถอนเงิน" เพื่อใช้ ${fmt(D)} บาท เป็น "เงินรวมวันเกษียณ" และเงินเฟ้อ ${pc(num(RS.I))} ในแท็บประมาณการถอนเงิน`;
 }
 for (const id of ['srcT', 'spT']) $(id).addEventListener('input', e => { const t = e.target, g = t.dataset.g; if (!g) return;
   const p = t.value.length - t.selectionStart; RS[g][+t.dataset.i] = num(t.value); t.value = num(t.value) ? fmt(num(t.value)) : t.value.replace(/[^\d]/g, '');
