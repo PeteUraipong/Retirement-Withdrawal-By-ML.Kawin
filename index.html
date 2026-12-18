@@ -119,8 +119,8 @@ button.btn.send{background:linear-gradient(120deg,var(--mint),var(--sky));font-w
 .p2bar p{margin:0;font-size:14px;color:var(--ink);opacity:.8;flex:1 1 100%}
 .two.one{grid-template-columns:minmax(0,1fr)}
 .exnote{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin:-6px 0 8px}
-.exnote i{font-style:italic;color:#a59fb8;background:var(--field);border:1.5px dashed var(--fieldline);border-radius:8px;padding:0 8px}
-input.ex{color:#a59fb8!important;font-style:italic;font-weight:400!important}
+.exnote i{font-style:italic;color:#d6d1e2;background:var(--field);border:1.5px dashed var(--fieldline);border-radius:8px;padding:0 8px}
+input.ex{color:#d6d1e2!important;font-style:italic;font-weight:300!important}
 input.ex:focus{color:var(--ink)!important;font-style:normal}
 .lblrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;column-gap:8px}
 label.own{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--lavd);margin:0 0 6px;white-space:nowrap;cursor:pointer}
@@ -195,6 +195,13 @@ label.own input{flex:none;width:16px;height:16px;min-height:0;padding:0;accent-c
 @media(max-width:600px){table{font-size:13px}.item{grid-template-columns:minmax(0,1fr) 110px 36px}}
 @media(prefers-reduced-motion:no-preference){#area{transition:d .3s}}
 </style>
+<script>
+window.__appErr=function(){try{if(document.getElementById('jsfail'))return;var d=document.createElement('div');d.id='jsfail';d.setAttribute('role','alert');
+d.style.cssText='position:fixed;left:12px;right:12px;top:12px;z-index:99;background:#fff;border:2px solid #c2415a;border-radius:16px;padding:14px 16px;font:15px/1.5 sans-serif;color:#2b2640;box-shadow:0 8px 24px rgba(0,0,0,.15)';
+d.innerHTML='<b>เบราว์เซอร์นี้เปิดเครื่องคำนวณไม่ได้</b><br>กรุณาเปิดลิงก์นี้ด้วย Chrome หรือ Safari (ถ้าเปิดจาก LINE ให้กด ⋯ แล้วเลือก "เปิดในเบราว์เซอร์")<br><span style="word-break:break-all;color:#6a4fc4">'+location.href.split('?')[0]+'</span>';
+(document.body||document.documentElement).appendChild(d);}catch(e){}};
+window.addEventListener('error',function(e){if(window.__appOk)return;if(!e.filename||e.filename.indexOf(location.host)>-1||e.filename===location.href)window.__appErr();});
+</script>
 </head>
 <body>
 <header class="band">
@@ -225,7 +232,7 @@ label.own input{flex:none;width:16px;height:16px;min-height:0;padding:0;accent-c
       <p class="hint" style="margin:0" id="fiHint"></p>
       <div class="row2">
         <div><label for="rsR">อายุเกษียณ</label><div class="unit"><input id="rsR" type="number" step="1" placeholder="เช่น 60"><span>ปี</span></div></div>
-        <div><label for="rsL">อายุขัย</label><div class="unit"><input id="rsL" type="number" step="1" placeholder="เช่น 85"><span>ปี</span></div></div>
+        <div><label for="rsL">อายุขัย</label><div class="unit"><input id="rsL" type="number" step="1" placeholder="85"><span>ปี</span></div></div>
       </div>
       <div class="row2">
         <div><label for="rsI">เงินเฟ้อ</label><div class="unit"><input id="rsI" type="number" step="0.1"><span>%/ปี</span></div></div>
@@ -382,7 +389,7 @@ label.own input{flex:none;width:16px;height:16px;min-height:0;padding:0;accent-c
       <div><label>ผลตอบแทนเฉลี่ย</label><div class="unit"><input id="mcAvg" readonly><span>%/ปี</span></div></div>
       <div><label>ความผันผวนปีปกติ (SD)</label><div class="unit"><input id="mcSd" readonly><span>%/ปี</span></div></div>
       <div><label>ปีวิกฤต (Max DD)</label><div class="unit"><input id="mcDd" readonly><span>%</span></div></div>
-      <div><label for="tgtAge">อยากให้เงินอยู่ถึงอายุ</label><div class="unit"><input id="tgtAge" type="number" step="1" data-ex="85"><span>ปี</span></div></div>
+      <div><label for="tgtAge">อยากให้เงินอยู่ถึงอายุ</label><div class="unit"><input id="tgtAge" type="number" step="1"><span>ปี</span></div></div>
     </div>
     <div class="mc-head" id="mcHead"><span id="mcLab"></span><div class="big" id="mcBig">–</div><p id="mcSub"></p></div>
     <div class="sc" id="mcCards"></div>
@@ -409,7 +416,7 @@ label.own input{flex:none;width:16px;height:16px;min-height:0;padding:0;accent-c
       <div class="unit"><input id="pvP" inputmode="numeric" data-ex="5000" placeholder="เช่น 5,000"><span>บาท</span></div>
       <div class="row2">
         <div><label for="pvR">อายุเกษียณ</label><div class="unit"><input id="pvR" type="number" step="1" data-ex="60"><span>ปี</span></div></div>
-        <div><label for="pvL">อายุขัย</label><div class="unit"><input id="pvL" type="number" step="1" data-ex="85"><span>ปี</span></div></div>
+        <div><label for="pvL">อายุขัย</label><div class="unit"><input id="pvL" type="number" step="1"><span>ปี</span></div></div>
       </div>
       <label for="pvI">อัตราเงินเฟ้อ</label>
       <div class="unit"><input id="pvI" type="number" step="0.1"><span>%/ปี</span></div>
@@ -425,24 +432,51 @@ label.own input{flex:none;width:16px;height:16px;min-height:0;padding:0;accent-c
   </div>
 </section>
 </main>
+<script>setTimeout(function(){if(!window.__appOk&&window.__appErr)window.__appErr();},2500);</script>
+<noscript><p style="padding:16px;color:#c2415a">ต้องเปิด JavaScript เพื่อใช้เครื่องคำนวณนี้</p></noscript>
 <footer class="band">คำนวณตามสูตรจากไฟล์ Excel ของคุณ (Retirement Withdrawal Calculator) ผลลัพธ์เป็นการประมาณการ ไม่ใช่คำแนะนำการลงทุน</footer>
 
-<script>
-// แกนคำนวณ — ถอดจากสูตรใน retirement-withdrawal.xlsx (ชีต WithdrawalCalculator)
-const r2 = x => Math.sign(x) * Math.round((Math.abs(x) + Number.EPSILON) * 100) / 100;
+<script>var __defProp = Object.defineProperty;
+var __defProps = Object.defineProperties;
+var __getOwnPropDescs = Object.getOwnPropertyDescriptors;
+var __getOwnPropSymbols = Object.getOwnPropertySymbols;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __propIsEnum = Object.prototype.propertyIsEnumerable;
+var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __spreadValues = (a, b) => {
+  for (var prop in b || (b = {}))
+    if (__hasOwnProp.call(b, prop))
+      __defNormalProp(a, prop, b[prop]);
+  if (__getOwnPropSymbols)
+    for (var prop of __getOwnPropSymbols(b)) {
+      if (__propIsEnum.call(b, prop))
+        __defNormalProp(a, prop, b[prop]);
+    }
+  return a;
+};
+var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
+var _a;
+if (!Array.prototype.at) {
+  Object.defineProperty(Array.prototype, "at", { value: function(n) {
+    n = Math.trunc(n) || 0;
+    if (n < 0) n += this.length;
+    return this[n];
+  }, configurable: true, writable: true });
+}
+const r2 = (x) => Math.sign(x) * Math.round((Math.abs(x) + Number.EPSILON) * 100) / 100;
 function edate(d, m) {
   const y = d.getFullYear(), mo = d.getMonth() + m, day = d.getDate();
   const last = new Date(y, mo + 1, 0).getDate();
   return new Date(y, mo, Math.min(day, last));
 }
 function calcWithdrawal(o) {
-  const ppy = o.freq === 'Annually' ? 1 : 12;            // G9
-  const rper = o.rate / ppy;                              // G8 (cp = ppy)
-  const gper = o.infl / ppy;                              // G11
-  const type = o.timing === 'begin' ? 1 : 0;              // G10
-  const yrs = (o.retire - o.today) / 864e5 / 365;         // D15
-  const ageRet = o.age + yrs;                             // D16
-  const first = o.W * Math.pow(1 + o.infl, yrs);          // D17 = FV(inflation,D15,,-D9)
+  const ppy = o.freq === "Annually" ? 1 : 12;
+  const rper = o.rate / ppy;
+  const gper = o.infl / ppy;
+  const type = o.timing === "begin" ? 1 : 0;
+  const yrs = (o.retire - o.today) / 864e5 / 365;
+  const ageRet = o.age + yrs;
+  const first = o.W * Math.pow(1 + o.infl, yrs);
   const ex = o.extras || {};
   const rows = [];
   let w0 = type ? first : 0, e0 = ex[0] || 0;
@@ -451,7 +485,10 @@ function calcWithdrawal(o) {
   let depleted = false;
   for (let k = 1; k <= MAX; k++) {
     const prev = rows[k - 1].bal;
-    if (prev <= 0) { depleted = true; break; }
+    if (prev <= 0) {
+      depleted = true;
+      break;
+    }
     const int = r2(prev * (o.rateAt ? o.rateAt(k, rper) : rper));
     const w = Math.min(r2(prev + int), r2(first * Math.pow(1 + gper, type ? k : k - 1)));
     const extra = ex[k] || 0;
@@ -459,642 +496,1084 @@ function calcWithdrawal(o) {
   }
   if (!depleted && rows[rows.length - 1].bal <= 0) depleted = true;
   const last = rows[rows.length - 1];
-  const n = last.n;                                       // D18
-  const totalInt = rows.reduce((s, r) => s + r.int, 0);  // D21
-  const totalOut = rows.reduce((s, r) => s + r.w + r.extra, 0); // D22
-  return { ppy, yrs, ageRet, first, rows, n, depleted,
-    ageOut: ageRet + n / ppy,                             // D19
-    lastW: last.w, totalInt, totalOut };                  // D20
+  const n = last.n;
+  const totalInt = rows.reduce((s, r) => s + r.int, 0);
+  const totalOut = rows.reduce((s, r) => s + r.w + r.extra, 0);
+  return {
+    ppy,
+    yrs,
+    ageRet,
+    first,
+    rows,
+    n,
+    depleted,
+    ageOut: ageRet + n / ppy,
+    // D19
+    lastW: last.w,
+    totalInt,
+    totalOut
+  };
 }
-
-
 {
-const $ = id => document.getElementById(id);
-const fmt = (x, d = 0) => (x ?? 0).toLocaleString('th-TH', { minimumFractionDigits: d, maximumFractionDigits: d });
-const num = s => +String(s).replace(/[^\d.\-]/g, '') || 0;
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const thDate = d => d.toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric' });
-const thMonth = d => d.toLocaleDateString('th-TH', { year: '2-digit', month: 'short' });
-
-const TODAY_ISO = (() => { const t = new Date(), p = n => String(n).padStart(2, '0'); return `${t.getFullYear()}-${p(t.getMonth() + 1)}-${p(t.getDate())}`; })();
-const DEF = { P: 5000000, retire: TODAY_ISO, age: 60, rate: 4, infl: 3, W: 25000, freq: 'Monthly', timing: 'end',
-  exp: [['ค่าอาหาร', 6000], ['ค่าเดินทาง', 2000], ['ค่าท่องเที่ยว', 0], ['ค่าบริจาค', 0], ['ซื้อของเข้าบ้าน', 3000], ['Entertain', 0], ['ค่าบำรุงตัวเอง', 10000], ['เหมา', 4000]],
-  ext: [] };
-let S;
-try { S = JSON.parse(localStorage.getItem('rw-state')) } catch (e) {}
-if (!S || !S.exp) S = JSON.parse(JSON.stringify(DEF));
-if (!S.retire || S.retire === '2019-10-01') S.retire = TODAY_ISO; // ค่าเริ่มต้นเดิม → วันปัจจุบัน
-const save = () => { try { localStorage.setItem('rw-state', JSON.stringify(S)) } catch (e) {} };
-
-function fillForm() {
-  $('P').value = fmt(S.P); $('W').value = fmt(S.W); $('retire').value = S.retire;
-  $('age').value = S.age; $('rate').value = S.rate; $('infl').value = S.infl;
-  for (const g of ['freq', 'timing']) for (const b of $(g).children) b.setAttribute('aria-pressed', b.dataset.v === S[g]);
-  renderLists();
-}
-function renderLists() {
-  $('exp').innerHTML = S.exp.map((e, i) => `<div class="item"><input aria-label="รายการ" placeholder="ชื่อรายการ" data-i="${i}" data-k="0" value="${esc(e[0])}"><input aria-label="บาทต่อเดือน" placeholder="บาท" inputmode="numeric" data-i="${i}" data-k="1" value="${fmt(e[1])}"${DEF.exp[i] && DEF.exp[i][0] === e[0] ? ` data-ex="${DEF.exp[i][1]}"` : ''}><button type="button" data-del="${i}" aria-label="ลบ">×</button></div>`).join('');
-  $('ext').innerHTML = S.ext.length ? S.ext.map((e, i) => `<div class="item"><input aria-label="งวดที่" type="number" min="0" data-i="${i}" data-k="0" value="${esc(e[0])}" placeholder="งวดที่"><input aria-label="จำนวนเงิน" placeholder="บาท" inputmode="numeric" data-i="${i}" data-k="1" value="${fmt(e[1])}"><button type="button" data-del="${i}" aria-label="ลบ">×</button></div>`).join('')
-    : '<p class="note" style="margin:0">ยังไม่มีการถอนพิเศษ</p>';
-  sumExp();
-}
-const sumExp = () => { const t = S.exp.reduce((s, e) => s + num(e[1]), 0); $('expSum').textContent = fmt(t) + ' บาท';
-  if (typeof P2 !== 'undefined' && P2.eOn && !P2.wOwn && S.W !== t) { S.W = t; $('W').value = fmt(t); }
-  if (typeof P2 !== 'undefined' && P2.eOn && P2.wOwn) $('wHint').textContent = `ใส่เอง · รายการค่าใช้จ่ายรวม ${fmt(t)} บาท`; };
-
-function listHandlers(id, key, isNum0) {
-  const box = $(id);
-  box.addEventListener('input', e => { const t = e.target, i = +t.dataset.i, k = +t.dataset.k; if (isNaN(i)) return;
-    S[key][i][k] = k === 1 ? num(t.value) : (isNum0 ? Math.max(0, Math.round(num(t.value))) : t.value); if (key === 'exp') sumExp(); run(); });
-  box.addEventListener('change', e => { if (+e.target.dataset.k === 1) e.target.value = fmt(num(e.target.value)); });
-  box.addEventListener('click', e => { const d = e.target.dataset.del; if (d == null) return; S[key].splice(+d, 1); renderLists(); run(); });
-}
-listHandlers('exp', 'exp', false); listHandlers('ext', 'ext', true);
-$('addExp').onclick = () => { S.exp.push(['รายการใหม่', 0]); renderLists(); };
-$('addExt').onclick = () => { S.ext.push([12, 100000]); renderLists(); run(); };
-// ปุ่มล้างค่า: กดครั้งแรกขอยืนยัน กดซ้ำภายใน 4 วินาทีจึงล้าง
-function armReset(btn, label, doIt) {
-  let t = null;
-  btn.addEventListener('click', () => {
-    if (!btn.classList.contains('arm')) { btn.classList.add('arm'); btn.textContent = 'กดอีกครั้งเพื่อยืนยันล้างค่า'; t = setTimeout(() => { btn.classList.remove('arm'); btn.textContent = label; }, 4000); return; }
-    clearTimeout(t); btn.classList.remove('arm'); btn.textContent = label; doIt();
-  });
-}
-armReset($('reset'), '↺ ล้างค่า', () => {
-  S = JSON.parse(JSON.stringify(DEF));
-  P2 = p2fresh(); p2save();
-  fillForm(); renderRows(); renderRules(); calcPort();
-  window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-});
-
-$('f').addEventListener('input', e => { const t = e.target; if (!t.id) return;
-  S[t.id] = t.type === 'date' ? t.value : num(t.value); run(); });
-for (const el of document.querySelectorAll('[data-money]')) el.addEventListener('change', () => el.value = fmt(num(el.value)));
-for (const g of ['freq', 'timing']) $(g).addEventListener('click', e => { const v = e.target.dataset.v; if (!v) return; S[g] = v;
-  for (const b of $(g).children) b.setAttribute('aria-pressed', b.dataset.v === v); run(); });
-
-let R, LAST;
-function run() {
-  save();
-  const [y, m, d] = (S.retire || TODAY_ISO).split('-').map(Number);
-  const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const extras = {}; for (const [n, a] of S.ext) extras[n] = (extras[n] || 0) + num(a);
-  LAST = { P: S.P, retire: new Date(y, m - 1, d), today, rate: S.rate / 100, infl: S.infl / 100, W: S.W, freq: S.freq, timing: S.timing, age: S.age, extras };
-  R = calcWithdrawal(LAST);
-  const unit = R.ppy === 12 ? 'เดือน' : 'ปี';
-  const st = $('status');
-  if (R.depleted) {
-    const yrsLast = R.n / R.ppy;
-    $('stLabel').textContent = 'เงินหมดเมื่ออายุ'; $('stBig').textContent = fmt(R.ageOut, 1) + ' ปี';
-    $('stSub').textContent = `ถอนได้ ${fmt(R.n)} งวด (ประมาณ ${fmt(yrsLast, 1)} ปีหลังเกษียณ)`;
-    st.classList.toggle('warn', R.ageOut < 85);
-  } else {
-    $('stLabel').textContent = 'เงินยังไม่หมด'; $('stBig').textContent = 'เกิน 100 ปี';
-    $('stSub').textContent = `หลัง ${fmt(R.n)} งวด ยังเหลือ ${fmt(R.rows.at(-1).bal)} บาท`; st.classList.remove('warn');
-  }
-  const k = [
-    ['อายุเมื่อเกษียณ', fmt(R.ageRet, 1) + ' ปี'],
-    [R.yrs >= 0 ? 'เวลาก่อนเกษียณ' : 'เกษียณมาแล้ว', fmt(Math.abs(R.yrs), 1) + ' ปี'],
-    ['เงินงวดแรกที่นำออก', fmt(R.first) + ' บาท'],
-    ['เงินงวดสุดท้าย', fmt(R.lastW) + ' บาท'],
-    ['ผลประโยชน์รวม', fmt(R.totalInt) + ' บาท'],
-    ['จำนวนเงินรวมที่นำออก', fmt(R.totalOut) + ' บาท'],
-  ];
-  $('kpis').innerHTML = k.map(([a, b]) => b ? `<div class="kpi"><b>${b}</b><span>${a}</span></div>` : `<div class="kpi"><b>&nbsp;</b><span>${a}</span></div>`).join('');
-  draw(); table(unit);
-  if (P2.sOn) mc();
-}
-
-function table() {
-  const last = R.rows.length - 1;
-  $('tbl').tBodies[0].innerHTML = R.rows.map((r, i) =>
-    `<tr class="${R.depleted && i === last ? 'end' : (R.ppy === 12 && r.n > 0 && r.date.getMonth() === 0 ? 'yr' : '')}"><td>${r.n}</td><td>${thDate(r.date)}</td><td>${fmt(r.int, 2)}</td><td>${fmt(r.w, 2)}</td><td>${r.extra ? fmt(r.extra, 2) : ''}</td><td>${fmt(r.bal, 2)}</td></tr>`).join('');
-}
-
-const svg = $('chart'), tip = $('tip');
-function draw() {
-  if (!R) return;
-  const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
-  const sm = W < 520, L = sm ? 44 : 64, Rp = 16, T = 16, B = 30;
-  const rows = R.rows, maxB = Math.max(...rows.map(r => r.bal), 1);
-  const ages = rows.map(r => R.ageRet + r.n / R.ppy);
-  const a0 = ages[0], a1 = Math.max(ages.at(-1), a0 + 1);
-  const x = a => L + (a - a0) / (a1 - a0) * (W - L - Rp), yv = v => T + (1 - Math.max(v, 0) / maxB) * (H - T - B);
-  const pts = rows.map((r, i) => `${x(ages[i]).toFixed(1)},${yv(r.bal).toFixed(1)}`);
-  const area = `M${x(a0)},${yv(0)}L${pts.join('L')}L${x(ages.at(-1))},${yv(0)}Z`;
-  const step = maxB > 4e6 ? 1e6 : maxB > 1.5e6 ? 5e5 : maxB > 4e5 ? 1e5 : 5e4;
-  let g = '';
-  for (let v = 0; v <= maxB; v += step) g += `<line x1="${L}" x2="${W - Rp}" y1="${yv(v)}" y2="${yv(v)}" stroke="var(--line)"/><text x="${L - 8}" y="${yv(v) + 4}" text-anchor="end" font-size="12" fill="var(--mute)">${v >= 1e6 ? fmt(v / 1e6, v % 1e6 ? 1 : 0) + ' ล.' : fmt(v / 1e3) + 'K'}</text>`;
-  const span = a1 - a0, ast = span > 30 ? 10 : span > 12 ? 5 : span > 5 ? 2 : 1;
-  for (let a = Math.ceil(a0 / ast) * ast; a <= a1; a += ast) g += `<text x="${x(a)}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--mute)">${sm ? a : 'อายุ ' + a}</text>`;
-  let pin = '';
-  if (R.depleted) { const px = x(R.ageOut); pin = `<line x1="${px}" x2="${px}" y1="${T}" y2="${yv(0)}" stroke="var(--peachd)" stroke-dasharray="4 4"/><circle cx="${px}" cy="${yv(0)}" r="6" fill="var(--peachd)"/>`; }
-  svg.innerHTML = `<defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--lavd)" stop-opacity=".45"/><stop offset="1" stop-color="var(--pink)" stop-opacity=".3"/></linearGradient></defs>${g}<path id="area" d="${area}" fill="url(#gr)"/><polyline points="${pts.join(' ')}" fill="none" stroke="var(--lavd)" stroke-width="2.5" stroke-linejoin="round"/>${pin}<line id="cur" y1="${T}" y2="${yv(0)}" stroke="var(--mintd)" opacity="0"/><circle id="dot" r="5" fill="var(--mintd)" opacity="0"/>`;
-  svg.onpointermove = e => { const rc = svg.getBoundingClientRect(), mx = e.clientX - rc.left;
-    const a = a0 + (mx - L) / (W - L - Rp) * (a1 - a0); let i = Math.round((a - a0) * R.ppy); i = Math.max(0, Math.min(rows.length - 1, i));
-    const r = rows[i], cx = x(ages[i]), cy = yv(r.bal);
-    svg.querySelector('#cur').setAttribute('x1', cx); svg.querySelector('#cur').setAttribute('x2', cx); svg.querySelector('#cur').setAttribute('opacity', 1);
-    const dt = svg.querySelector('#dot'); dt.setAttribute('cx', cx); dt.setAttribute('cy', cy); dt.setAttribute('opacity', 1);
-    tip.style.display = 'block'; tip.textContent = `${thMonth(r.date)} · อายุ ${fmt(ages[i], 1)} · คงเหลือ ${fmt(r.bal)} บาท`;
-    tip.style.left = Math.min(Math.max(cx - tip.offsetWidth / 2, 0), W - tip.offsetWidth) + 'px'; tip.style.top = Math.max(cy - 44, 0) + 'px'; };
-  svg.onpointerleave = () => { tip.style.display = 'none'; for (const s of ['#cur', '#dot']) svg.querySelector(s)?.setAttribute('opacity', 0); };
-}
-
-function loadXLSX() {
-  if (window.XLSX) return Promise.resolve(window.XLSX);
-  return new Promise((ok, bad) => { const s = document.createElement('script'); s.src = 'xlsx-style.min.js';
-    s.onload = () => ok(window.XLSX); s.onerror = () => bad(new Error('load')); document.head.appendChild(s); });
-}
-const XC = { lav: 'E3D9FF', lavd: '6A4FC4', mint: 'D4F3E3', mintd: '2E7D5B', peach: 'FFDCCB', peachd: 'A8461F', pink: 'FFEAF3',
-  butter: 'FFF8DC', band: 'F7F3FF', line: 'D9CEF2', ink: '2B2640', mute: '6B6480', white: 'FFFFFF' };
-const XF = 'Tahoma';
-function xs(o = {}) {
-  const ln = { style: 'thin', color: { rgb: XC.line } };
-  return { font: { name: XF, sz: o.sz || 11, bold: !!o.b, italic: !!o.i, color: { rgb: o.c || XC.ink } },
-    fill: o.f ? { patternType: 'solid', fgColor: { rgb: o.f } } : undefined,
-    alignment: { horizontal: o.h || 'left', vertical: 'center', wrapText: !!o.w, indent: o.ind || 0 },
-    border: o.bd === false ? {} : { top: o.tb ? { style: 'medium', color: { rgb: XC.lavd } } : ln, bottom: ln, left: ln, right: ln },
-    numFmt: o.nf };
-}
-function put(X, ws, r, c, v, s) { const a = X.utils.encode_cell({ r, c }); ws[a] = v == null || v === '' ? { t: 's', v: '', s } : { t: typeof v === 'number' ? 'n' : 's', v, s }; }
-function sheetOf(X, nr, nc) { const ws = {}; ws['!ref'] = X.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: nr - 1, c: nc - 1 } }); ws['!merges'] = []; ws['!rows'] = []; return ws; }
-function title(X, ws, text, sub, nc) {
-  put(X, ws, 0, 0, text, xs({ sz: 18, b: true, c: XC.lavd, f: XC.pink, bd: false, ind: 1 }));
-  put(X, ws, 1, 0, sub, xs({ sz: 10, i: true, c: XC.mute, f: XC.pink, bd: false, ind: 1 }));
-  for (let c = 1; c < nc; c++) { put(X, ws, 0, c, '', xs({ f: XC.pink, bd: false })); put(X, ws, 1, c, '', xs({ f: XC.pink, bd: false })); }
-  ws['!merges'].push({ s: { r: 0, c: 0 }, e: { r: 0, c: nc - 1 } }, { s: { r: 1, c: 0 }, e: { r: 1, c: nc - 1 } });
-  ws['!rows'][0] = { hpt: 34 }; ws['!rows'][1] = { hpt: 20 }; ws['!rows'][2] = { hpt: 8 };
-}
-async function exportXlsx(btn) {
-  const say = t => { for (const m of document.querySelectorAll('.dlmsg')) m.textContent = t; }; btn.disabled = true; say('กำลังสร้างไฟล์…');
-  try {
-    const X = await loadXLSX(); const wb = X.utils.book_new();
-    const day = d => (Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(1899, 11, 30)) / 864e5;
-    const M = '#,##0.00', I = '#,##0', Y = '0.0', D = '[$-107041E]d mmm yyyy', P = '0.00%';
-    const today = thDate(new Date()), freqT = S.freq === 'Monthly' ? 'รายเดือน' : 'รายปี', timT = S.timing === 'begin' ? 'ต้นงวด' : 'สิ้นงวด';
-    const sub = `ประมาณการ ณ วันที่ ${today}  ·  รับเงิน${freqT} ${timT}`;
-
-    // ---- สรุป ----
-    const ws1 = sheetOf(X, 30, 3); title(X, ws1, 'ประมาณการถอนเงินหลังเกษียณ', sub, 3);
-    let r = 3;
-    const sec = (t, f) => { put(X, ws1, r, 0, t, xs({ b: true, sz: 12, f, c: XC.ink, ind: 1 })); put(X, ws1, r, 1, '', xs({ f })); put(X, ws1, r, 2, '', xs({ f }));
-      ws1['!merges'].push({ s: { r, c: 0 }, e: { r, c: 2 } }); ws1['!rows'][r] = { hpt: 24 }; r++; };
-    const line = (lab, v, unit, nf, o = {}) => { put(X, ws1, r, 0, lab, xs({ ind: 1, f: o.f, b: o.b, sz: o.sz }));
-      put(X, ws1, r, 1, v, xs({ h: 'right', nf, f: o.vf || o.f, b: o.b || o.vb, sz: o.sz, c: o.c }));
-      put(X, ws1, r, 2, unit, xs({ c: XC.mute, f: o.f, sz: o.sz ? 11 : 10 })); ws1['!rows'][r] = { hpt: o.sz ? 28 : 20 }; r++; };
-    sec('ข้อมูลที่กรอก', XC.lav);
-    line('เงินรวมวันเกษียณ', S.P, 'บาท', I, { vf: XC.butter });
-    line('วันที่เกษียณ', day(R.rows[0].date), '', D, { vf: XC.butter });
-    line('อายุปัจจุบัน', S.age, 'ปี', '0', { vf: XC.butter });
-    line('ผลตอบแทนของแผน', S.rate / 100, 'ต่อปี', P, { vf: XC.butter });
-    line('อัตราเงินเฟ้อ', S.infl / 100, 'ต่อปี', P, { vf: XC.butter });
-    line('เงินที่นำออกต่องวด (ค่าเงินวันนี้)', S.W, 'บาท', I, { vf: XC.butter });
-    line('รับเงิน', `${freqT} · จ่าย${timT}`, '', undefined, { vf: XC.butter });
-    r++;
-    sec('ผลลัพธ์', XC.mint);
-    if (R.depleted) line('เงินหมดเมื่ออายุ', R.ageOut, 'ปี', Y, { f: XC.peach, b: true, sz: 14, c: XC.peachd });
-    else line('เงินยังไม่หมดภายใน', '100 ปี', '', undefined, { f: XC.mint, b: true, sz: 14, c: XC.mintd });
-    line(R.yrs >= 0 ? 'เวลาก่อนเกษียณ' : 'เกษียณมาแล้ว', Math.abs(R.yrs), 'ปี', Y);
-    line('อายุเมื่อเกษียณ', R.ageRet, 'ปี', Y);
-    line('จำนวนงวดที่จ่ายออก', R.n, 'งวด', I);
-    line('เงินงวดแรกที่นำออก', R.first, 'บาท', M, { vb: true });
-    line('เงินงวดสุดท้าย', R.lastW, 'บาท', M);
-    line('ผลประโยชน์รวม (ดอกผล)', R.totalInt, 'บาท', M, { vb: true, c: XC.mintd });
-    line('จำนวนเงินรวมที่นำออก', R.totalOut, 'บาท', M, { vb: true });
-    r++;
-    put(X, ws1, r, 0, 'ผลลัพธ์เป็นการประมาณการ ไม่ใช่คำแนะนำการลงทุน  ·  ช่องสีครีมคือข้อมูลที่กรอก', xs({ i: true, sz: 9, c: XC.mute, bd: false }));
-    ws1['!merges'].push({ s: { r, c: 0 }, e: { r, c: 2 } });
-    ws1['!ref'] = X.utils.encode_range({ s: { r: 0, c: 0 }, e: { r, c: 2 } });
-    ws1['!cols'] = [{ wch: 36 }, { wch: 20 }, { wch: 8 }];
-    ws1['!margins'] = { left: 0.5, right: 0.5, top: 0.5, bottom: 0.5, header: 0.3, footer: 0.3 };
-    X.utils.book_append_sheet(wb, ws1, 'สรุป');
-
-    // ---- ตารางรับเงิน ----
-    const head = ['งวด', 'วันที่', 'อายุ (ปี)', 'ดอกผล', 'เงินที่ถอน', 'ถอนพิเศษ', 'คงเหลือ'];
-    const nf = ['0', D, Y, M, M, M, M], NC = head.length, H0 = 3;
-    const ws2 = sheetOf(X, R.rows.length + H0 + 2, NC);
-    title(X, ws2, 'ตารางรับเงินรายงวด', `เงินตั้งต้น ${fmt(S.P)} บาท  ·  ${sub}`, NC);
-    head.forEach((t, c) => put(X, ws2, H0, c, t, xs({ b: true, f: XC.lav, h: 'center', w: true })));
-    ws2['!rows'][H0] = { hpt: 26 };
-    const y0 = R.rows[0].date.getFullYear(), last = R.rows.length - 1;
-    R.rows.forEach((row, i) => {
-      const rr = H0 + 1 + i, endRow = R.depleted && i === last;
-      const f = endRow ? XC.peach : ((R.ppy === 12 ? row.date.getFullYear() - y0 : i) % 2 ? XC.band : XC.white);
-      const vals = [row.n, day(row.date), R.ageRet + row.n / R.ppy, row.int, row.w, row.extra || null, row.bal];
-      vals.forEach((v, c) => put(X, ws2, rr, c, v, xs({ f, h: c === 1 ? 'left' : 'right', nf: nf[c], b: c === 6 || endRow, c: c === 3 ? XC.mintd : (c === 5 && v ? XC.peachd : XC.ink) })));
+  let fillForm2 = function() {
+    $("P").value = fmt(S.P);
+    $("W").value = fmt(S.W);
+    $("retire").value = S.retire;
+    $("age").value = S.age;
+    $("rate").value = S.rate;
+    $("infl").value = S.infl;
+    for (const g of ["freq", "timing"]) for (const b of $(g).children) b.setAttribute("aria-pressed", b.dataset.v === S[g]);
+    renderLists2();
+  }, renderLists2 = function() {
+    $("exp").innerHTML = S.exp.map((e, i) => '<div class="item"><input aria-label="\u0E23\u0E32\u0E22\u0E01\u0E32\u0E23" placeholder="\u0E0A\u0E37\u0E48\u0E2D\u0E23\u0E32\u0E22\u0E01\u0E32\u0E23" data-i="'.concat(i, '" data-k="0" value="').concat(esc(e[0]), '"><input aria-label="\u0E1A\u0E32\u0E17\u0E15\u0E48\u0E2D\u0E40\u0E14\u0E37\u0E2D\u0E19" placeholder="\u0E1A\u0E32\u0E17" inputmode="numeric" data-i="').concat(i, '" data-k="1" value="').concat(fmt(e[1]), '"').concat(DEF.exp[i] && DEF.exp[i][0] === e[0] ? ' data-ex="'.concat(DEF.exp[i][1], '"') : "", '><button type="button" data-del="').concat(i, '" aria-label="\u0E25\u0E1A">\xD7</button></div>')).join("");
+    $("ext").innerHTML = S.ext.length ? S.ext.map((e, i) => '<div class="item"><input aria-label="\u0E07\u0E27\u0E14\u0E17\u0E35\u0E48" type="number" min="0" data-i="'.concat(i, '" data-k="0" value="').concat(esc(e[0]), '" placeholder="\u0E07\u0E27\u0E14\u0E17\u0E35\u0E48"><input aria-label="\u0E08\u0E33\u0E19\u0E27\u0E19\u0E40\u0E07\u0E34\u0E19" placeholder="\u0E1A\u0E32\u0E17" inputmode="numeric" data-i="').concat(i, '" data-k="1" value="').concat(fmt(e[1]), '"><button type="button" data-del="').concat(i, '" aria-label="\u0E25\u0E1A">\xD7</button></div>')).join("") : '<p class="note" style="margin:0">\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E21\u0E35\u0E01\u0E32\u0E23\u0E16\u0E2D\u0E19\u0E1E\u0E34\u0E40\u0E28\u0E29</p>';
+    sumExp();
+  }, listHandlers2 = function(id, key, isNum0) {
+    const box = $(id);
+    box.addEventListener("input", (e) => {
+      const t = e.target, i = +t.dataset.i, k = +t.dataset.k;
+      if (isNaN(i)) return;
+      S[key][i][k] = k === 1 ? num(t.value) : isNum0 ? Math.max(0, Math.round(num(t.value))) : t.value;
+      if (key === "exp") sumExp();
+      run2();
     });
-    const tr = H0 + 1 + R.rows.length;
-    ['รวม', '', '', R.totalInt, R.rows.reduce((s, x) => s + x.w, 0), R.rows.reduce((s, x) => s + x.extra, 0), ''].forEach((v, c) =>
-      put(X, ws2, tr, c, v, xs({ b: true, f: XC.mint, h: c === 0 ? 'center' : 'right', nf: M, tb: true })));
-    ws2['!rows'][tr] = { hpt: 24 };
-    ws2['!cols'] = [{ wch: 6 }, { wch: 13 }, { wch: 8 }, { wch: 13 }, { wch: 13 }, { wch: 12 }, { wch: 15 }];
-    ws2['!margins'] = { left: 0.4, right: 0.4, top: 0.5, bottom: 0.5, header: 0.3, footer: 0.3 };
-    ws2['!autofilter'] = { ref: X.utils.encode_range({ s: { r: H0, c: 0 }, e: { r: tr - 1, c: NC - 1 } }) };
-    X.utils.book_append_sheet(wb, ws2, 'ตารางรับเงิน');
-
-    if (P2.eOn) {
-    // ---- ค่าใช้จ่าย ----
-    const ex = S.exp.map(e => [e[0], num(e[1])]);
-    const ws3 = sheetOf(X, ex.length + 5, 2); title(X, ws3, 'ค่าใช้จ่ายต่อเดือน', `ประมาณการ ณ วันที่ ${today}`, 2);
-    put(X, ws3, 3, 0, 'รายการ', xs({ b: true, f: XC.lav, ind: 1 })); put(X, ws3, 3, 1, 'บาทต่อเดือน', xs({ b: true, f: XC.lav, h: 'center' }));
-    ex.forEach((e, i) => { const f = i % 2 ? XC.band : XC.white; put(X, ws3, 4 + i, 0, e[0], xs({ f, ind: 1 })); put(X, ws3, 4 + i, 1, e[1], xs({ f, h: 'right', nf: I, c: e[1] ? XC.ink : XC.mute })); });
-    const t3 = 4 + ex.length;
-    put(X, ws3, t3, 0, 'รวม', xs({ b: true, f: XC.mint, ind: 1, tb: true })); put(X, ws3, t3, 1, ex.reduce((s, e) => s + e[1], 0), xs({ b: true, f: XC.mint, h: 'right', nf: I, tb: true }));
-    ws3['!rows'][3] = { hpt: 24 }; ws3['!rows'][t3] = { hpt: 24 };
-    ws3['!cols'] = [{ wch: 26 }, { wch: 16 }];
-    X.utils.book_append_sheet(wb, ws3, 'ค่าใช้จ่าย');
+    box.addEventListener("change", (e) => {
+      if (+e.target.dataset.k === 1) e.target.value = fmt(num(e.target.value));
+    });
+    box.addEventListener("click", (e) => {
+      const d = e.target.dataset.del;
+      if (d == null) return;
+      S[key].splice(+d, 1);
+      renderLists2();
+      run2();
+    });
+  }, armReset2 = function(btn, label, doIt) {
+    let t = null;
+    btn.addEventListener("click", () => {
+      if (!btn.classList.contains("arm")) {
+        btn.classList.add("arm");
+        btn.textContent = "\u0E01\u0E14\u0E2D\u0E35\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E22\u0E37\u0E19\u0E22\u0E31\u0E19\u0E25\u0E49\u0E32\u0E07\u0E04\u0E48\u0E32";
+        t = setTimeout(() => {
+          btn.classList.remove("arm");
+          btn.textContent = label;
+        }, 4e3);
+        return;
+      }
+      clearTimeout(t);
+      btn.classList.remove("arm");
+      btn.textContent = label;
+      doIt();
+    });
+  }, run2 = function() {
+    save();
+    const [y, m, d] = (S.retire || TODAY_ISO).split("-").map(Number);
+    const now = /* @__PURE__ */ new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const extras = {};
+    for (const [n, a] of S.ext) extras[n] = (extras[n] || 0) + num(a);
+    LAST = { P: S.P, retire: new Date(y, m - 1, d), today, rate: S.rate / 100, infl: S.infl / 100, W: S.W, freq: S.freq, timing: S.timing, age: S.age, extras };
+    R = calcWithdrawal(LAST);
+    const unit = R.ppy === 12 ? "\u0E40\u0E14\u0E37\u0E2D\u0E19" : "\u0E1B\u0E35";
+    const st = $("status");
+    if (R.depleted) {
+      const yrsLast = R.n / R.ppy;
+      $("stLabel").textContent = "\u0E40\u0E07\u0E34\u0E19\u0E2B\u0E21\u0E14\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E2D\u0E32\u0E22\u0E38";
+      $("stBig").textContent = fmt(R.ageOut, 1) + " \u0E1B\u0E35";
+      $("stSub").textContent = "\u0E16\u0E2D\u0E19\u0E44\u0E14\u0E49 ".concat(fmt(R.n), " \u0E07\u0E27\u0E14 (\u0E1B\u0E23\u0E30\u0E21\u0E32\u0E13 ").concat(fmt(yrsLast, 1), " \u0E1B\u0E35\u0E2B\u0E25\u0E31\u0E07\u0E40\u0E01\u0E29\u0E35\u0E22\u0E13)");
+      st.classList.toggle("warn", R.ageOut < 85);
+    } else {
+      $("stLabel").textContent = "\u0E40\u0E07\u0E34\u0E19\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E2B\u0E21\u0E14";
+      $("stBig").textContent = "\u0E40\u0E01\u0E34\u0E19 100 \u0E1B\u0E35";
+      $("stSub").textContent = "\u0E2B\u0E25\u0E31\u0E07 ".concat(fmt(R.n), " \u0E07\u0E27\u0E14 \u0E22\u0E31\u0E07\u0E40\u0E2B\u0E25\u0E37\u0E2D ").concat(fmt(R.rows.at(-1).bal), " \u0E1A\u0E32\u0E17");
+      st.classList.remove("warn");
     }
-
-    // ---- ถอนพิเศษ ----
-    if (S.ext.length) {
-      const ws4 = sheetOf(X, S.ext.length + 4, 2); title(X, ws4, 'ถอนเงินก้อนพิเศษ', 'งวด 0 = วันเกษียณ', 2);
-      put(X, ws4, 3, 0, 'งวดที่', xs({ b: true, f: XC.lav, h: 'center' })); put(X, ws4, 3, 1, 'จำนวนเงิน (บาท)', xs({ b: true, f: XC.lav, h: 'center' }));
-      S.ext.forEach((e, i) => { const f = i % 2 ? XC.band : XC.white; put(X, ws4, 4 + i, 0, +e[0], xs({ f, h: 'center' })); put(X, ws4, 4 + i, 1, num(e[1]), xs({ f, h: 'right', nf: I })); });
-      ws4['!rows'][3] = { hpt: 24 }; ws4['!cols'] = [{ wch: 18 }, { wch: 18 }];
-      X.utils.book_append_sheet(wb, ws4, 'ถอนพิเศษ');
+    const k = [
+      ["\u0E2D\u0E32\u0E22\u0E38\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E01\u0E29\u0E35\u0E22\u0E13", fmt(R.ageRet, 1) + " \u0E1B\u0E35"],
+      [R.yrs >= 0 ? "\u0E40\u0E27\u0E25\u0E32\u0E01\u0E48\u0E2D\u0E19\u0E40\u0E01\u0E29\u0E35\u0E22\u0E13" : "\u0E40\u0E01\u0E29\u0E35\u0E22\u0E13\u0E21\u0E32\u0E41\u0E25\u0E49\u0E27", fmt(Math.abs(R.yrs), 1) + " \u0E1B\u0E35"],
+      ["\u0E40\u0E07\u0E34\u0E19\u0E07\u0E27\u0E14\u0E41\u0E23\u0E01\u0E17\u0E35\u0E48\u0E19\u0E33\u0E2D\u0E2D\u0E01", fmt(R.first) + " \u0E1A\u0E32\u0E17"],
+      ["\u0E40\u0E07\u0E34\u0E19\u0E07\u0E27\u0E14\u0E2A\u0E38\u0E14\u0E17\u0E49\u0E32\u0E22", fmt(R.lastW) + " \u0E1A\u0E32\u0E17"],
+      ["\u0E1C\u0E25\u0E1B\u0E23\u0E30\u0E42\u0E22\u0E0A\u0E19\u0E4C\u0E23\u0E27\u0E21", fmt(R.totalInt) + " \u0E1A\u0E32\u0E17"],
+      ["\u0E08\u0E33\u0E19\u0E27\u0E19\u0E40\u0E07\u0E34\u0E19\u0E23\u0E27\u0E21\u0E17\u0E35\u0E48\u0E19\u0E33\u0E2D\u0E2D\u0E01", fmt(R.totalOut) + " \u0E1A\u0E32\u0E17"]
+    ];
+    $("kpis").innerHTML = k.map(([a, b]) => b ? '<div class="kpi"><b>'.concat(b, "</b><span>").concat(a, "</span></div>") : '<div class="kpi"><b>&nbsp;</b><span>'.concat(a, "</span></div>")).join("");
+    draw2();
+    table2(unit);
+    if (P2.sOn) mc2();
+  }, table2 = function() {
+    const last = R.rows.length - 1;
+    $("tbl").tBodies[0].innerHTML = R.rows.map((r, i) => '<tr class="'.concat(R.depleted && i === last ? "end" : R.ppy === 12 && r.n > 0 && r.date.getMonth() === 0 ? "yr" : "", '"><td>').concat(r.n, "</td><td>").concat(thDate(r.date), "</td><td>").concat(fmt(r.int, 2), "</td><td>").concat(fmt(r.w, 2), "</td><td>").concat(r.extra ? fmt(r.extra, 2) : "", "</td><td>").concat(fmt(r.bal, 2), "</td></tr>")).join("");
+  }, draw2 = function() {
+    if (!R) return;
+    const W = svg.clientWidth, H = svg.clientHeight;
+    if (!W || !H) return;
+    const sm = W < 520, L = sm ? 44 : 64, Rp = 16, T = 16, B = 30;
+    const rows = R.rows, maxB = Math.max(...rows.map((r) => r.bal), 1);
+    const ages = rows.map((r) => R.ageRet + r.n / R.ppy);
+    const a0 = ages[0], a1 = Math.max(ages.at(-1), a0 + 1);
+    const x = (a) => L + (a - a0) / (a1 - a0) * (W - L - Rp), yv = (v) => T + (1 - Math.max(v, 0) / maxB) * (H - T - B);
+    const pts = rows.map((r, i) => "".concat(x(ages[i]).toFixed(1), ",").concat(yv(r.bal).toFixed(1)));
+    const area = "M".concat(x(a0), ",").concat(yv(0), "L").concat(pts.join("L"), "L").concat(x(ages.at(-1)), ",").concat(yv(0), "Z");
+    const step = maxB > 4e6 ? 1e6 : maxB > 15e5 ? 5e5 : maxB > 4e5 ? 1e5 : 5e4;
+    let g = "";
+    for (let v = 0; v <= maxB; v += step) g += '<line x1="'.concat(L, '" x2="').concat(W - Rp, '" y1="').concat(yv(v), '" y2="').concat(yv(v), '" stroke="var(--line)"/><text x="').concat(L - 8, '" y="').concat(yv(v) + 4, '" text-anchor="end" font-size="12" fill="var(--mute)">').concat(v >= 1e6 ? fmt(v / 1e6, v % 1e6 ? 1 : 0) + " \u0E25." : fmt(v / 1e3) + "K", "</text>");
+    const span = a1 - a0, ast = span > 30 ? 10 : span > 12 ? 5 : span > 5 ? 2 : 1;
+    for (let a = Math.ceil(a0 / ast) * ast; a <= a1; a += ast) g += '<text x="'.concat(x(a), '" y="').concat(H - 8, '" text-anchor="middle" font-size="12" fill="var(--mute)">').concat(sm ? a : "\u0E2D\u0E32\u0E22\u0E38 " + a, "</text>");
+    let pin = "";
+    if (R.depleted) {
+      const px = x(R.ageOut);
+      pin = '<line x1="'.concat(px, '" x2="').concat(px, '" y1="').concat(T, '" y2="').concat(yv(0), '" stroke="var(--peachd)" stroke-dasharray="4 4"/><circle cx="').concat(px, '" cy="').concat(yv(0), '" r="6" fill="var(--peachd)"/>');
     }
-    // ---- ใส่สินทรัพย์ลงทุนเอง ----
+    svg.innerHTML = '<defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--lavd)" stop-opacity=".45"/><stop offset="1" stop-color="var(--pink)" stop-opacity=".3"/></linearGradient></defs>'.concat(g, '<path id="area" d="').concat(area, '" fill="url(#gr)"/><polyline points="').concat(pts.join(" "), '" fill="none" stroke="var(--lavd)" stroke-width="2.5" stroke-linejoin="round"/>').concat(pin, '<line id="cur" y1="').concat(T, '" y2="').concat(yv(0), '" stroke="var(--mintd)" opacity="0"/><circle id="dot" r="5" fill="var(--mintd)" opacity="0"/>');
+    svg.onpointermove = (e) => {
+      const rc = svg.getBoundingClientRect(), mx = e.clientX - rc.left;
+      const a = a0 + (mx - L) / (W - L - Rp) * (a1 - a0);
+      let i = Math.round((a - a0) * R.ppy);
+      i = Math.max(0, Math.min(rows.length - 1, i));
+      const r = rows[i], cx = x(ages[i]), cy = yv(r.bal);
+      svg.querySelector("#cur").setAttribute("x1", cx);
+      svg.querySelector("#cur").setAttribute("x2", cx);
+      svg.querySelector("#cur").setAttribute("opacity", 1);
+      const dt = svg.querySelector("#dot");
+      dt.setAttribute("cx", cx);
+      dt.setAttribute("cy", cy);
+      dt.setAttribute("opacity", 1);
+      tip.style.display = "block";
+      tip.textContent = "".concat(thMonth(r.date), " \xB7 \u0E2D\u0E32\u0E22\u0E38 ").concat(fmt(ages[i], 1), " \xB7 \u0E04\u0E07\u0E40\u0E2B\u0E25\u0E37\u0E2D ").concat(fmt(r.bal), " \u0E1A\u0E32\u0E17");
+      tip.style.left = Math.min(Math.max(cx - tip.offsetWidth / 2, 0), W - tip.offsetWidth) + "px";
+      tip.style.top = Math.max(cy - 44, 0) + "px";
+    };
+    svg.onpointerleave = () => {
+      var _a2;
+      tip.style.display = "none";
+      for (const s of ["#cur", "#dot"]) (_a2 = svg.querySelector(s)) == null ? void 0 : _a2.setAttribute("opacity", 0);
+    };
+  }, loadXLSX2 = function() {
+    if (window.XLSX) return Promise.resolve(window.XLSX);
+    return new Promise((ok, bad) => {
+      const s = document.createElement("script");
+      s.src = "xlsx-style.min.js";
+      s.onload = () => ok(window.XLSX);
+      s.onerror = () => bad(new Error("load"));
+      document.head.appendChild(s);
+    });
+  }, xs2 = function(o = {}) {
+    const ln = { style: "thin", color: { rgb: XC.line } };
+    return {
+      font: { name: XF, sz: o.sz || 11, bold: !!o.b, italic: !!o.i, color: { rgb: o.c || XC.ink } },
+      fill: o.f ? { patternType: "solid", fgColor: { rgb: o.f } } : void 0,
+      alignment: { horizontal: o.h || "left", vertical: "center", wrapText: !!o.w, indent: o.ind || 0 },
+      border: o.bd === false ? {} : { top: o.tb ? { style: "medium", color: { rgb: XC.lavd } } : ln, bottom: ln, left: ln, right: ln },
+      numFmt: o.nf
+    };
+  }, put2 = function(X, ws, r, c, v, s) {
+    const a = X.utils.encode_cell({ r, c });
+    ws[a] = v == null || v === "" ? { t: "s", v: "", s } : { t: typeof v === "number" ? "n" : "s", v, s };
+  }, sheetOf2 = function(X, nr, nc) {
+    const ws = {};
+    ws["!ref"] = X.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: nr - 1, c: nc - 1 } });
+    ws["!merges"] = [];
+    ws["!rows"] = [];
+    return ws;
+  }, title2 = function(X, ws, text, sub, nc) {
+    put2(X, ws, 0, 0, text, xs2({ sz: 18, b: true, c: XC.lavd, f: XC.pink, bd: false, ind: 1 }));
+    put2(X, ws, 1, 0, sub, xs2({ sz: 10, i: true, c: XC.mute, f: XC.pink, bd: false, ind: 1 }));
+    for (let c = 1; c < nc; c++) {
+      put2(X, ws, 0, c, "", xs2({ f: XC.pink, bd: false }));
+      put2(X, ws, 1, c, "", xs2({ f: XC.pink, bd: false }));
+    }
+    ws["!merges"].push({ s: { r: 0, c: 0 }, e: { r: 0, c: nc - 1 } }, { s: { r: 1, c: 0 }, e: { r: 1, c: nc - 1 } });
+    ws["!rows"][0] = { hpt: 34 };
+    ws["!rows"][1] = { hpt: 20 };
+    ws["!rows"][2] = { hpt: 8 };
+  }, renderRows2 = function() {
+    $("atb").innerHTML = P2.assets.map((a, i) => '<tr data-i="'.concat(i, '">\n    <td><div class="nmw"><span class="sw" style="background:').concat(a.c, '"></span>').concat(a.k ? esc(a.n) : '<input class="nmin" data-f="n" value="'.concat(esc(a.n), '" aria-label="\u0E0A\u0E37\u0E48\u0E2D\u0E2A\u0E34\u0E19\u0E17\u0E23\u0E31\u0E1E\u0E22\u0E4C">'), '</div></td>\n    <td class="c"><span class="pin w"><input data-f="w" inputmode="decimal" value="').concat(esc(a.w), '"').concat(a.k && BASE.find((x) => x.k === a.k) ? ' data-ex="'.concat(BASE.find((x) => x.k === a.k).w, '"') : "", ' aria-label="\u0E2A\u0E31\u0E14\u0E2A\u0E48\u0E27\u0E19 ').concat(esc(a.n), '"><span>%</span></span></td>\n    ').concat(a.r.map((v, j) => '<td class="c"><span class="pin"><input data-f="r'.concat(j, '" inputmode="decimal" value="').concat(esc(v), '" class="').concat(n2(v) < 0 ? "neg" : "", '" aria-label="').concat(esc(a.n), " \u0E1C\u0E25\u0E15\u0E2D\u0E1A\u0E41\u0E17\u0E19").concat(LAB[j], '"><span>%</span></span></td>')).join(""), '\n    <td class="x">').concat(a.k ? "" : '<button type="button" class="del" data-del="'.concat(i, '" aria-label="\u0E25\u0E1A ').concat(esc(a.n), '">\xD7</button>'), "</td></tr>")).join("");
+  }, renderRules2 = function() {
+    $("rules").innerHTML = '<h2 style="font-size:17px;margin:0 0 2px">\u0E40\u0E07\u0E37\u0E48\u0E2D\u0E19\u0E44\u0E02\u0E01\u0E32\u0E23\u0E08\u0E31\u0E14\u0E1E\u0E2D\u0E23\u0E4C\u0E15</h2>' + RULES.map((r) => '<label class="rule"><input type="checkbox" data-rule="'.concat(r.k, '" ').concat(P2.rules[r.k] !== false ? "checked" : "", "><span>").concat(r.t, '</span><span class="st" id="st-').concat(r.k, '"></span></label>')).join("");
+  }, calcPort2 = function() {
+    let sum = 0;
+    const res = [0, 0, 0], w = { bond: 0, re: 0, geq: 0, teq: 0, gold: 0, multi: 0 };
+    for (const a of P2.assets) {
+      const v = Math.max(0, n2(a.w));
+      sum += v;
+      if (a.k) w[a.k] += v;
+      a.r.forEach((x, j) => res[j] += v * n2(x) / 100);
+    }
+    const sumOk = Math.abs(sum - 100) < 1e-6;
+    $("wsum").textContent = pw(sum);
+    $("wsum").style.color = sumOk ? "var(--mintd)" : "#c2415a";
+    $("wleft").textContent = sumOk ? "\u0E04\u0E23\u0E1A 100%" : sum < 100 ? "\u0E02\u0E32\u0E14\u0E2D\u0E35\u0E01 ".concat(pw(100 - sum)) : "\u0E40\u0E01\u0E34\u0E19 ".concat(pw(sum - 100));
+    $("wleft").style.color = sumOk ? "var(--mintd)" : "#c2415a";
+    const bad = [];
+    for (const r of RULES) {
+      const st = $("st-" + r.k);
+      if (P2.rules[r.k] === false) {
+        st.className = "st off";
+        st.textContent = "\u0E44\u0E21\u0E48\u0E43\u0E0A\u0E49";
+        continue;
+      }
+      const ok = r.f(w);
+      st.className = "st " + (ok ? "ok" : "no");
+      st.textContent = ok ? "\u2713 \u0E1C\u0E48\u0E32\u0E19" : "\u0E44\u0E21\u0E48\u0E1C\u0E48\u0E32\u0E19 \xB7 " + r.why(w);
+      if (!ok) bad.push(r.t);
+    }
+    const valid = sumOk && !bad.length;
+    $("verdict").className = "verdict " + (valid ? "ok" : "no");
+    $("verdict").textContent = valid ? "\u0E1E\u0E2D\u0E23\u0E4C\u0E15\u0E19\u0E35\u0E49\u0E1C\u0E48\u0E32\u0E19\u0E40\u0E07\u0E37\u0E48\u0E2D\u0E19\u0E44\u0E02\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14" : "\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E1C\u0E48\u0E32\u0E19: " + [...sumOk ? [] : ["\u0E2A\u0E31\u0E14\u0E2A\u0E48\u0E27\u0E19\u0E15\u0E49\u0E2D\u0E07\u0E23\u0E27\u0E21\u0E40\u0E1B\u0E47\u0E19 100%"], ...bad].join(" / ");
+    $("pAvg").textContent = pc(res[0]);
+    $("pBad").textContent = pc(res[1]);
+    $("pCri").textContent = pc(res[2]);
+    const live = P2.assets.filter((a) => n2(a.w) > 0);
+    $("mix").innerHTML = live.map((a) => '<span style="width:'.concat(n2(a.w) / Math.max(sum, 100) * 100, "%;background:").concat(a.c, '" title="').concat(esc(a.n), " ").concat(pw(n2(a.w)), '"></span>')).join("");
+    $("mixl").innerHTML = live.map((a) => '<span><i class="sw" style="background:'.concat(a.c, '"></i>').concat(esc(a.n), " ").concat(pw(n2(a.w)), "</span>")).join("");
+    port = { avg: res[0], bad: res[1], cri: res[2], valid, sumOk, sum };
+    syncRate2();
+  }, risk2 = function() {
     if (P2.pOn) {
-      const live = P2.assets.filter(a => n2(a.w) > 0);
-      const ws5 = sheetOf(X, live.length + 12, 5); title(X, ws5, 'จัดพอร์ต · สัดส่วนสินทรัพย์ลงทุน', `ประมาณการ ณ วันที่ ${today}`, 5);
-      ['ประเภทสินทรัพย์', 'สัดส่วน', 'เฉลี่ย', 'ปีแย่', 'ปีวิกฤต'].forEach((t, c) => put(X, ws5, 3, c, t, xs({ b: true, f: XC.lav, h: c ? 'center' : 'left', ind: c ? 0 : 1 })));
-      live.forEach((a, i) => { const f = i % 2 ? XC.band : XC.white;
-        put(X, ws5, 4 + i, 0, a.n, xs({ f, ind: 1 })); put(X, ws5, 4 + i, 1, n2(a.w) / 100, xs({ f, h: 'right', nf: P, f: XC.butter }));
-        a.r.forEach((v, j) => put(X, ws5, 4 + i, 2 + j, n2(v) / 100, xs({ f, h: 'right', nf: P, c: n2(v) < 0 ? 'C2415A' : XC.ink }))); });
-      const t5 = 4 + live.length;
-      put(X, ws5, t5, 0, 'พอร์ตรวม', xs({ b: true, f: XC.mint, ind: 1, tb: true })); put(X, ws5, t5, 1, port.sum / 100, xs({ b: true, f: XC.mint, h: 'right', nf: P, tb: true }));
-      [port.avg, port.bad, port.cri].forEach((v, j) => put(X, ws5, t5, 2 + j, v / 100, xs({ b: true, f: XC.mint, h: 'right', nf: P, tb: true, c: v < 0 ? 'C2415A' : XC.ink })));
-      put(X, ws5, t5 + 2, 0, port.valid ? 'พอร์ตผ่านเงื่อนไขทั้งหมด · ผลตอบแทนเฉลี่ยใช้ในการประมาณการถอนเงิน' : 'พอร์ตยังไม่ครบ 100% หรือยังไม่ผ่านเงื่อนไข', xs({ i: true, sz: 10, c: port.valid ? XC.mintd : 'C2415A', bd: false }));
-      ws5['!merges'].push({ s: { r: t5 + 2, c: 0 }, e: { r: t5 + 2, c: 4 } });
-      ws5['!ref'] = X.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: t5 + 2, c: 4 } });
-      ws5['!rows'][3] = { hpt: 24 }; ws5['!rows'][t5] = { hpt: 24 };
-      ws5['!cols'] = [{ wch: 24 }, { wch: 11 }, { wch: 11 }, { wch: 11 }, { wch: 11 }];
-      X.utils.book_append_sheet(wb, ws5, 'พอร์ตลงทุน');
-
+      const bad = P2.sev === "bad";
+      return { dd: bad ? port.bad : port.cri, sd: Math.max(0.5, port.avg - port.bad), sevT: bad ? "\u0E1B\u0E35\u0E41\u0E22\u0E48" : "\u0E27\u0E34\u0E01\u0E24\u0E15" };
     }
-    if (P2.sOn && MC) {
-      {
-        const ws7 = sheetOf(X, MC.NS + 8, 6);
-        title(X, ws7, `สุ่ม ${MC.NS} สถานการณ์ (SORR) · วิกฤต 5 ครั้งใน 40 ปี`, `ผลตอบแทนเฉลี่ย 40 ปี ${pc(MC.avg)} ทุกสถานการณ์ · ปีวิกฤต ${pc(MC.dd)} · SD ปีปกติ ${pc(MC.sd)} · เงินหมดเร็วกว่ากรณีได้ผลตอบแทนเท่ากันทุกปี (อายุ ${ageTxt(MC.flat)}) ${MC.earlier} จาก ${MC.NS} · อยู่ถึงอายุ ${fmt(MC.tgt)} ปี ${MC.ok} จาก ${MC.NS}`, 6);
-        ['อันดับ', 'สถานการณ์', 'ปีที่เกิดวิกฤต', 'ผลตอบแทน 5 ปีแรก (ต่อปี)', 'ผลตอบแทนเฉลี่ย 40 ปี (ต่อปี)', 'เงินหมดเมื่ออายุ (ปี)'].forEach((t, c) => put(X, ws7, 3, c, t, xs({ b: true, f: XC.lav, h: 'center', w: true })));
-        ws7['!rows'][3] = { hpt: 32 };
-        MC.sorted.forEach((p, i) => { const r = 4 + i, bad = p.age < MC.tgt, f = bad ? XC.peach : (i % 2 ? XC.band : XC.white);
-          put(X, ws7, r, 0, i + 1, xs({ f, h: 'center' })); put(X, ws7, r, 1, '#' + p.id, xs({ f, h: 'center' }));
-          put(X, ws7, r, 2, p.cy.join(', '), xs({ f, h: 'center' }));
-          put(X, ws7, r, 3, p.avg5 / 100, xs({ f, h: 'right', nf: P, c: p.avg5 < 0 ? 'C2415A' : XC.ink })); put(X, ws7, r, 4, p.avgAll / 100, xs({ f, h: 'right', nf: P }));
-          put(X, ws7, r, 5, isFinite(p.age) ? p.age : 'เกิน 100 ปี', xs({ f, h: 'right', nf: Y, b: true, c: bad ? 'C2415A' : XC.mintd })); });
-        put(X, ws7, MC.NS + 5, 0, $('mcInsight').textContent, xs({ sz: 10, c: XC.ink, bd: false, w: true }));
-        ws7['!merges'].push({ s: { r: MC.NS + 5, c: 0 }, e: { r: MC.NS + 5, c: 5 } }); ws7['!rows'][MC.NS + 5] = { hpt: 64 };
-        put(X, ws7, MC.NS + 6, 0, 'แถวสีพีช = เงินหมดก่อนอายุเป้าหมาย · วิกฤต 5 ครั้งห่างกันอย่างน้อย 5 ปี ปีปกติสุ่มแล้วปรับให้เฉลี่ยเท่าพอร์ต · เป็นการจำลอง ไม่ใช่การพยากรณ์', xs({ i: true, sz: 9, c: XC.mute, bd: false }));
-        ws7['!merges'].push({ s: { r: MC.NS + 6, c: 0 }, e: { r: MC.NS + 6, c: 5 } });
-        ws7['!ref'] = X.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: MC.NS + 6, c: 5 } });
-        ws7['!cols'] = [{ wch: 7 }, { wch: 10 }, { wch: 17 }, { wch: 14 }, { wch: 14 }, { wch: 14 }];
-        X.utils.book_append_sheet(wb, ws7, `สุ่ม ${MC.NS} สถานการณ์`);
+    return { dd: n2(P2.dd), sd: Math.max(0, n2(P2.sd)), sevT: "\u0E27\u0E34\u0E01\u0E24\u0E15" };
+  }, syncRate2 = function() {
+    const on = !!P2.pOn, box = $("rateBox"), hint = $("rateHint");
+    $("usePort").checked = on;
+    $("useSorr").checked = !!P2.sOn;
+    $("useExpT").checked = !!P2.eOn;
+    $("secPort").hidden = !on;
+    $("secMc").hidden = !P2.sOn;
+    $("secExpB").hidden = !P2.eOn;
+    const rLink = on && !P2.rOwn, wLink = !!P2.eOn && !P2.wOwn;
+    $("rOwnL").hidden = !on;
+    $("rOwn").checked = !!P2.rOwn;
+    $("wOwnL").hidden = !P2.eOn;
+    $("wOwn").checked = !!P2.wOwn;
+    $("rate").readOnly = rLink;
+    box.classList.toggle("linked", rLink);
+    hint.hidden = !on;
+    if (on) {
+      const v = Math.round(port.avg * 100) / 100;
+      if (rLink && S.rate !== v) {
+        S.rate = v;
+        $("rate").value = v;
+      }
+      hint.className = "rhint" + (!rLink || port.valid ? "" : " no");
+      hint.textContent = !rLink ? "\u0E43\u0E2A\u0E48\u0E40\u0E2D\u0E07 \xB7 \u0E1E\u0E2D\u0E23\u0E4C\u0E15\u0E17\u0E35\u0E48\u0E08\u0E31\u0E14\u0E44\u0E14\u0E49\u0E40\u0E09\u0E25\u0E35\u0E48\u0E22 ".concat(pc(port.avg)) : port.valid ? "\u0E21\u0E32\u0E08\u0E32\u0E01\u0E1E\u0E2D\u0E23\u0E4C\u0E15\u0E17\u0E35\u0E48\u0E43\u0E2A\u0E48\u0E40\u0E2D\u0E07" : "\u0E1E\u0E2D\u0E23\u0E4C\u0E15\u0E17\u0E35\u0E48\u0E43\u0E2A\u0E48\u0E40\u0E2D\u0E07\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E04\u0E23\u0E1A 100% \u0E2B\u0E23\u0E37\u0E2D\u0E44\u0E21\u0E48\u0E1C\u0E48\u0E32\u0E19\u0E40\u0E07\u0E37\u0E48\u0E2D\u0E19\u0E44\u0E02";
+    }
+    $("W").readOnly = wLink;
+    $("wBox").classList.toggle("linked", wLink);
+    $("wHint").hidden = !P2.eOn;
+    $("wHint").textContent = wLink ? "\u0E21\u0E32\u0E08\u0E32\u0E01\u0E23\u0E32\u0E22\u0E01\u0E32\u0E23\u0E04\u0E48\u0E32\u0E43\u0E0A\u0E49\u0E08\u0E48\u0E32\u0E22\u0E14\u0E49\u0E32\u0E19\u0E1A\u0E19" : "\u0E43\u0E2A\u0E48\u0E40\u0E2D\u0E07 \xB7 \u0E23\u0E32\u0E22\u0E01\u0E32\u0E23\u0E04\u0E48\u0E32\u0E43\u0E0A\u0E49\u0E08\u0E48\u0E32\u0E22\u0E23\u0E27\u0E21 ".concat(fmt(S.exp.reduce((s, e) => s + num(e[1]), 0)), " \u0E1A\u0E32\u0E17");
+    if (wLink) sumExp();
+    $("manualRisk").hidden = on;
+    $("ddIn").value = P2.dd;
+    $("sdIn").value = P2.sd;
+    $("tgtAge").value = P2.tgt;
+    const k = risk2();
+    $("riskNote").textContent = on ? "\u0E43\u0E0A\u0E49\u0E04\u0E48\u0E32\u0E08\u0E32\u0E01\u0E1E\u0E2D\u0E23\u0E4C\u0E15\u0E17\u0E35\u0E48\u0E43\u0E2A\u0E48\u0E40\u0E2D\u0E07: ".concat(k.sevT, " ").concat(pc(k.dd), " \xB7 \u0E04\u0E27\u0E32\u0E21\u0E1C\u0E31\u0E19\u0E1C\u0E27\u0E19 (SD) \u0E1B\u0E23\u0E30\u0E21\u0E32\u0E13 ").concat(pc(k.sd), " \u0E15\u0E48\u0E2D\u0E1B\u0E35 (\u0E1B\u0E23\u0E30\u0E21\u0E32\u0E13\u0E08\u0E32\u0E01 \u0E1B\u0E35\u0E41\u0E22\u0E48 \u2248 \u0E40\u0E09\u0E25\u0E35\u0E48\u0E22 \u2212 1 SD)") : '\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E44\u0E14\u0E49\u0E43\u0E2A\u0E48\u0E2A\u0E34\u0E19\u0E17\u0E23\u0E31\u0E1E\u0E22\u0E4C\u0E25\u0E07\u0E17\u0E38\u0E19\u0E40\u0E2D\u0E07 \u0E08\u0E36\u0E07\u0E43\u0E0A\u0E49 Max DD \u0E41\u0E25\u0E30 SD \u0E17\u0E35\u0E48\u0E01\u0E23\u0E2D\u0E01\u0E14\u0E49\u0E32\u0E19\u0E1A\u0E19 \u0E01\u0E31\u0E1A\u0E1C\u0E25\u0E15\u0E2D\u0E1A\u0E41\u0E17\u0E19\u0E04\u0E32\u0E14\u0E2B\u0E27\u0E31\u0E07\u0E43\u0E19\u0E2A\u0E48\u0E27\u0E19\u0E17\u0E35\u0E48 1 \xB7 \u0E15\u0E34\u0E4A\u0E01 "\u0E43\u0E2A\u0E48\u0E2A\u0E34\u0E19\u0E17\u0E23\u0E31\u0E1E\u0E22\u0E4C\u0E25\u0E07\u0E17\u0E38\u0E19\u0E40\u0E2D\u0E07" \u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E04\u0E33\u0E19\u0E27\u0E13\u0E08\u0E32\u0E01\u0E1E\u0E2D\u0E23\u0E4C\u0E15';
+    run2();
+  }, mulberry2 = function(a) {
+    return () => {
+      a |= 0;
+      a = a + 1831565813 | 0;
+      let t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }, mc2 = function() {
+    if (!P2.sOn || !LAST) return;
+    const avg = S.rate / 100, sd = risk2().sd / 100, rnd = mulberry2(P2.seed), ppy = R.ppy, tgt = n2(P2.tgt) || 85;
+    const nrm2 = () => {
+      let u = 0, v = 0;
+      while (!u) u = rnd();
+      while (!v) v = rnd();
+      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+    };
+    $("mcDd").value = risk2().dd.toLocaleString("th-TH", { maximumFractionDigits: 2 });
+    $("mcAvg").value = S.rate.toLocaleString("th-TH", { maximumFractionDigits: 2 });
+    $("mcSd").value = (sd * 100).toLocaleString("th-TH", { maximumFractionDigits: 2 });
+    const NS = 30, HZ = 40, NC = 5, GAP = 5, dd = risk2().dd / 100, toPer = (r) => ppy === 1 ? r : Math.pow(1 + r, 1 / 12) - 1;
+    const target = Math.pow(1 + avg, HZ);
+    const paths = [];
+    for (let i = 0; i < NS; i++) {
+      let cy;
+      do {
+        cy = Array.from({ length: NC }, () => 1 + Math.floor(rnd() * HZ)).sort((a, b) => a - b);
+      } while (cy.some((v, j) => j && v - cy[j - 1] < GAP));
+      const noise = Array.from({ length: HZ }, () => sd * nrm2());
+      const build = (c) => noise.map((z, j) => cy.includes(j + 1) ? dd : Math.max(-0.95, avg + z + c));
+      const prod = (c) => build(c).reduce((p, r) => p * (1 + r), 1);
+      let lo = -1, hi = 2;
+      for (let t = 0; t < 80; t++) {
+        const m = (lo + hi) / 2;
+        if (prod(m) < target) lo = m;
+        else hi = m;
+      }
+      const yr = build((lo + hi) / 2), per = yr.map(toPer), perAvg = toPer(avg);
+      const s = calcWithdrawal(__spreadProps(__spreadValues({}, LAST), { rateAt: (k) => {
+        const j = Math.ceil(k / ppy) - 1;
+        return j < HZ ? per[j] : perAvg;
+      } }));
+      paths.push({ id: i + 1, s, yr, cy, avg5: gmean(yr.slice(0, 5)), avgAll: gmean(yr), yrs: yrsOf(s), age: s.depleted ? s.ageOut : Infinity });
+    }
+    const flat = calcWithdrawal(__spreadProps(__spreadValues({}, LAST), { rateAt: () => toPer(avg) }));
+    const sorted = paths.slice().sort((a, b) => a.age - b.age);
+    const ok = paths.filter((p) => p.age >= tgt).length, base = flat;
+    MC = { paths, sorted, ok, tgt, avg: S.rate, sd: sd * 100, dd: dd * 100, flat, HZ, NS };
+    const pct = (c) => Math.round(c / NS * 100) + "%";
+    const fAge = base.depleted ? base.ageOut : Infinity, earlier = paths.filter((p) => p.age < fAge - 0.05).length;
+    MC.earlier = earlier;
+    $("mcHead").classList.toggle("warn", earlier >= NS / 2);
+    $("mcLab").textContent = "\u0E16\u0E49\u0E32\u0E44\u0E14\u0E49\u0E1C\u0E25\u0E15\u0E2D\u0E1A\u0E41\u0E17\u0E19 ".concat(pc(S.rate), " \u0E40\u0E17\u0E48\u0E32\u0E01\u0E31\u0E19\u0E17\u0E38\u0E01\u0E1B\u0E35 \u0E40\u0E07\u0E34\u0E19\u0E2B\u0E21\u0E14\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E2D\u0E32\u0E22\u0E38 ").concat(ageTxt(base), " \u0E41\u0E15\u0E48\u0E08\u0E32\u0E01 ").concat(NS, " \u0E2A\u0E16\u0E32\u0E19\u0E01\u0E32\u0E23\u0E13\u0E4C\u0E17\u0E35\u0E48\u0E1C\u0E25\u0E15\u0E2D\u0E1A\u0E41\u0E17\u0E19\u0E40\u0E09\u0E25\u0E35\u0E48\u0E22\u0E40\u0E17\u0E48\u0E32\u0E01\u0E31\u0E19 \u0E40\u0E07\u0E34\u0E19\u0E2B\u0E21\u0E14\u0E40\u0E23\u0E47\u0E27\u0E01\u0E27\u0E48\u0E32\u0E19\u0E31\u0E49\u0E19");
+    $("mcBig").textContent = "".concat(earlier, " \u0E2A\u0E16\u0E32\u0E19\u0E01\u0E32\u0E23\u0E13\u0E4C (").concat(pct(earlier), ")");
+    $("mcSub").textContent = "\u0E40\u0E07\u0E34\u0E19\u0E2D\u0E22\u0E39\u0E48\u0E16\u0E36\u0E07\u0E2D\u0E32\u0E22\u0E38\u0E40\u0E1B\u0E49\u0E32\u0E2B\u0E21\u0E32\u0E22 ".concat(fmt(tgt), " \u0E1B\u0E35 \u0E44\u0E14\u0E49 ").concat(ok, " \u0E08\u0E32\u0E01 ").concat(NS, " \u0E2A\u0E16\u0E32\u0E19\u0E01\u0E32\u0E23\u0E13\u0E4C (").concat(pct(ok), ")");
+    const at = (p) => p.age === Infinity ? "\u0E40\u0E01\u0E34\u0E19 100 \u0E1B\u0E35" : fmt(p.age, 1) + " \u0E1B\u0E35";
+    const med = sorted[NS / 2 - 1], med2 = sorted[NS / 2];
+    const medAge = med.age === Infinity || med2.age === Infinity ? med.age === Infinity ? Infinity : med.age : (med.age + med2.age) / 2;
+    const cardM = (cls, t, v, sub) => '<div class="'.concat(cls, '"><span>').concat(t, "</span><b>").concat(v, "</b><small>").concat(sub, "</small></div>");
+    $("mcCards").innerHTML = cardM("k2", "\u0E40\u0E07\u0E34\u0E19\u0E2B\u0E21\u0E14\u0E40\u0E23\u0E47\u0E27\u0E2A\u0E38\u0E14", at(sorted[0]), "\u0E2A\u0E16\u0E32\u0E19\u0E01\u0E32\u0E23\u0E13\u0E4C #".concat(sorted[0].id, " \xB7 \u0E27\u0E34\u0E01\u0E24\u0E15\u0E1B\u0E35\u0E17\u0E35\u0E48 ").concat(sorted[0].cy.join(", "))) + cardM("k3", "\u0E04\u0E48\u0E32\u0E01\u0E25\u0E32\u0E07 (Median)", medAge === Infinity ? "\u0E40\u0E01\u0E34\u0E19 100 \u0E1B\u0E35" : fmt(medAge, 1) + " \u0E1B\u0E35", "\u0E04\u0E23\u0E36\u0E48\u0E07\u0E2B\u0E19\u0E36\u0E48\u0E07\u0E02\u0E2D\u0E07\u0E2A\u0E16\u0E32\u0E19\u0E01\u0E32\u0E23\u0E13\u0E4C\u0E40\u0E07\u0E34\u0E19\u0E2B\u0E21\u0E14\u0E01\u0E48\u0E2D\u0E19\u0E2D\u0E32\u0E22\u0E38\u0E19\u0E35\u0E49") + cardM("k1", "\u0E40\u0E07\u0E34\u0E19\u0E2D\u0E22\u0E39\u0E48\u0E19\u0E32\u0E19\u0E2A\u0E38\u0E14", at(sorted[NS - 1]), "\u0E2A\u0E16\u0E32\u0E19\u0E01\u0E32\u0E23\u0E13\u0E4C #".concat(sorted[NS - 1].id, " \xB7 \u0E27\u0E34\u0E01\u0E24\u0E15\u0E1B\u0E35\u0E17\u0E35\u0E48 ").concat(sorted[NS - 1].cy.join(", ")));
+    const early = paths.filter((p) => p.cy[0] <= 5), later = paths.filter((p) => p.cy[0] > 5);
+    const mAge = (arr) => {
+      const f = arr.filter((p) => isFinite(p.age));
+      return f.length === arr.length && f.length ? f.reduce((t, p) => t + p.age, 0) / f.length : null;
+    };
+    let txt = "\u0E1C\u0E25\u0E15\u0E2D\u0E1A\u0E41\u0E17\u0E19\u0E40\u0E09\u0E25\u0E35\u0E48\u0E22\u0E15\u0E25\u0E2D\u0E14 ".concat(HZ, ' \u0E1B\u0E35\u0E40\u0E17\u0E48\u0E32\u0E01\u0E31\u0E19\u0E17\u0E38\u0E01\u0E2A\u0E16\u0E32\u0E19\u0E01\u0E32\u0E23\u0E13\u0E4C \u0E15\u0E48\u0E32\u0E07\u0E01\u0E31\u0E19\u0E41\u0E04\u0E48 "\u0E0A\u0E48\u0E27\u0E07\u0E40\u0E27\u0E25\u0E32" \u0E17\u0E35\u0E48\u0E40\u0E08\u0E2D\u0E27\u0E34\u0E01\u0E24\u0E15 ').concat(NC, " \u0E04\u0E23\u0E31\u0E49\u0E07 (\u0E04\u0E23\u0E31\u0E49\u0E07\u0E25\u0E30 ").concat(pc(dd * 100), ") \u0E41\u0E25\u0E30\u0E1B\u0E35\u0E1B\u0E01\u0E15\u0E34\u0E17\u0E35\u0E48\u0E02\u0E36\u0E49\u0E19\u0E25\u0E07\u0E15\u0E48\u0E32\u0E07\u0E01\u0E31\u0E19");
+    if (early.length && later.length) {
+      const ea = mAge(early), la = mAge(later);
+      txt += " \xB7 ".concat(early.length, " \u0E2A\u0E16\u0E32\u0E19\u0E01\u0E32\u0E23\u0E13\u0E4C\u0E17\u0E35\u0E48\u0E40\u0E08\u0E2D\u0E27\u0E34\u0E01\u0E24\u0E15\u0E04\u0E23\u0E31\u0E49\u0E07\u0E41\u0E23\u0E01\u0E20\u0E32\u0E22\u0E43\u0E19 5 \u0E1B\u0E35\u0E41\u0E23\u0E01\u0E2B\u0E25\u0E31\u0E07\u0E40\u0E01\u0E29\u0E35\u0E22\u0E13 \u0E40\u0E07\u0E34\u0E19\u0E2B\u0E21\u0E14\u0E40\u0E23\u0E47\u0E27\u0E01\u0E27\u0E48\u0E32") + (ea !== null && la !== null ? " (\u0E40\u0E09\u0E25\u0E35\u0E48\u0E22\u0E2D\u0E32\u0E22\u0E38 ".concat(fmt(ea, 1), " \u0E1B\u0E35 \u0E40\u0E17\u0E35\u0E22\u0E1A\u0E01\u0E31\u0E1A ").concat(fmt(la, 1), " \u0E1B\u0E35 \u0E02\u0E2D\u0E07 ").concat(later.length, " \u0E2A\u0E16\u0E32\u0E19\u0E01\u0E32\u0E23\u0E13\u0E4C\u0E17\u0E35\u0E48\u0E27\u0E34\u0E01\u0E24\u0E15\u0E04\u0E23\u0E31\u0E49\u0E07\u0E41\u0E23\u0E01\u0E21\u0E32\u0E2B\u0E25\u0E31\u0E07\u0E1B\u0E35\u0E17\u0E35\u0E48 5)") : "");
+    }
+    txt += " \xB7 \u0E40\u0E07\u0E34\u0E19\u0E2B\u0E21\u0E14\u0E40\u0E23\u0E47\u0E27\u0E2A\u0E38\u0E14\u0E01\u0E31\u0E1A\u0E0A\u0E49\u0E32\u0E2A\u0E38\u0E14\u0E2B\u0E48\u0E32\u0E07\u0E01\u0E31\u0E19 ".concat(isFinite(sorted[NS - 1].age) && isFinite(sorted[0].age) ? fmt(sorted[NS - 1].age - sorted[0].age, 1) + " \u0E1B\u0E35" : "\u0E21\u0E32\u0E01\u0E01\u0E27\u0E48\u0E32 " + fmt(100 + R.ageRet - sorted[0].age, 0) + " \u0E1B\u0E35", " \u0E17\u0E31\u0E49\u0E07\u0E17\u0E35\u0E48\u0E1C\u0E25\u0E15\u0E2D\u0E1A\u0E41\u0E17\u0E19\u0E40\u0E09\u0E25\u0E35\u0E48\u0E22\u0E40\u0E17\u0E48\u0E32\u0E01\u0E31\u0E19 \u0E19\u0E35\u0E48\u0E04\u0E37\u0E2D Sequence of Return Risk");
+    $("mcInsight").textContent = txt;
+    $("mcTbl").tBodies[0].innerHTML = sorted.map((p, i) => '<tr class="'.concat(p.age < tgt ? "hi" : "", '"><td>').concat(i + 1, "</td><td>#").concat(p.id, "</td><td>").concat(p.cy.join(", "), "</td><td>").concat(pc(p.avg5), "</td><td>").concat(pc(p.avgAll), '</td><td class="').concat(p.age < tgt ? "no" : "ok", '">').concat(at(p), "</td></tr>")).join("");
+    drawMc2();
+  }, drawMc2 = function() {
+    if (!MC || $("secMc").hidden) return;
+    const W = mv.clientWidth, H = mv.clientHeight;
+    if (!W || !H) return;
+    const sm = W < 520, L = sm ? 44 : 64, Rp = 16, T = 18, B = 30, ppy = R.ppy, a0 = R.ageRet;
+    const fin = MC.paths.filter((p) => isFinite(p.age)).map((p) => p.age);
+    const a1 = Math.min(a0 + 100, Math.max(MC.tgt + 3, (fin.length ? Math.max(...fin) : a0 + 40) + 2, isFinite(yrsOf(MC.flat)) ? MC.flat.ageOut + 2 : 0));
+    const maxB = Math.max(1, ...MC.paths.map((p) => {
+      let m = 0;
+      for (const r of p.s.rows) if (a0 + r.n / ppy <= a1 && r.bal > m) m = r.bal;
+      return m;
+    }), ...MC.flat.rows.filter((r) => a0 + r.n / ppy <= a1).map((r) => r.bal));
+    const x = (a) => L + (Math.min(a, a1) - a0) / (a1 - a0) * (W - L - Rp), y = (v) => T + (1 - Math.min(Math.max(v, 0), maxB) / maxB) * (H - T - B);
+    let g = "";
+    const step = maxB > 8e6 ? 2e6 : maxB > 4e6 ? 1e6 : maxB > 15e5 ? 5e5 : maxB > 4e5 ? 1e5 : 5e4;
+    for (let v = 0; v <= maxB; v += step) g += '<line x1="'.concat(L, '" x2="').concat(W - Rp, '" y1="').concat(y(v), '" y2="').concat(y(v), '" stroke="var(--line)"/><text x="').concat(L - 8, '" y="').concat(y(v) + 4, '" text-anchor="end" font-size="12" fill="var(--mute)">').concat(v >= 1e6 ? fmt(v / 1e6, v % 1e6 ? 1 : 0) + " \u0E25." : fmt(v / 1e3) + "K", "</text>");
+    const sp = a1 - a0, ast = sp > 30 ? 10 : sp > 12 ? 5 : sp > 5 ? 2 : 1;
+    for (let a = Math.ceil(a0 / ast) * ast; a <= a1; a += ast) g += '<text x="'.concat(x(a), '" y="').concat(H - 8, '" text-anchor="middle" font-size="12" fill="var(--mute)">').concat(sm ? a : "\u0E2D\u0E32\u0E22\u0E38 " + a, "</text>");
+    if (MC.tgt > a0 && MC.tgt <= a1) g += '<line x1="'.concat(x(MC.tgt), '" x2="').concat(x(MC.tgt), '" y1="').concat(T, '" y2="').concat(H - B, '" stroke="var(--peachd)" stroke-dasharray="4 4"/><text x="').concat(x(MC.tgt) - 6, '" y="').concat(T + 12, '" text-anchor="end" font-size="12" fill="var(--peachd)">\u0E40\u0E1B\u0E49\u0E32\u0E2B\u0E21\u0E32\u0E22 ').concat(fmt(MC.tgt), " \u0E1B\u0E35</text>");
+    const line = (s, c, w, dash) => {
+      const pts = s.rows.filter((r) => (r.n % ppy === 0 || r === s.rows.at(-1)) && a0 + r.n / ppy <= a1 + 1 / ppy).map((r) => "".concat(x(a0 + r.n / ppy).toFixed(1), ",").concat(y(r.bal).toFixed(1)));
+      return '<polyline points="'.concat(pts.join(" "), '" fill="none" stroke="').concat(c, '" stroke-width="').concat(w, '" stroke-linejoin="round"').concat(dash ? ' stroke-dasharray="6 5"' : "", "/>");
+    };
+    const worst = MC.sorted[0], best = MC.sorted[MC.NS - 1];
+    for (const p of MC.paths) if (p !== worst && p !== best) g += line(p.s, "#c9bfe6", 1.4);
+    g += line(MC.flat, "var(--ink)", 2, true) + line(best.s, "var(--mintd)", 2.8) + line(worst.s, "#c2415a", 2.8);
+    if (isFinite(worst.age)) g += '<circle cx="'.concat(x(worst.age), '" cy="').concat(y(0), '" r="6" fill="#c2415a" stroke="var(--card)" stroke-width="2"/>');
+    mv.innerHTML = g;
+  }, setTab2 = function(t) {
+    TAB = ["r", "w", "p"].includes(t) ? t : "r";
+    pvSave();
+    $("tabR").hidden = TAB !== "r";
+    $("tabW").hidden = TAB !== "w";
+    $("tabP").hidden = TAB !== "p";
+    for (const [id, k] of [["tabBtnR", "r"], ["tabBtnW", "w"], ["tabBtnP", "p"]]) $(id).setAttribute("aria-selected", TAB === k);
+    if (TAB === "r") rsRun2();
+    setTimeout(markAll2);
+    if (TAB === "w") {
+      draw2();
+      if (P2.sOn) drawMc2();
+    } else pvRun2();
+  }, pvFill2 = function() {
+    $("pvP").value = fmt(PV.P);
+    $("pvR").value = PV.R;
+    $("pvL").value = PV.L;
+    $("pvI").value = PV.I;
+    $("pvD").value = PV.D;
+    for (const b of $("pvM").children) b.setAttribute("aria-pressed", b.dataset.v === PV.M);
+  }, pvRun2 = function() {
+    const P = num(PV.P), R2 = Math.round(num(PV.R)), L = Math.round(num(PV.L)), i = num(PV.I) / 100, d = num(PV.D) / 100, N = L - R2;
+    const lump = PV.M === "l";
+    $("pvDBox").hidden = !lump;
+    if (!(P > 0) || !(N > 0)) {
+      $("pvLab").textContent = "";
+      $("pvBig").textContent = "\u2013";
+      $("pvSub").textContent = !(N > 0) ? "\u0E2D\u0E32\u0E22\u0E38\u0E02\u0E31\u0E22\u0E15\u0E49\u0E2D\u0E07\u0E21\u0E32\u0E01\u0E01\u0E27\u0E48\u0E32\u0E2D\u0E32\u0E22\u0E38\u0E40\u0E01\u0E29\u0E35\u0E22\u0E13" : "\u0E01\u0E23\u0E2D\u0E01\u0E23\u0E32\u0E22\u0E44\u0E14\u0E49\u0E04\u0E07\u0E17\u0E35\u0E48\u0E15\u0E48\u0E2D\u0E40\u0E14\u0E37\u0E2D\u0E19";
+      $("pvK").innerHTML = "";
+      $("pvBars").innerHTML = "";
+      $("pvHow").textContent = "";
+      return;
+    }
+    const rows = Array.from({ length: N }, (_, t) => ({ t, age: R2 + t, real: P / Math.pow(1 + i, t), pv: 12 * P / Math.pow(1 + d, t) }));
+    const avgReal = rows.reduce((s, r) => s + r.real, 0) / N, lastReal = rows[N - 1].real, npv = rows.reduce((s, r) => s + r.pv, 0);
+    const total = 12 * P * N;
+    if (!lump) {
+      $("pvLab").textContent = "\u0E44\u0E14\u0E49 ".concat(fmt(P), " \u0E1A\u0E32\u0E17/\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E04\u0E07\u0E17\u0E35\u0E48 \u0E15\u0E31\u0E49\u0E07\u0E41\u0E15\u0E48\u0E2D\u0E32\u0E22\u0E38 ").concat(R2, " \u0E16\u0E36\u0E07 ").concat(L, " \u0E1B\u0E35 \u0E21\u0E35\u0E04\u0E48\u0E32\u0E40\u0E17\u0E48\u0E32\u0E01\u0E31\u0E1A\u0E40\u0E07\u0E34\u0E19\u0E17\u0E35\u0E48\u0E1B\u0E23\u0E31\u0E1A\u0E15\u0E32\u0E21\u0E40\u0E07\u0E34\u0E19\u0E40\u0E1F\u0E49\u0E2D\u0E40\u0E09\u0E25\u0E35\u0E48\u0E22\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E25\u0E30");
+      $("pvBig").textContent = fmt(avgReal) + " \u0E1A\u0E32\u0E17";
+      $("pvSub").textContent = "(\u0E04\u0E48\u0E32\u0E40\u0E07\u0E34\u0E19 \u0E13 \u0E27\u0E31\u0E19\u0E40\u0E01\u0E29\u0E35\u0E22\u0E13) \u0E2B\u0E23\u0E37\u0E2D\u0E1B\u0E23\u0E30\u0E21\u0E32\u0E13 ".concat(fmt(avgReal / P * 100), "% \u0E02\u0E2D\u0E07\u0E15\u0E31\u0E27\u0E40\u0E25\u0E02\u0E17\u0E35\u0E48\u0E44\u0E14\u0E49\u0E23\u0E31\u0E1A \u0E40\u0E1E\u0E23\u0E32\u0E30\u0E40\u0E07\u0E34\u0E19\u0E40\u0E1F\u0E49\u0E2D ").concat(pc(num(PV.I)), " \u0E15\u0E48\u0E2D\u0E1B\u0E35\u0E17\u0E33\u0E43\u0E2B\u0E49\u0E04\u0E48\u0E32\u0E40\u0E07\u0E34\u0E19\u0E25\u0E14\u0E25\u0E07\u0E17\u0E38\u0E01\u0E1B\u0E35");
+      $("pvK").innerHTML = [[fmt(P) + " \u0E1A\u0E32\u0E17", "\u0E04\u0E48\u0E32\u0E08\u0E23\u0E34\u0E07\u0E1B\u0E35\u0E41\u0E23\u0E01 (\u0E2D\u0E32\u0E22\u0E38 " + R2 + ")"], [fmt(rows[Math.min(9, N - 1)].real) + " \u0E1A\u0E32\u0E17", "\u0E04\u0E48\u0E32\u0E08\u0E23\u0E34\u0E07\u0E1B\u0E35\u0E17\u0E35\u0E48 ".concat(Math.min(10, N), " (\u0E2D\u0E32\u0E22\u0E38 ").concat(rows[Math.min(9, N - 1)].age, ")")], [fmt(lastReal) + " \u0E1A\u0E32\u0E17", "\u0E04\u0E48\u0E32\u0E08\u0E23\u0E34\u0E07\u0E1B\u0E35\u0E2A\u0E38\u0E14\u0E17\u0E49\u0E32\u0E22 (\u0E2D\u0E32\u0E22\u0E38 ".concat(L - 1, ")")], [N + " \u0E1B\u0E35", "\u0E08\u0E33\u0E19\u0E27\u0E19\u0E1B\u0E35\u0E17\u0E35\u0E48\u0E44\u0E14\u0E49\u0E23\u0E31\u0E1A"]].map(([b, s]) => '<div class="kpi"><b>'.concat(b, "</b><span>").concat(s, "</span></div>")).join("");
+      $("pvHow").textContent = "\u0E27\u0E34\u0E18\u0E35\u0E04\u0E34\u0E14: \u0E1B\u0E35\u0E17\u0E35\u0E48 t \u0E2B\u0E25\u0E31\u0E07\u0E40\u0E01\u0E29\u0E35\u0E22\u0E13 (t = 0 \u0E16\u0E36\u0E07 ".concat(N - 1, ") \u0E40\u0E07\u0E34\u0E19 ").concat(fmt(P), " \u0E1A\u0E32\u0E17\u0E21\u0E35\u0E04\u0E48\u0E32\u0E08\u0E23\u0E34\u0E07\u0E40\u0E17\u0E48\u0E32\u0E01\u0E31\u0E1A ").concat(fmt(P), " \xF7 (1 + ").concat(pc(num(PV.I)), ")^t \u0E41\u0E25\u0E49\u0E27\u0E40\u0E09\u0E25\u0E35\u0E48\u0E22\u0E17\u0E38\u0E01\u0E1B\u0E35 \u0E44\u0E14\u0E49 ").concat(fmt(avgReal), " \u0E1A\u0E32\u0E17/\u0E40\u0E14\u0E37\u0E2D\u0E19 \u0E04\u0E37\u0E2D\u0E16\u0E49\u0E32\u0E27\u0E32\u0E07\u0E41\u0E1C\u0E19\u0E04\u0E48\u0E32\u0E43\u0E0A\u0E49\u0E08\u0E48\u0E32\u0E22\u0E41\u0E1A\u0E1A\u0E1B\u0E23\u0E31\u0E1A\u0E15\u0E32\u0E21\u0E40\u0E07\u0E34\u0E19\u0E40\u0E1F\u0E49\u0E2D \u0E23\u0E32\u0E22\u0E44\u0E14\u0E49\u0E01\u0E49\u0E2D\u0E19\u0E19\u0E35\u0E49\u0E0A\u0E48\u0E27\u0E22\u0E44\u0E14\u0E49\u0E40\u0E17\u0E48\u0E32\u0E01\u0E31\u0E1A\u0E04\u0E48\u0E32\u0E43\u0E0A\u0E49\u0E08\u0E48\u0E32\u0E22\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E25\u0E30 ").concat(fmt(avgReal), " \u0E1A\u0E32\u0E17 (\u0E23\u0E32\u0E04\u0E32 \u0E13 \u0E27\u0E31\u0E19\u0E40\u0E01\u0E29\u0E35\u0E22\u0E13) \u0E44\u0E21\u0E48\u0E43\u0E0A\u0E48 ").concat(fmt(P), " \u0E1A\u0E32\u0E17");
+    } else {
+      $("pvLab").textContent = "\u0E44\u0E14\u0E49 ".concat(fmt(P), " \u0E1A\u0E32\u0E17/\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E04\u0E07\u0E17\u0E35\u0E48 \u0E15\u0E31\u0E49\u0E07\u0E41\u0E15\u0E48\u0E2D\u0E32\u0E22\u0E38 ").concat(R2, " \u0E16\u0E36\u0E07 ").concat(L, " \u0E1B\u0E35 \u0E04\u0E34\u0E14\u0E40\u0E1B\u0E47\u0E19\u0E40\u0E07\u0E34\u0E19\u0E01\u0E49\u0E2D\u0E19 (NPV) \u0E13 \u0E27\u0E31\u0E19\u0E40\u0E01\u0E29\u0E35\u0E22\u0E13");
+      $("pvBig").textContent = fmt(npv) + " \u0E1A\u0E32\u0E17";
+      $("pvSub").textContent = "\u0E04\u0E34\u0E14\u0E25\u0E14\u0E14\u0E49\u0E27\u0E22 ".concat(pc(num(PV.D)), " \u0E15\u0E48\u0E2D\u0E1B\u0E35 \u0E40\u0E17\u0E35\u0E22\u0E1A\u0E01\u0E31\u0E1A\u0E23\u0E31\u0E1A\u0E23\u0E27\u0E21\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14 ").concat(fmt(total), " \u0E1A\u0E32\u0E17 (\u0E15\u0E31\u0E27\u0E40\u0E25\u0E02\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E2B\u0E31\u0E01\u0E1C\u0E25\u0E02\u0E2D\u0E07\u0E40\u0E27\u0E25\u0E32)");
+      $("pvK").innerHTML = [[fmt(total) + " \u0E1A\u0E32\u0E17", "\u0E23\u0E31\u0E1A\u0E23\u0E27\u0E21 ".concat(N, " \u0E1B\u0E35 (\u0E44\u0E21\u0E48\u0E04\u0E34\u0E14\u0E25\u0E14)")], [fmt(npv) + " \u0E1A\u0E32\u0E17", "\u0E21\u0E39\u0E25\u0E04\u0E48\u0E32 \u0E13 \u0E27\u0E31\u0E19\u0E40\u0E01\u0E29\u0E35\u0E22\u0E13 (NPV)"], [fmt(npv / total * 100) + "%", "NPV \u0E40\u0E17\u0E35\u0E22\u0E1A\u0E01\u0E31\u0E1A\u0E23\u0E31\u0E1A\u0E23\u0E27\u0E21"], [N + " \u0E1B\u0E35", "\u0E08\u0E33\u0E19\u0E27\u0E19\u0E1B\u0E35\u0E17\u0E35\u0E48\u0E44\u0E14\u0E49\u0E23\u0E31\u0E1A"]].map(([b, s]) => '<div class="kpi"><b>'.concat(b, "</b><span>").concat(s, "</span></div>")).join("");
+      $("pvHow").textContent = "\u0E27\u0E34\u0E18\u0E35\u0E04\u0E34\u0E14: NPV = \u03A3 12 \xD7 ".concat(fmt(P), " \xF7 (1 + ").concat(pc(num(PV.D)), ")^t \u0E2A\u0E33\u0E2B\u0E23\u0E31\u0E1A t = 0 \u0E16\u0E36\u0E07 ").concat(N - 1, " (\u0E23\u0E31\u0E1A\u0E15\u0E49\u0E19\u0E1B\u0E35 \u0E04\u0E34\u0E14\u0E40\u0E1B\u0E47\u0E19\u0E23\u0E32\u0E22\u0E1B\u0E35) \u0E04\u0E37\u0E2D\u0E40\u0E07\u0E34\u0E19\u0E01\u0E49\u0E2D\u0E19\u0E17\u0E35\u0E48\u0E15\u0E49\u0E2D\u0E07\u0E21\u0E35 \u0E13 \u0E27\u0E31\u0E19\u0E40\u0E01\u0E29\u0E35\u0E22\u0E13 \u0E16\u0E49\u0E32\u0E08\u0E30\u0E08\u0E48\u0E32\u0E22\u0E15\u0E31\u0E27\u0E40\u0E2D\u0E07\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E25\u0E30 ").concat(fmt(P), " \u0E1A\u0E32\u0E17\u0E04\u0E07\u0E17\u0E35\u0E48\u0E44\u0E1B\u0E08\u0E19\u0E2D\u0E32\u0E22\u0E38 ").concat(L, " \u0E1B\u0E35 \u0E42\u0E14\u0E22\u0E40\u0E07\u0E34\u0E19\u0E17\u0E35\u0E48\u0E40\u0E2B\u0E25\u0E37\u0E2D\u0E44\u0E14\u0E49\u0E1C\u0E25\u0E15\u0E2D\u0E1A\u0E41\u0E17\u0E19 ").concat(pc(num(PV.D)), " \u0E15\u0E48\u0E2D\u0E1B\u0E35 \u0E43\u0E0A\u0E49\u0E19\u0E33\u0E44\u0E1B\u0E23\u0E27\u0E21\u0E01\u0E31\u0E1A\u0E40\u0E07\u0E34\u0E19\u0E01\u0E49\u0E2D\u0E19\u0E2D\u0E37\u0E48\u0E19\u0E43\u0E19\u0E27\u0E31\u0E19\u0E40\u0E01\u0E29\u0E35\u0E22\u0E13\u0E44\u0E14\u0E49");
+    }
+    const pick = rows.filter((r) => r.t % 5 === 0 || r.t === N - 1);
+    const mx = lump ? 12 * P : P;
+    $("pvBarsH").textContent = lump ? "\u0E21\u0E39\u0E25\u0E04\u0E48\u0E32 \u0E13 \u0E27\u0E31\u0E19\u0E40\u0E01\u0E29\u0E35\u0E22\u0E13\u0E02\u0E2D\u0E07\u0E40\u0E07\u0E34\u0E19\u0E17\u0E35\u0E48\u0E44\u0E14\u0E49\u0E41\u0E15\u0E48\u0E25\u0E30\u0E1B\u0E35" : "\u0E04\u0E48\u0E32\u0E08\u0E23\u0E34\u0E07\u0E02\u0E2D\u0E07\u0E40\u0E07\u0E34\u0E19\u0E17\u0E35\u0E48\u0E44\u0E14\u0E49\u0E41\u0E15\u0E48\u0E25\u0E30\u0E1B\u0E35";
+    $("pvBarsN").textContent = lump ? "\u0E41\u0E16\u0E1A\u0E2A\u0E49\u0E21 = \u0E23\u0E31\u0E1A\u0E08\u0E23\u0E34\u0E07\u0E1B\u0E35\u0E25\u0E30 ".concat(fmt(12 * P), " \u0E1A\u0E32\u0E17 \xB7 \u0E41\u0E16\u0E1A\u0E21\u0E48\u0E27\u0E07 = \u0E21\u0E39\u0E25\u0E04\u0E48\u0E32\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E04\u0E34\u0E14\u0E25\u0E14\u0E01\u0E25\u0E31\u0E1A\u0E21\u0E32\u0E27\u0E31\u0E19\u0E40\u0E01\u0E29\u0E35\u0E22\u0E13") : "\u0E41\u0E16\u0E1A\u0E2A\u0E49\u0E21 = \u0E15\u0E31\u0E27\u0E40\u0E25\u0E02\u0E17\u0E35\u0E48\u0E44\u0E14\u0E49\u0E23\u0E31\u0E1A ".concat(fmt(P), " \u0E1A\u0E32\u0E17/\u0E40\u0E14\u0E37\u0E2D\u0E19 \xB7 \u0E41\u0E16\u0E1A\u0E21\u0E48\u0E27\u0E07 = \u0E04\u0E48\u0E32\u0E08\u0E23\u0E34\u0E07\u0E2B\u0E25\u0E31\u0E07\u0E40\u0E07\u0E34\u0E19\u0E40\u0E1F\u0E49\u0E2D");
+    $("pvBars").innerHTML = pick.map((r) => {
+      const v = lump ? r.pv : r.real;
+      return '<div class="bar"><span>\u0E2D\u0E32\u0E22\u0E38 '.concat(r.age, '</span><div class="tr"><i class="nom" style="width:100%"></i><i class="real" style="width:').concat((v / mx * 100).toFixed(1), '%"></i></div><b>').concat(fmt(v), "</b></div>");
+    }).join("");
+  }, rsFill2 = function() {
+    $("srcT").tBodies[0].innerHTML = SRC.map(([n, s], i) => '<tr><td class="no">'.concat(i + 1, "</td><td>").concat(n, "<small>").concat(s, '</small></td><td class="in">').concat(mIn("L", i, RS.L[i]), '</td><td class="in">').concat(mIn("M", i, RS.M[i]), "</td></tr>")).join("");
+    $("spT").tBodies[0].innerHTML = SPN.map(([n, s], i) => '<tr><td class="no">'.concat(i + 1, "</td><td>").concat(n, "<small>").concat(s, '</small></td><td class="in">').concat(mIn("sp", i, RS.sp[i]), "</td></tr>")).join("");
+    $("rsR").value = RS.R;
+    $("rsL").value = RS.Life;
+    $("rsI").value = RS.I;
+    $("rsD").value = RS.D;
+    for (const b of $("rsM").children) b.setAttribute("aria-pressed", b.dataset.v === RS.mt);
+  }, fixedValue2 = function(P, R2, L, infl, disc, mt) {
+    const N = Math.round(L) - Math.round(R2);
+    if (!(P > 0) || !(N > 0)) return { v: 0, N: Math.max(N, 0), avg: 0 };
+    let sr = 0, sp = 0;
+    for (let t = 0; t < N; t++) {
+      sr += P / Math.pow(1 + infl, t);
+      sp += 12 * P / Math.pow(1 + disc, t);
+    }
+    const avg = sr / N;
+    return { v: mt === "l" ? sp : avg * 12 * N, N, avg };
+  }, rsRun2 = function() {
+    var _a2, _b, _c;
+    const L = RS.L.reduce((s, v) => s + num(v), 0), M = RS.M.reduce((s, v) => s + num(v), 0), SP = RS.sp.reduce((s, v) => s + num(v), 0);
+    const dRate = String((_a2 = RS.D) != null ? _a2 : "").trim() === "" ? num(RS.I) : num(RS.D);
+    const blankR = String((_b = RS.R) != null ? _b : "").trim() === "", blankL = String((_c = RS.Life) != null ? _c : "").trim() === "";
+    const effR = blankR ? 60 : num(RS.R), effL = blankL ? 85 : num(RS.Life);
+    const fv = fixedValue2(M, effR, effL, num(RS.I) / 100, dRate / 100, RS.mt);
+    const B = L + fv.v, D = B - SP;
+    RSR = { L, M, SP, fv, B, D };
+    $("rsDBox").hidden = RS.mt !== "l";
+    $("srcL").textContent = fmt(L);
+    $("srcM").textContent = fmt(M);
+    $("spSum").textContent = fmt(SP) + " \u0E1A\u0E32\u0E17";
+    $("fiHint").textContent = !(M > 0) ? "\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E21\u0E35\u0E23\u0E32\u0E22\u0E44\u0E14\u0E49\u0E15\u0E48\u0E2D\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E43\u0E19\u0E02\u0E49\u0E2D 1\u20139" : !(fv.N > 0) ? "\u0E23\u0E32\u0E22\u0E44\u0E14\u0E49\u0E15\u0E48\u0E2D\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E04\u0E07\u0E17\u0E35\u0E48\u0E23\u0E27\u0E21 ".concat(fmt(M), " \u0E1A\u0E32\u0E17 \xB7 \u0E2D\u0E32\u0E22\u0E38\u0E02\u0E31\u0E22\u0E15\u0E49\u0E2D\u0E07\u0E21\u0E32\u0E01\u0E01\u0E27\u0E48\u0E32\u0E2D\u0E32\u0E22\u0E38\u0E40\u0E01\u0E29\u0E35\u0E22\u0E13") : "\u0E23\u0E32\u0E22\u0E44\u0E14\u0E49\u0E15\u0E48\u0E2D\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E04\u0E07\u0E17\u0E35\u0E48\u0E23\u0E27\u0E21 ".concat(fmt(M), " \u0E1A\u0E32\u0E17 (\u0E02\u0E49\u0E2D 1\u20139) \u0E44\u0E21\u0E48\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E15\u0E32\u0E21\u0E40\u0E07\u0E34\u0E19\u0E40\u0E1F\u0E49\u0E2D \u0E15\u0E35\u0E40\u0E1B\u0E47\u0E19\u0E40\u0E07\u0E34\u0E19\u0E01\u0E49\u0E2D\u0E19\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E19\u0E33\u0E44\u0E1B\u0E23\u0E27\u0E21\u0E43\u0E19\u0E17\u0E38\u0E19\u0E17\u0E35\u0E48\u0E21\u0E35\u0E41\u0E25\u0E49\u0E27") + (blankR || blankL ? " \xB7 \u0E15\u0E2D\u0E19\u0E19\u0E35\u0E49\u0E04\u0E34\u0E14\u0E08\u0E32\u0E01\u0E2D\u0E32\u0E22\u0E38 ".concat(effR, "\u2013").concat(effL, " \u0E1B\u0E35 \u0E41\u0E01\u0E49\u0E2D\u0E32\u0E22\u0E38\u0E44\u0E14\u0E49\u0E14\u0E49\u0E32\u0E19\u0E25\u0E48\u0E32\u0E07") : "");
+    $("fiLab").textContent = fv.N > 0 && M > 0 ? RS.mt === "l" ? "NPV ".concat(fv.N, " \u0E1B\u0E35 \u0E04\u0E34\u0E14\u0E25\u0E14 ").concat(pc(dRate)) : "".concat(fmt(fv.avg), " \xD7 12 \xD7 ").concat(fv.N, " \u0E1B\u0E35 (\u2248 ").concat(fmt(fv.avg / M * 100), "%)") : "\u0E21\u0E39\u0E25\u0E04\u0E48\u0E32\u0E23\u0E32\u0E22\u0E44\u0E14\u0E49\u0E04\u0E07\u0E17\u0E35\u0E48";
+    $("fiVal").textContent = fmt(fv.v) + " \u0E1A\u0E32\u0E17";
+    const empty = !(L > 0) && !(M > 0) && !(SP > 0);
+    $("eqB").textContent = empty ? "\u2013" : fmt(B);
+    $("eqBs").textContent = "\u0E40\u0E07\u0E34\u0E19\u0E01\u0E49\u0E2D\u0E19 ".concat(fmt(L), " + \u0E23\u0E32\u0E22\u0E44\u0E14\u0E49\u0E04\u0E07\u0E17\u0E35\u0E48\u0E15\u0E35\u0E40\u0E1B\u0E47\u0E19\u0E40\u0E07\u0E34\u0E19\u0E01\u0E49\u0E2D\u0E19 ").concat(fmt(fv.v));
+    $("eqS").textContent = empty ? "\u2013" : fmt(SP);
+    $("eqD").textContent = empty ? "\u2013" : fmt(D);
+    $("eqD").style.color = D < 0 ? "#c2415a" : "";
+    $("eqNote").textContent = empty ? "\u0E01\u0E23\u0E2D\u0E01\u0E40\u0E07\u0E34\u0E19\u0E01\u0E49\u0E2D\u0E19\u0E2B\u0E23\u0E37\u0E2D\u0E23\u0E32\u0E22\u0E44\u0E14\u0E49\u0E15\u0E48\u0E2D\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E43\u0E19\u0E15\u0E32\u0E23\u0E32\u0E07\u0E17\u0E38\u0E19\u0E17\u0E35\u0E48\u0E21\u0E35\u0E41\u0E25\u0E49\u0E27 \u0E41\u0E25\u0E30\u0E17\u0E38\u0E19\u0E1E\u0E34\u0E40\u0E28\u0E29 \u0E1C\u0E25\u0E08\u0E30\u0E04\u0E33\u0E19\u0E27\u0E13\u0E43\u0E2B\u0E49\u0E17\u0E31\u0E19\u0E17\u0E35" : D < 0 ? "\u0E17\u0E38\u0E19\u0E1E\u0E34\u0E40\u0E28\u0E29\u0E21\u0E32\u0E01\u0E01\u0E27\u0E48\u0E32\u0E40\u0E07\u0E34\u0E19\u0E17\u0E35\u0E48\u0E21\u0E35 \u0E25\u0E2D\u0E07\u0E17\u0E1A\u0E17\u0E27\u0E19\u0E17\u0E38\u0E19\u0E1E\u0E34\u0E40\u0E28\u0E29 \u0E2B\u0E23\u0E37\u0E2D\u0E2B\u0E32\u0E40\u0E07\u0E34\u0E19\u0E01\u0E49\u0E2D\u0E19\u0E40\u0E1E\u0E34\u0E48\u0E21" : '\u0E01\u0E14 "\u0E2A\u0E48\u0E07\u0E04\u0E48\u0E32\u0E44\u0E1B\u0E43\u0E0A\u0E49\u0E43\u0E19\u0E42\u0E1B\u0E23\u0E41\u0E01\u0E23\u0E21\u0E16\u0E2D\u0E19\u0E40\u0E07\u0E34\u0E19" \u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E43\u0E0A\u0E49 '.concat(fmt(D), ' \u0E1A\u0E32\u0E17 \u0E40\u0E1B\u0E47\u0E19 "\u0E40\u0E07\u0E34\u0E19\u0E23\u0E27\u0E21\u0E27\u0E31\u0E19\u0E40\u0E01\u0E29\u0E35\u0E22\u0E13" \u0E41\u0E25\u0E30\u0E40\u0E07\u0E34\u0E19\u0E40\u0E1F\u0E49\u0E2D ').concat(pc(num(RS.I)), " \u0E43\u0E19\u0E41\u0E17\u0E47\u0E1A\u0E1B\u0E23\u0E30\u0E21\u0E32\u0E13\u0E01\u0E32\u0E23\u0E16\u0E2D\u0E19\u0E40\u0E07\u0E34\u0E19");
+  }, toast2 = function(msg) {
+    const t = document.createElement("div");
+    t.className = "toast";
+    t.setAttribute("role", "status");
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 4e3);
+  }, markEx2 = function(el) {
+    if (!el || !el.dataset || el.dataset.ex === void 0) return;
+    el.classList.toggle("ex", !el.readOnly && el.value !== "" && nrm(el.value) === nrm(el.dataset.ex));
+  }, markAll2 = function() {
+    for (const el of document.querySelectorAll("input[data-ex]")) markEx2(el);
+  };
+  var fillForm = fillForm2, renderLists = renderLists2, listHandlers = listHandlers2, armReset = armReset2, run = run2, table = table2, draw = draw2, loadXLSX = loadXLSX2, xs = xs2, put = put2, sheetOf = sheetOf2, title = title2, renderRows = renderRows2, renderRules = renderRules2, calcPort = calcPort2, risk = risk2, syncRate = syncRate2, mulberry = mulberry2, mc = mc2, drawMc = drawMc2, setTab = setTab2, pvFill = pvFill2, pvRun = pvRun2, rsFill = rsFill2, fixedValue = fixedValue2, rsRun = rsRun2, toast = toast2, markEx = markEx2, markAll = markAll2;
+  const $ = (id) => document.getElementById(id);
+  const fmt = (x, d = 0) => (x != null ? x : 0).toLocaleString("th-TH", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const num = (s) => +String(s).replace(/[^\d.\-]/g, "") || 0;
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const thDate = (d) => d.toLocaleDateString("th-TH", { year: "numeric", month: "short", day: "numeric" });
+  const thMonth = (d) => d.toLocaleDateString("th-TH", { year: "2-digit", month: "short" });
+  const TODAY_ISO = (() => {
+    const t = /* @__PURE__ */ new Date(), p = (n) => String(n).padStart(2, "0");
+    return "".concat(t.getFullYear(), "-").concat(p(t.getMonth() + 1), "-").concat(p(t.getDate()));
+  })();
+  const DEF = {
+    P: 5e6,
+    retire: TODAY_ISO,
+    age: 60,
+    rate: 4,
+    infl: 3,
+    W: 25e3,
+    freq: "Monthly",
+    timing: "end",
+    exp: [["\u0E04\u0E48\u0E32\u0E2D\u0E32\u0E2B\u0E32\u0E23", 6e3], ["\u0E04\u0E48\u0E32\u0E40\u0E14\u0E34\u0E19\u0E17\u0E32\u0E07", 2e3], ["\u0E04\u0E48\u0E32\u0E17\u0E48\u0E2D\u0E07\u0E40\u0E17\u0E35\u0E48\u0E22\u0E27", 0], ["\u0E04\u0E48\u0E32\u0E1A\u0E23\u0E34\u0E08\u0E32\u0E04", 0], ["\u0E0B\u0E37\u0E49\u0E2D\u0E02\u0E2D\u0E07\u0E40\u0E02\u0E49\u0E32\u0E1A\u0E49\u0E32\u0E19", 3e3], ["Entertain", 0], ["\u0E04\u0E48\u0E32\u0E1A\u0E33\u0E23\u0E38\u0E07\u0E15\u0E31\u0E27\u0E40\u0E2D\u0E07", 1e4], ["\u0E40\u0E2B\u0E21\u0E32", 4e3]],
+    ext: []
+  };
+  let S;
+  try {
+    S = JSON.parse(localStorage.getItem("rw-state"));
+  } catch (e) {
+  }
+  if (!S || !S.exp) S = JSON.parse(JSON.stringify(DEF));
+  if (!S.retire || S.retire === "2019-10-01") S.retire = TODAY_ISO;
+  const save = () => {
+    try {
+      localStorage.setItem("rw-state", JSON.stringify(S));
+    } catch (e) {
+    }
+  };
+  const sumExp = () => {
+    const t = S.exp.reduce((s, e) => s + num(e[1]), 0);
+    $("expSum").textContent = fmt(t) + " \u0E1A\u0E32\u0E17";
+    if (typeof P2 !== "undefined" && P2.eOn && !P2.wOwn && S.W !== t) {
+      S.W = t;
+      $("W").value = fmt(t);
+    }
+    if (typeof P2 !== "undefined" && P2.eOn && P2.wOwn) $("wHint").textContent = "\u0E43\u0E2A\u0E48\u0E40\u0E2D\u0E07 \xB7 \u0E23\u0E32\u0E22\u0E01\u0E32\u0E23\u0E04\u0E48\u0E32\u0E43\u0E0A\u0E49\u0E08\u0E48\u0E32\u0E22\u0E23\u0E27\u0E21 ".concat(fmt(t), " \u0E1A\u0E32\u0E17");
+  };
+  listHandlers2("exp", "exp", false);
+  listHandlers2("ext", "ext", true);
+  $("addExp").onclick = () => {
+    S.exp.push(["\u0E23\u0E32\u0E22\u0E01\u0E32\u0E23\u0E43\u0E2B\u0E21\u0E48", 0]);
+    renderLists2();
+  };
+  $("addExt").onclick = () => {
+    S.ext.push([12, 1e5]);
+    renderLists2();
+    run2();
+  };
+  armReset2($("reset"), "\u21BA \u0E25\u0E49\u0E32\u0E07\u0E04\u0E48\u0E32", () => {
+    S = JSON.parse(JSON.stringify(DEF));
+    P2 = p2fresh();
+    p2save();
+    fillForm2();
+    renderRows2();
+    renderRules2();
+    calcPort2();
+    window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
+  $("f").addEventListener("input", (e) => {
+    const t = e.target;
+    if (!t.id) return;
+    S[t.id] = t.type === "date" ? t.value : num(t.value);
+    run2();
+  });
+  for (const el of document.querySelectorAll("[data-money]")) el.addEventListener("change", () => el.value = fmt(num(el.value)));
+  for (const g of ["freq", "timing"]) $(g).addEventListener("click", (e) => {
+    const v = e.target.dataset.v;
+    if (!v) return;
+    S[g] = v;
+    for (const b of $(g).children) b.setAttribute("aria-pressed", b.dataset.v === v);
+    run2();
+  });
+  let R, LAST;
+  const svg = $("chart"), tip = $("tip");
+  const XC = {
+    lav: "E3D9FF",
+    lavd: "6A4FC4",
+    mint: "D4F3E3",
+    mintd: "2E7D5B",
+    peach: "FFDCCB",
+    peachd: "A8461F",
+    pink: "FFEAF3",
+    butter: "FFF8DC",
+    band: "F7F3FF",
+    line: "D9CEF2",
+    ink: "2B2640",
+    mute: "6B6480",
+    white: "FFFFFF"
+  };
+  const XF = "Tahoma";
+  async function exportXlsx(btn) {
+    const say = (t) => {
+      for (const m of document.querySelectorAll(".dlmsg")) m.textContent = t;
+    };
+    btn.disabled = true;
+    say("\u0E01\u0E33\u0E25\u0E31\u0E07\u0E2A\u0E23\u0E49\u0E32\u0E07\u0E44\u0E1F\u0E25\u0E4C\u2026");
+    try {
+      const X = await loadXLSX2();
+      const wb = X.utils.book_new();
+      const day = (d) => (Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(1899, 11, 30)) / 864e5;
+      const M = "#,##0.00", I = "#,##0", Y = "0.0", D = "[$-107041E]d mmm yyyy", P = "0.00%";
+      const today = thDate(/* @__PURE__ */ new Date()), freqT = S.freq === "Monthly" ? "\u0E23\u0E32\u0E22\u0E40\u0E14\u0E37\u0E2D\u0E19" : "\u0E23\u0E32\u0E22\u0E1B\u0E35", timT = S.timing === "begin" ? "\u0E15\u0E49\u0E19\u0E07\u0E27\u0E14" : "\u0E2A\u0E34\u0E49\u0E19\u0E07\u0E27\u0E14";
+      const sub = "\u0E1B\u0E23\u0E30\u0E21\u0E32\u0E13\u0E01\u0E32\u0E23 \u0E13 \u0E27\u0E31\u0E19\u0E17\u0E35\u0E48 ".concat(today, "  \xB7  \u0E23\u0E31\u0E1A\u0E40\u0E07\u0E34\u0E19").concat(freqT, " ").concat(timT);
+      const ws1 = sheetOf2(X, 30, 3);
+      title2(X, ws1, "\u0E1B\u0E23\u0E30\u0E21\u0E32\u0E13\u0E01\u0E32\u0E23\u0E16\u0E2D\u0E19\u0E40\u0E07\u0E34\u0E19\u0E2B\u0E25\u0E31\u0E07\u0E40\u0E01\u0E29\u0E35\u0E22\u0E13", sub, 3);
+      let r = 3;
+      const sec = (t2, f) => {
+        put2(X, ws1, r, 0, t2, xs2({ b: true, sz: 12, f, c: XC.ink, ind: 1 }));
+        put2(X, ws1, r, 1, "", xs2({ f }));
+        put2(X, ws1, r, 2, "", xs2({ f }));
+        ws1["!merges"].push({ s: { r, c: 0 }, e: { r, c: 2 } });
+        ws1["!rows"][r] = { hpt: 24 };
+        r++;
+      };
+      const line = (lab, v, unit, nf2, o = {}) => {
+        put2(X, ws1, r, 0, lab, xs2({ ind: 1, f: o.f, b: o.b, sz: o.sz }));
+        put2(X, ws1, r, 1, v, xs2({ h: "right", nf: nf2, f: o.vf || o.f, b: o.b || o.vb, sz: o.sz, c: o.c }));
+        put2(X, ws1, r, 2, unit, xs2({ c: XC.mute, f: o.f, sz: o.sz ? 11 : 10 }));
+        ws1["!rows"][r] = { hpt: o.sz ? 28 : 20 };
+        r++;
+      };
+      sec("\u0E02\u0E49\u0E2D\u0E21\u0E39\u0E25\u0E17\u0E35\u0E48\u0E01\u0E23\u0E2D\u0E01", XC.lav);
+      line("\u0E40\u0E07\u0E34\u0E19\u0E23\u0E27\u0E21\u0E27\u0E31\u0E19\u0E40\u0E01\u0E29\u0E35\u0E22\u0E13", S.P, "\u0E1A\u0E32\u0E17", I, { vf: XC.butter });
+      line("\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E40\u0E01\u0E29\u0E35\u0E22\u0E13", day(R.rows[0].date), "", D, { vf: XC.butter });
+      line("\u0E2D\u0E32\u0E22\u0E38\u0E1B\u0E31\u0E08\u0E08\u0E38\u0E1A\u0E31\u0E19", S.age, "\u0E1B\u0E35", "0", { vf: XC.butter });
+      line("\u0E1C\u0E25\u0E15\u0E2D\u0E1A\u0E41\u0E17\u0E19\u0E02\u0E2D\u0E07\u0E41\u0E1C\u0E19", S.rate / 100, "\u0E15\u0E48\u0E2D\u0E1B\u0E35", P, { vf: XC.butter });
+      line("\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E40\u0E07\u0E34\u0E19\u0E40\u0E1F\u0E49\u0E2D", S.infl / 100, "\u0E15\u0E48\u0E2D\u0E1B\u0E35", P, { vf: XC.butter });
+      line("\u0E40\u0E07\u0E34\u0E19\u0E17\u0E35\u0E48\u0E19\u0E33\u0E2D\u0E2D\u0E01\u0E15\u0E48\u0E2D\u0E07\u0E27\u0E14 (\u0E04\u0E48\u0E32\u0E40\u0E07\u0E34\u0E19\u0E27\u0E31\u0E19\u0E19\u0E35\u0E49)", S.W, "\u0E1A\u0E32\u0E17", I, { vf: XC.butter });
+      line("\u0E23\u0E31\u0E1A\u0E40\u0E07\u0E34\u0E19", "".concat(freqT, " \xB7 \u0E08\u0E48\u0E32\u0E22").concat(timT), "", void 0, { vf: XC.butter });
+      r++;
+      sec("\u0E1C\u0E25\u0E25\u0E31\u0E1E\u0E18\u0E4C", XC.mint);
+      if (R.depleted) line("\u0E40\u0E07\u0E34\u0E19\u0E2B\u0E21\u0E14\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E2D\u0E32\u0E22\u0E38", R.ageOut, "\u0E1B\u0E35", Y, { f: XC.peach, b: true, sz: 14, c: XC.peachd });
+      else line("\u0E40\u0E07\u0E34\u0E19\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E2B\u0E21\u0E14\u0E20\u0E32\u0E22\u0E43\u0E19", "100 \u0E1B\u0E35", "", void 0, { f: XC.mint, b: true, sz: 14, c: XC.mintd });
+      line(R.yrs >= 0 ? "\u0E40\u0E27\u0E25\u0E32\u0E01\u0E48\u0E2D\u0E19\u0E40\u0E01\u0E29\u0E35\u0E22\u0E13" : "\u0E40\u0E01\u0E29\u0E35\u0E22\u0E13\u0E21\u0E32\u0E41\u0E25\u0E49\u0E27", Math.abs(R.yrs), "\u0E1B\u0E35", Y);
+      line("\u0E2D\u0E32\u0E22\u0E38\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E01\u0E29\u0E35\u0E22\u0E13", R.ageRet, "\u0E1B\u0E35", Y);
+      line("\u0E08\u0E33\u0E19\u0E27\u0E19\u0E07\u0E27\u0E14\u0E17\u0E35\u0E48\u0E08\u0E48\u0E32\u0E22\u0E2D\u0E2D\u0E01", R.n, "\u0E07\u0E27\u0E14", I);
+      line("\u0E40\u0E07\u0E34\u0E19\u0E07\u0E27\u0E14\u0E41\u0E23\u0E01\u0E17\u0E35\u0E48\u0E19\u0E33\u0E2D\u0E2D\u0E01", R.first, "\u0E1A\u0E32\u0E17", M, { vb: true });
+      line("\u0E40\u0E07\u0E34\u0E19\u0E07\u0E27\u0E14\u0E2A\u0E38\u0E14\u0E17\u0E49\u0E32\u0E22", R.lastW, "\u0E1A\u0E32\u0E17", M);
+      line("\u0E1C\u0E25\u0E1B\u0E23\u0E30\u0E42\u0E22\u0E0A\u0E19\u0E4C\u0E23\u0E27\u0E21 (\u0E14\u0E2D\u0E01\u0E1C\u0E25)", R.totalInt, "\u0E1A\u0E32\u0E17", M, { vb: true, c: XC.mintd });
+      line("\u0E08\u0E33\u0E19\u0E27\u0E19\u0E40\u0E07\u0E34\u0E19\u0E23\u0E27\u0E21\u0E17\u0E35\u0E48\u0E19\u0E33\u0E2D\u0E2D\u0E01", R.totalOut, "\u0E1A\u0E32\u0E17", M, { vb: true });
+      r++;
+      put2(X, ws1, r, 0, "\u0E1C\u0E25\u0E25\u0E31\u0E1E\u0E18\u0E4C\u0E40\u0E1B\u0E47\u0E19\u0E01\u0E32\u0E23\u0E1B\u0E23\u0E30\u0E21\u0E32\u0E13\u0E01\u0E32\u0E23 \u0E44\u0E21\u0E48\u0E43\u0E0A\u0E48\u0E04\u0E33\u0E41\u0E19\u0E30\u0E19\u0E33\u0E01\u0E32\u0E23\u0E25\u0E07\u0E17\u0E38\u0E19  \xB7  \u0E0A\u0E48\u0E2D\u0E07\u0E2A\u0E35\u0E04\u0E23\u0E35\u0E21\u0E04\u0E37\u0E2D\u0E02\u0E49\u0E2D\u0E21\u0E39\u0E25\u0E17\u0E35\u0E48\u0E01\u0E23\u0E2D\u0E01", xs2({ i: true, sz: 9, c: XC.mute, bd: false }));
+      ws1["!merges"].push({ s: { r, c: 0 }, e: { r, c: 2 } });
+      ws1["!ref"] = X.utils.encode_range({ s: { r: 0, c: 0 }, e: { r, c: 2 } });
+      ws1["!cols"] = [{ wch: 36 }, { wch: 20 }, { wch: 8 }];
+      ws1["!margins"] = { left: 0.5, right: 0.5, top: 0.5, bottom: 0.5, header: 0.3, footer: 0.3 };
+      X.utils.book_append_sheet(wb, ws1, "\u0E2A\u0E23\u0E38\u0E1B");
+      const head = ["\u0E07\u0E27\u0E14", "\u0E27\u0E31\u0E19\u0E17\u0E35\u0E48", "\u0E2D\u0E32\u0E22\u0E38 (\u0E1B\u0E35)", "\u0E14\u0E2D\u0E01\u0E1C\u0E25", "\u0E40\u0E07\u0E34\u0E19\u0E17\u0E35\u0E48\u0E16\u0E2D\u0E19", "\u0E16\u0E2D\u0E19\u0E1E\u0E34\u0E40\u0E28\u0E29", "\u0E04\u0E07\u0E40\u0E2B\u0E25\u0E37\u0E2D"];
+      const nf = ["0", D, Y, M, M, M, M], NC = head.length, H0 = 3;
+      const ws2 = sheetOf2(X, R.rows.length + H0 + 2, NC);
+      title2(X, ws2, "\u0E15\u0E32\u0E23\u0E32\u0E07\u0E23\u0E31\u0E1A\u0E40\u0E07\u0E34\u0E19\u0E23\u0E32\u0E22\u0E07\u0E27\u0E14", "\u0E40\u0E07\u0E34\u0E19\u0E15\u0E31\u0E49\u0E07\u0E15\u0E49\u0E19 ".concat(fmt(S.P), " \u0E1A\u0E32\u0E17  \xB7  ").concat(sub), NC);
+      head.forEach((t2, c) => put2(X, ws2, H0, c, t2, xs2({ b: true, f: XC.lav, h: "center", w: true })));
+      ws2["!rows"][H0] = { hpt: 26 };
+      const y0 = R.rows[0].date.getFullYear(), last = R.rows.length - 1;
+      R.rows.forEach((row, i) => {
+        const rr = H0 + 1 + i, endRow = R.depleted && i === last;
+        const f = endRow ? XC.peach : (R.ppy === 12 ? row.date.getFullYear() - y0 : i) % 2 ? XC.band : XC.white;
+        const vals = [row.n, day(row.date), R.ageRet + row.n / R.ppy, row.int, row.w, row.extra || null, row.bal];
+        vals.forEach((v, c) => put2(X, ws2, rr, c, v, xs2({ f, h: c === 1 ? "left" : "right", nf: nf[c], b: c === 6 || endRow, c: c === 3 ? XC.mintd : c === 5 && v ? XC.peachd : XC.ink })));
+      });
+      const tr = H0 + 1 + R.rows.length;
+      ["\u0E23\u0E27\u0E21", "", "", R.totalInt, R.rows.reduce((s, x) => s + x.w, 0), R.rows.reduce((s, x) => s + x.extra, 0), ""].forEach((v, c) => put2(X, ws2, tr, c, v, xs2({ b: true, f: XC.mint, h: c === 0 ? "center" : "right", nf: M, tb: true })));
+      ws2["!rows"][tr] = { hpt: 24 };
+      ws2["!cols"] = [{ wch: 6 }, { wch: 13 }, { wch: 8 }, { wch: 13 }, { wch: 13 }, { wch: 12 }, { wch: 15 }];
+      ws2["!margins"] = { left: 0.4, right: 0.4, top: 0.5, bottom: 0.5, header: 0.3, footer: 0.3 };
+      ws2["!autofilter"] = { ref: X.utils.encode_range({ s: { r: H0, c: 0 }, e: { r: tr - 1, c: NC - 1 } }) };
+      X.utils.book_append_sheet(wb, ws2, "\u0E15\u0E32\u0E23\u0E32\u0E07\u0E23\u0E31\u0E1A\u0E40\u0E07\u0E34\u0E19");
+      if (P2.eOn) {
+        const ex = S.exp.map((e) => [e[0], num(e[1])]);
+        const ws3 = sheetOf2(X, ex.length + 5, 2);
+        title2(X, ws3, "\u0E04\u0E48\u0E32\u0E43\u0E0A\u0E49\u0E08\u0E48\u0E32\u0E22\u0E15\u0E48\u0E2D\u0E40\u0E14\u0E37\u0E2D\u0E19", "\u0E1B\u0E23\u0E30\u0E21\u0E32\u0E13\u0E01\u0E32\u0E23 \u0E13 \u0E27\u0E31\u0E19\u0E17\u0E35\u0E48 ".concat(today), 2);
+        put2(X, ws3, 3, 0, "\u0E23\u0E32\u0E22\u0E01\u0E32\u0E23", xs2({ b: true, f: XC.lav, ind: 1 }));
+        put2(X, ws3, 3, 1, "\u0E1A\u0E32\u0E17\u0E15\u0E48\u0E2D\u0E40\u0E14\u0E37\u0E2D\u0E19", xs2({ b: true, f: XC.lav, h: "center" }));
+        ex.forEach((e, i) => {
+          const f = i % 2 ? XC.band : XC.white;
+          put2(X, ws3, 4 + i, 0, e[0], xs2({ f, ind: 1 }));
+          put2(X, ws3, 4 + i, 1, e[1], xs2({ f, h: "right", nf: I, c: e[1] ? XC.ink : XC.mute }));
+        });
+        const t3 = 4 + ex.length;
+        put2(X, ws3, t3, 0, "\u0E23\u0E27\u0E21", xs2({ b: true, f: XC.mint, ind: 1, tb: true }));
+        put2(X, ws3, t3, 1, ex.reduce((s, e) => s + e[1], 0), xs2({ b: true, f: XC.mint, h: "right", nf: I, tb: true }));
+        ws3["!rows"][3] = { hpt: 24 };
+        ws3["!rows"][t3] = { hpt: 24 };
+        ws3["!cols"] = [{ wch: 26 }, { wch: 16 }];
+        X.utils.book_append_sheet(wb, ws3, "\u0E04\u0E48\u0E32\u0E43\u0E0A\u0E49\u0E08\u0E48\u0E32\u0E22");
+      }
+      if (S.ext.length) {
+        const ws4 = sheetOf2(X, S.ext.length + 4, 2);
+        title2(X, ws4, "\u0E16\u0E2D\u0E19\u0E40\u0E07\u0E34\u0E19\u0E01\u0E49\u0E2D\u0E19\u0E1E\u0E34\u0E40\u0E28\u0E29", "\u0E07\u0E27\u0E14 0 = \u0E27\u0E31\u0E19\u0E40\u0E01\u0E29\u0E35\u0E22\u0E13", 2);
+        put2(X, ws4, 3, 0, "\u0E07\u0E27\u0E14\u0E17\u0E35\u0E48", xs2({ b: true, f: XC.lav, h: "center" }));
+        put2(X, ws4, 3, 1, "\u0E08\u0E33\u0E19\u0E27\u0E19\u0E40\u0E07\u0E34\u0E19 (\u0E1A\u0E32\u0E17)", xs2({ b: true, f: XC.lav, h: "center" }));
+        S.ext.forEach((e, i) => {
+          const f = i % 2 ? XC.band : XC.white;
+          put2(X, ws4, 4 + i, 0, +e[0], xs2({ f, h: "center" }));
+          put2(X, ws4, 4 + i, 1, num(e[1]), xs2({ f, h: "right", nf: I }));
+        });
+        ws4["!rows"][3] = { hpt: 24 };
+        ws4["!cols"] = [{ wch: 18 }, { wch: 18 }];
+        X.utils.book_append_sheet(wb, ws4, "\u0E16\u0E2D\u0E19\u0E1E\u0E34\u0E40\u0E28\u0E29");
+      }
+      if (P2.pOn) {
+        const live = P2.assets.filter((a) => n2(a.w) > 0);
+        const ws5 = sheetOf2(X, live.length + 12, 5);
+        title2(X, ws5, "\u0E08\u0E31\u0E14\u0E1E\u0E2D\u0E23\u0E4C\u0E15 \xB7 \u0E2A\u0E31\u0E14\u0E2A\u0E48\u0E27\u0E19\u0E2A\u0E34\u0E19\u0E17\u0E23\u0E31\u0E1E\u0E22\u0E4C\u0E25\u0E07\u0E17\u0E38\u0E19", "\u0E1B\u0E23\u0E30\u0E21\u0E32\u0E13\u0E01\u0E32\u0E23 \u0E13 \u0E27\u0E31\u0E19\u0E17\u0E35\u0E48 ".concat(today), 5);
+        ["\u0E1B\u0E23\u0E30\u0E40\u0E20\u0E17\u0E2A\u0E34\u0E19\u0E17\u0E23\u0E31\u0E1E\u0E22\u0E4C", "\u0E2A\u0E31\u0E14\u0E2A\u0E48\u0E27\u0E19", "\u0E40\u0E09\u0E25\u0E35\u0E48\u0E22", "\u0E1B\u0E35\u0E41\u0E22\u0E48", "\u0E1B\u0E35\u0E27\u0E34\u0E01\u0E24\u0E15"].forEach((t2, c) => put2(X, ws5, 3, c, t2, xs2({ b: true, f: XC.lav, h: c ? "center" : "left", ind: c ? 0 : 1 })));
+        live.forEach((a, i) => {
+          const f = i % 2 ? XC.band : XC.white;
+          put2(X, ws5, 4 + i, 0, a.n, xs2({ f, ind: 1 }));
+          put2(X, ws5, 4 + i, 1, n2(a.w) / 100, xs2({ f, h: "right", nf: P, f: XC.butter }));
+          a.r.forEach((v, j) => put2(X, ws5, 4 + i, 2 + j, n2(v) / 100, xs2({ f, h: "right", nf: P, c: n2(v) < 0 ? "C2415A" : XC.ink })));
+        });
+        const t5 = 4 + live.length;
+        put2(X, ws5, t5, 0, "\u0E1E\u0E2D\u0E23\u0E4C\u0E15\u0E23\u0E27\u0E21", xs2({ b: true, f: XC.mint, ind: 1, tb: true }));
+        put2(X, ws5, t5, 1, port.sum / 100, xs2({ b: true, f: XC.mint, h: "right", nf: P, tb: true }));
+        [port.avg, port.bad, port.cri].forEach((v, j) => put2(X, ws5, t5, 2 + j, v / 100, xs2({ b: true, f: XC.mint, h: "right", nf: P, tb: true, c: v < 0 ? "C2415A" : XC.ink })));
+        put2(X, ws5, t5 + 2, 0, port.valid ? "\u0E1E\u0E2D\u0E23\u0E4C\u0E15\u0E1C\u0E48\u0E32\u0E19\u0E40\u0E07\u0E37\u0E48\u0E2D\u0E19\u0E44\u0E02\u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14 \xB7 \u0E1C\u0E25\u0E15\u0E2D\u0E1A\u0E41\u0E17\u0E19\u0E40\u0E09\u0E25\u0E35\u0E48\u0E22\u0E43\u0E0A\u0E49\u0E43\u0E19\u0E01\u0E32\u0E23\u0E1B\u0E23\u0E30\u0E21\u0E32\u0E13\u0E01\u0E32\u0E23\u0E16\u0E2D\u0E19\u0E40\u0E07\u0E34\u0E19" : "\u0E1E\u0E2D\u0E23\u0E4C\u0E15\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E04\u0E23\u0E1A 100% \u0E2B\u0E23\u0E37\u0E2D\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E1C\u0E48\u0E32\u0E19\u0E40\u0E07\u0E37\u0E48\u0E2D\u0E19\u0E44\u0E02", xs2({ i: true, sz: 10, c: port.valid ? XC.mintd : "C2415A", bd: false }));
+        ws5["!merges"].push({ s: { r: t5 + 2, c: 0 }, e: { r: t5 + 2, c: 4 } });
+        ws5["!ref"] = X.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: t5 + 2, c: 4 } });
+        ws5["!rows"][3] = { hpt: 24 };
+        ws5["!rows"][t5] = { hpt: 24 };
+        ws5["!cols"] = [{ wch: 24 }, { wch: 11 }, { wch: 11 }, { wch: 11 }, { wch: 11 }];
+        X.utils.book_append_sheet(wb, ws5, "\u0E1E\u0E2D\u0E23\u0E4C\u0E15\u0E25\u0E07\u0E17\u0E38\u0E19");
+      }
+      if (P2.sOn && MC) {
+        {
+          const ws7 = sheetOf2(X, MC.NS + 8, 6);
+          title2(X, ws7, "\u0E2A\u0E38\u0E48\u0E21 ".concat(MC.NS, " \u0E2A\u0E16\u0E32\u0E19\u0E01\u0E32\u0E23\u0E13\u0E4C (SORR) \xB7 \u0E27\u0E34\u0E01\u0E24\u0E15 5 \u0E04\u0E23\u0E31\u0E49\u0E07\u0E43\u0E19 40 \u0E1B\u0E35"), "\u0E1C\u0E25\u0E15\u0E2D\u0E1A\u0E41\u0E17\u0E19\u0E40\u0E09\u0E25\u0E35\u0E48\u0E22 40 \u0E1B\u0E35 ".concat(pc(MC.avg), " \u0E17\u0E38\u0E01\u0E2A\u0E16\u0E32\u0E19\u0E01\u0E32\u0E23\u0E13\u0E4C \xB7 \u0E1B\u0E35\u0E27\u0E34\u0E01\u0E24\u0E15 ").concat(pc(MC.dd), " \xB7 SD \u0E1B\u0E35\u0E1B\u0E01\u0E15\u0E34 ").concat(pc(MC.sd), " \xB7 \u0E40\u0E07\u0E34\u0E19\u0E2B\u0E21\u0E14\u0E40\u0E23\u0E47\u0E27\u0E01\u0E27\u0E48\u0E32\u0E01\u0E23\u0E13\u0E35\u0E44\u0E14\u0E49\u0E1C\u0E25\u0E15\u0E2D\u0E1A\u0E41\u0E17\u0E19\u0E40\u0E17\u0E48\u0E32\u0E01\u0E31\u0E19\u0E17\u0E38\u0E01\u0E1B\u0E35 (\u0E2D\u0E32\u0E22\u0E38 ").concat(ageTxt(MC.flat), ") ").concat(MC.earlier, " \u0E08\u0E32\u0E01 ").concat(MC.NS, " \xB7 \u0E2D\u0E22\u0E39\u0E48\u0E16\u0E36\u0E07\u0E2D\u0E32\u0E22\u0E38 ").concat(fmt(MC.tgt), " \u0E1B\u0E35 ").concat(MC.ok, " \u0E08\u0E32\u0E01 ").concat(MC.NS), 6);
+          ["\u0E2D\u0E31\u0E19\u0E14\u0E31\u0E1A", "\u0E2A\u0E16\u0E32\u0E19\u0E01\u0E32\u0E23\u0E13\u0E4C", "\u0E1B\u0E35\u0E17\u0E35\u0E48\u0E40\u0E01\u0E34\u0E14\u0E27\u0E34\u0E01\u0E24\u0E15", "\u0E1C\u0E25\u0E15\u0E2D\u0E1A\u0E41\u0E17\u0E19 5 \u0E1B\u0E35\u0E41\u0E23\u0E01 (\u0E15\u0E48\u0E2D\u0E1B\u0E35)", "\u0E1C\u0E25\u0E15\u0E2D\u0E1A\u0E41\u0E17\u0E19\u0E40\u0E09\u0E25\u0E35\u0E48\u0E22 40 \u0E1B\u0E35 (\u0E15\u0E48\u0E2D\u0E1B\u0E35)", "\u0E40\u0E07\u0E34\u0E19\u0E2B\u0E21\u0E14\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E2D\u0E32\u0E22\u0E38 (\u0E1B\u0E35)"].forEach((t2, c) => put2(X, ws7, 3, c, t2, xs2({ b: true, f: XC.lav, h: "center", w: true })));
+          ws7["!rows"][3] = { hpt: 32 };
+          MC.sorted.forEach((p2, i) => {
+            const r3 = 4 + i, bad = p2.age < MC.tgt, f = bad ? XC.peach : i % 2 ? XC.band : XC.white;
+            put2(X, ws7, r3, 0, i + 1, xs2({ f, h: "center" }));
+            put2(X, ws7, r3, 1, "#" + p2.id, xs2({ f, h: "center" }));
+            put2(X, ws7, r3, 2, p2.cy.join(", "), xs2({ f, h: "center" }));
+            put2(X, ws7, r3, 3, p2.avg5 / 100, xs2({ f, h: "right", nf: P, c: p2.avg5 < 0 ? "C2415A" : XC.ink }));
+            put2(X, ws7, r3, 4, p2.avgAll / 100, xs2({ f, h: "right", nf: P }));
+            put2(X, ws7, r3, 5, isFinite(p2.age) ? p2.age : "\u0E40\u0E01\u0E34\u0E19 100 \u0E1B\u0E35", xs2({ f, h: "right", nf: Y, b: true, c: bad ? "C2415A" : XC.mintd }));
+          });
+          put2(X, ws7, MC.NS + 5, 0, $("mcInsight").textContent, xs2({ sz: 10, c: XC.ink, bd: false, w: true }));
+          ws7["!merges"].push({ s: { r: MC.NS + 5, c: 0 }, e: { r: MC.NS + 5, c: 5 } });
+          ws7["!rows"][MC.NS + 5] = { hpt: 64 };
+          put2(X, ws7, MC.NS + 6, 0, "\u0E41\u0E16\u0E27\u0E2A\u0E35\u0E1E\u0E35\u0E0A = \u0E40\u0E07\u0E34\u0E19\u0E2B\u0E21\u0E14\u0E01\u0E48\u0E2D\u0E19\u0E2D\u0E32\u0E22\u0E38\u0E40\u0E1B\u0E49\u0E32\u0E2B\u0E21\u0E32\u0E22 \xB7 \u0E27\u0E34\u0E01\u0E24\u0E15 5 \u0E04\u0E23\u0E31\u0E49\u0E07\u0E2B\u0E48\u0E32\u0E07\u0E01\u0E31\u0E19\u0E2D\u0E22\u0E48\u0E32\u0E07\u0E19\u0E49\u0E2D\u0E22 5 \u0E1B\u0E35 \u0E1B\u0E35\u0E1B\u0E01\u0E15\u0E34\u0E2A\u0E38\u0E48\u0E21\u0E41\u0E25\u0E49\u0E27\u0E1B\u0E23\u0E31\u0E1A\u0E43\u0E2B\u0E49\u0E40\u0E09\u0E25\u0E35\u0E48\u0E22\u0E40\u0E17\u0E48\u0E32\u0E1E\u0E2D\u0E23\u0E4C\u0E15 \xB7 \u0E40\u0E1B\u0E47\u0E19\u0E01\u0E32\u0E23\u0E08\u0E33\u0E25\u0E2D\u0E07 \u0E44\u0E21\u0E48\u0E43\u0E0A\u0E48\u0E01\u0E32\u0E23\u0E1E\u0E22\u0E32\u0E01\u0E23\u0E13\u0E4C", xs2({ i: true, sz: 9, c: XC.mute, bd: false }));
+          ws7["!merges"].push({ s: { r: MC.NS + 6, c: 0 }, e: { r: MC.NS + 6, c: 5 } });
+          ws7["!ref"] = X.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: MC.NS + 6, c: 5 } });
+          ws7["!cols"] = [{ wch: 7 }, { wch: 10 }, { wch: 17 }, { wch: 14 }, { wch: 14 }, { wch: 14 }];
+          X.utils.book_append_sheet(wb, ws7, "\u0E2A\u0E38\u0E48\u0E21 ".concat(MC.NS, " \u0E2A\u0E16\u0E32\u0E19\u0E01\u0E32\u0E23\u0E13\u0E4C"));
+        }
+      }
+      wb.Props = { Title: "\u0E41\u0E1C\u0E19\u0E16\u0E2D\u0E19\u0E40\u0E07\u0E34\u0E19\u0E2B\u0E25\u0E31\u0E07\u0E40\u0E01\u0E29\u0E35\u0E22\u0E13" };
+      const t = /* @__PURE__ */ new Date(), p = (n) => String(n).padStart(2, "0");
+      X.writeFile(wb, "\u0E41\u0E1C\u0E19\u0E16\u0E2D\u0E19\u0E40\u0E07\u0E34\u0E19-".concat(t.getFullYear(), "-").concat(p(t.getMonth() + 1), "-").concat(p(t.getDate()), ".xlsx"), { compression: true });
+      say("\u0E14\u0E32\u0E27\u0E19\u0E4C\u0E42\u0E2B\u0E25\u0E14\u0E44\u0E1F\u0E25\u0E4C Excel \u0E41\u0E25\u0E49\u0E27 \u0E14\u0E39\u0E44\u0E14\u0E49\u0E43\u0E19\u0E42\u0E1F\u0E25\u0E40\u0E14\u0E2D\u0E23\u0E4C\u0E14\u0E32\u0E27\u0E19\u0E4C\u0E42\u0E2B\u0E25\u0E14");
+    } catch (e) {
+      console.error(e);
+      say("\u0E2A\u0E23\u0E49\u0E32\u0E07\u0E44\u0E1F\u0E25\u0E4C\u0E44\u0E21\u0E48\u0E2A\u0E33\u0E40\u0E23\u0E47\u0E08 \u0E25\u0E2D\u0E07\u0E43\u0E2B\u0E21\u0E48\u0E2D\u0E35\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07 \u0E2B\u0E23\u0E37\u0E2D\u0E40\u0E1B\u0E34\u0E14\u0E2B\u0E19\u0E49\u0E32\u0E19\u0E35\u0E49\u0E43\u0E19\u0E40\u0E1A\u0E23\u0E32\u0E27\u0E4C\u0E40\u0E0B\u0E2D\u0E23\u0E4C\u0E1B\u0E01\u0E15\u0E34");
+    }
+    btn.disabled = false;
+  }
+  const BASE = [
+    { k: "bond", n: "\u0E15\u0E23\u0E32\u0E2A\u0E32\u0E23\u0E2B\u0E19\u0E35\u0E49\u0E44\u0E17\u0E22", r: [2, 2, 2], c: "#9fb4c9", w: 50 },
+    { k: "re", n: "\u0E2D\u0E2A\u0E31\u0E07\u0E2B\u0E32\u0E17\u0E31\u0E48\u0E27\u0E42\u0E25\u0E01", r: [5.5, -10, -20], c: "#e0a77d", w: 10 },
+    { k: "geq", n: "\u0E2B\u0E38\u0E49\u0E19\u0E17\u0E31\u0E48\u0E27\u0E42\u0E25\u0E01", r: [6.6, -10, -35], c: "#6f9fd8", w: 20 },
+    { k: "teq", n: "\u0E2B\u0E38\u0E49\u0E19\u0E44\u0E17\u0E22", r: [5.3, -10, -40], c: "#3f6aa3", w: 20 },
+    { k: "gold", n: "\u0E17\u0E2D\u0E07\u0E04\u0E33", r: [2, 0, 5], c: "#f0c75e", w: 0 },
+    { k: "multi", n: "Multi assets", r: [6, -3, -10], c: "#5fb8a3", w: 0 }
+  ];
+  const EXTRA_C = ["#b49be6", "#e58fa3", "#8fd0c2", "#f2a07b", "#9cc3ea", "#c9a27e"];
+  const EPS = 1e-9, LAB = ["\u0E40\u0E09\u0E25\u0E35\u0E48\u0E22", "\u0E1B\u0E35\u0E41\u0E22\u0E48", "\u0E1B\u0E35\u0E27\u0E34\u0E01\u0E24\u0E15"];
+  const RULES = [
+    { k: "re", t: "\u0E2D\u0E2A\u0E31\u0E07\u0E2B\u0E32\u0E44\u0E21\u0E48\u0E40\u0E01\u0E34\u0E19 25%", f: (w) => w.re <= 25 + EPS, why: (w) => "\u0E15\u0E2D\u0E19\u0E19\u0E35\u0E49 ".concat(pw(w.re)) },
+    { k: "gold", t: "\u0E17\u0E2D\u0E07\u0E04\u0E33\u0E44\u0E21\u0E48\u0E40\u0E01\u0E34\u0E19 12%", f: (w) => w.gold <= 12 + EPS, why: (w) => "\u0E15\u0E2D\u0E19\u0E19\u0E35\u0E49 ".concat(pw(w.gold)) },
+    { k: "gr", t: "\u0E17\u0E2D\u0E07\u0E04\u0E33 + \u0E2D\u0E2A\u0E31\u0E07\u0E2B\u0E32 \u0E23\u0E27\u0E21\u0E44\u0E21\u0E48\u0E40\u0E01\u0E34\u0E19 25%", f: (w) => w.gold + w.re <= 25 + EPS, why: (w) => "\u0E15\u0E2D\u0E19\u0E19\u0E35\u0E49 ".concat(pw(w.gold + w.re)) },
+    { k: "multi", t: "Multi assets \u0E43\u0E0A\u0E49\u0E23\u0E48\u0E27\u0E21\u0E01\u0E31\u0E1A\u0E2B\u0E38\u0E49\u0E19\u0E17\u0E31\u0E48\u0E27\u0E42\u0E25\u0E01\u0E2B\u0E23\u0E37\u0E2D\u0E2D\u0E2A\u0E31\u0E07\u0E2B\u0E32\u0E44\u0E21\u0E48\u0E44\u0E14\u0E49", f: (w) => !(w.multi > 0 && (w.geq > 0 || w.re > 0)), why: () => "\u0E21\u0E35\u0E17\u0E31\u0E49\u0E07\u0E2A\u0E2D\u0E07\u0E2D\u0E22\u0E48\u0E32\u0E07\u0E43\u0E19\u0E1E\u0E2D\u0E23\u0E4C\u0E15" }
+  ];
+  const p2fresh = () => ({ pOn: false, sOn: false, eOn: false, assets: BASE.map((a) => __spreadProps(__spreadValues({}, a), { r: a.r.slice() })), rules: { re: true, gold: true, gr: true, multi: true }, sev: "cri", k: 10, manualRate: null, manualW: null, seq: 0, dd: -16, sd: 8, tgt: 85, seed: 20261216, rOwn: false, wOwn: false });
+  let P2 = p2fresh();
+  try {
+    const d = JSON.parse(localStorage.getItem("rw-p3"));
+    if (d && Array.isArray(d.assets)) P2 = Object.assign(p2fresh(), d);
+  } catch (e) {
+  }
+  const p2save = () => {
+    try {
+      localStorage.setItem("rw-p3", JSON.stringify(P2));
+    } catch (e) {
+    }
+  };
+  const n2 = (v) => {
+    const x = parseFloat(String(v).replace(/,/g, "").replace("\u2212", "-"));
+    return isFinite(x) ? x : 0;
+  };
+  const pc = (v) => (v < -49e-4 ? "\u2212" : "") + Math.abs(v).toLocaleString("th-TH", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
+  const pw = (v) => v.toLocaleString("th-TH", { maximumFractionDigits: 2 }) + "%";
+  let port = { avg: 0, bad: 0, cri: 0, valid: false, sum: 0 };
+  const yrsOf = (s) => s.depleted ? s.n / s.ppy : Infinity;
+  const ageTxt = (s) => s.depleted ? fmt(s.ageOut, 1) + " \u0E1B\u0E35" : "\u0E40\u0E01\u0E34\u0E19 100 \u0E1B\u0E35";
+  $("atb").addEventListener("input", (e) => {
+    const tr = e.target.closest("tr"), f = e.target.dataset.f;
+    if (!tr || !f) return;
+    const a = P2.assets[+tr.dataset.i];
+    if (f === "n") a.n = e.target.value;
+    else if (f === "w") a.w = e.target.value;
+    else {
+      const j = +f[1];
+      a.r[j] = e.target.value;
+      e.target.classList.toggle("neg", n2(e.target.value) < 0);
+    }
+    p2save();
+    calcPort2();
+  });
+  $("atb").addEventListener("click", (e) => {
+    const d = e.target.dataset.del;
+    if (d == null) return;
+    P2.assets.splice(+d, 1);
+    p2save();
+    renderRows2();
+    calcPort2();
+  });
+  $("rules").addEventListener("change", (e) => {
+    const k = e.target.dataset.rule;
+    if (!k) return;
+    P2.rules[k] = e.target.checked;
+    p2save();
+    calcPort2();
+  });
+  $("fillBond").onclick = () => {
+    const b = P2.assets.find((a) => a.k === "bond");
+    if (!b) return;
+    b.w = Math.max(0, Math.round((Math.max(0, n2(b.w)) + 100 - port.sum) * 100) / 100);
+    p2save();
+    renderRows2();
+    calcPort2();
+  };
+  $("addAsset").onclick = () => {
+    P2.seq = (P2.seq || 0) + 1;
+    const extra = P2.assets.filter((a) => !a.k).length;
+    P2.assets.push({ n: "\u0E2A\u0E34\u0E19\u0E17\u0E23\u0E31\u0E1E\u0E22\u0E4C\u0E43\u0E2B\u0E21\u0E48 ".concat(P2.seq), r: [0, 0, 0], w: 0, c: EXTRA_C[extra % EXTRA_C.length] });
+    p2save();
+    renderRows2();
+    calcPort2();
+    const inp = $("atb").querySelector("tr:last-child .nmin");
+    if (inp) {
+      inp.focus();
+      inp.select();
+    }
+  };
+  $("resetR").onclick = () => {
+    P2.assets.forEach((a) => {
+      const b = BASE.find((x) => x.k && x.k === a.k);
+      if (b) a.r = b.r.slice();
+    });
+    p2save();
+    renderRows2();
+    calcPort2();
+  };
+  $("clearW").onclick = () => {
+    P2.assets.forEach((a) => a.w = 0);
+    p2save();
+    renderRows2();
+    calcPort2();
+  };
+  const goTo = (id) => $(id).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  $("usePort").addEventListener("change", (e) => {
+    var _a2;
+    const on = e.target.checked;
+    if (on) P2.manualRate = S.rate;
+    else {
+      S.rate = (_a2 = P2.manualRate) != null ? _a2 : DEF.rate;
+      $("rate").value = S.rate;
+    }
+    P2.pOn = on;
+    p2save();
+    calcPort2();
+    if (on) goTo("secPort");
+  });
+  $("useExpT").addEventListener("change", (e) => {
+    var _a2;
+    const on = e.target.checked;
+    if (on) P2.manualW = S.W;
+    else {
+      S.W = (_a2 = P2.manualW) != null ? _a2 : DEF.W;
+      $("W").value = fmt(S.W);
+    }
+    P2.eOn = on;
+    p2save();
+    syncRate2();
+    if (on) goTo("secExpB");
+  });
+  $("useSorr").addEventListener("change", (e) => {
+    P2.sOn = e.target.checked;
+    p2save();
+    syncRate2();
+    if (P2.sOn) goTo("secMc");
+  });
+  $("rOwn").addEventListener("change", (e) => {
+    P2.rOwn = e.target.checked;
+    p2save();
+    syncRate2();
+    if (P2.rOwn) $("rate").focus();
+  });
+  $("wOwn").addEventListener("change", (e) => {
+    P2.wOwn = e.target.checked;
+    p2save();
+    syncRate2();
+    if (P2.wOwn) $("W").focus();
+  });
+  $("ddIn").addEventListener("input", (e) => {
+    P2.dd = e.target.value;
+    p2save();
+    run2();
+  });
+  $("sdIn").addEventListener("input", (e) => {
+    P2.sd = e.target.value;
+    p2save();
+    run2();
+  });
+  $("tgtAge").addEventListener("input", (e) => {
+    P2.tgt = e.target.value;
+    p2save();
+    mc2();
+  });
+  $("reroll").onclick = () => {
+    P2.seed = Math.random() * 2 ** 31 | 0;
+    p2save();
+    mc2();
+  };
+  const gmean = (rs) => rs.length ? (Math.pow(rs.reduce((p, r) => p * (1 + r), 1), 1 / rs.length) - 1) * 100 : 0;
+  let MC = null;
+  const mv = $("mcChart");
+  new ResizeObserver(drawMc2).observe(mv);
+  for (const id of ["dl1", "dl2"]) $(id).onclick = (e) => exportXlsx(e.currentTarget);
+  const ro = new ResizeObserver(draw2);
+  ro.observe(svg);
+  const PVDEF = { P: 5e3, R: 60, L: 85, I: 3, D: 3, M: "m" };
+  let PV = __spreadValues({}, PVDEF), TAB = "r";
+  try {
+    const d = JSON.parse(localStorage.getItem("rw-pv"));
+    if (d) PV = Object.assign(__spreadValues({}, PVDEF), d);
+  } catch (e) {
+  }
+  try {
+    TAB = localStorage.getItem("rw-tab") || "r";
+  } catch (e) {
+  }
+  const pvSave = () => {
+    try {
+      localStorage.setItem("rw-pv", JSON.stringify(PV));
+      localStorage.setItem("rw-tab", TAB);
+    } catch (e) {
+    }
+  };
+  $("pvf").addEventListener("input", (e) => {
+    const t = e.target, k = { pvP: "P", pvR: "R", pvL: "L", pvI: "I", pvD: "D" }[t.id];
+    if (!k) return;
+    PV[k] = k === "P" ? num(t.value) : t.value;
+    if (k === "P") {
+      const p = t.value.length - t.selectionStart;
+      t.value = fmt(num(t.value));
+      try {
+        t.setSelectionRange(t.value.length - p, t.value.length - p);
+      } catch (e2) {
       }
     }
-    wb.Props = { Title: 'แผนถอนเงินหลังเกษียณ' };
-    const t = new Date(), p = n => String(n).padStart(2, '0');
-    X.writeFile(wb, `แผนถอนเงิน-${t.getFullYear()}-${p(t.getMonth() + 1)}-${p(t.getDate())}.xlsx`, { compression: true });
-    say('ดาวน์โหลดไฟล์ Excel แล้ว ดูได้ในโฟลเดอร์ดาวน์โหลด');
-  } catch (e) { console.error(e); say('สร้างไฟล์ไม่สำเร็จ ลองใหม่อีกครั้ง หรือเปิดหน้านี้ในเบราว์เซอร์ปกติ'); }
-  btn.disabled = false;
-}
-
-/* ================= ใส่สินทรัพย์ลงทุนเอง · จัดพอร์ต + SORR ================= */
-const BASE = [
-  { k: 'bond', n: 'ตราสารหนี้ไทย', r: [2, 2, 2], c: '#9fb4c9', w: 50 },
-  { k: 're', n: 'อสังหาทั่วโลก', r: [5.5, -10, -20], c: '#e0a77d', w: 10 },
-  { k: 'geq', n: 'หุ้นทั่วโลก', r: [6.6, -10, -35], c: '#6f9fd8', w: 20 },
-  { k: 'teq', n: 'หุ้นไทย', r: [5.3, -10, -40], c: '#3f6aa3', w: 20 },
-  { k: 'gold', n: 'ทองคำ', r: [2, 0, 5], c: '#f0c75e', w: 0 },
-  { k: 'multi', n: 'Multi assets', r: [6, -3, -10], c: '#5fb8a3', w: 0 }];
-const EXTRA_C = ['#b49be6', '#e58fa3', '#8fd0c2', '#f2a07b', '#9cc3ea', '#c9a27e'];
-const EPS = 1e-9, LAB = ['เฉลี่ย', 'ปีแย่', 'ปีวิกฤต'];
-const RULES = [
-  { k: 're', t: 'อสังหาไม่เกิน 25%', f: w => w.re <= 25 + EPS, why: w => `ตอนนี้ ${pw(w.re)}` },
-  { k: 'gold', t: 'ทองคำไม่เกิน 12%', f: w => w.gold <= 12 + EPS, why: w => `ตอนนี้ ${pw(w.gold)}` },
-  { k: 'gr', t: 'ทองคำ + อสังหา รวมไม่เกิน 25%', f: w => w.gold + w.re <= 25 + EPS, why: w => `ตอนนี้ ${pw(w.gold + w.re)}` },
-  { k: 'multi', t: 'Multi assets ใช้ร่วมกับหุ้นทั่วโลกหรืออสังหาไม่ได้', f: w => !(w.multi > 0 && (w.geq > 0 || w.re > 0)), why: () => 'มีทั้งสองอย่างในพอร์ต' }];
-const p2fresh = () => ({ pOn: false, sOn: false, eOn: false, assets: BASE.map(a => ({ ...a, r: a.r.slice() })), rules: { re: true, gold: true, gr: true, multi: true }, sev: 'cri', k: 10, manualRate: null, manualW: null, seq: 0, dd: -16, sd: 8, tgt: 85, seed: 20261216, rOwn: false, wOwn: false });
-let P2 = p2fresh();
-try { const d = JSON.parse(localStorage.getItem('rw-p3')); if (d && Array.isArray(d.assets)) P2 = Object.assign(p2fresh(), d); } catch (e) {}
-const p2save = () => { try { localStorage.setItem('rw-p3', JSON.stringify(P2)) } catch (e) {} };
-const n2 = v => { const x = parseFloat(String(v).replace(/,/g, '').replace('−', '-')); return isFinite(x) ? x : 0; };
-const pc = v => (v < -0.0049 ? '−' : '') + Math.abs(v).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
-const pw = v => v.toLocaleString('th-TH', { maximumFractionDigits: 2 }) + '%';
-let port = { avg: 0, bad: 0, cri: 0, valid: false, sum: 0 };
-
-function renderRows() {
-  $('atb').innerHTML = P2.assets.map((a, i) => `<tr data-i="${i}">
-    <td><div class="nmw"><span class="sw" style="background:${a.c}"></span>${a.k ? esc(a.n) : `<input class="nmin" data-f="n" value="${esc(a.n)}" aria-label="ชื่อสินทรัพย์">`}</div></td>
-    <td class="c"><span class="pin w"><input data-f="w" inputmode="decimal" value="${esc(a.w)}"${a.k && BASE.find(x => x.k === a.k) ? ` data-ex="${BASE.find(x => x.k === a.k).w}"` : ''} aria-label="สัดส่วน ${esc(a.n)}"><span>%</span></span></td>
-    ${a.r.map((v, j) => `<td class="c"><span class="pin"><input data-f="r${j}" inputmode="decimal" value="${esc(v)}" class="${n2(v) < 0 ? 'neg' : ''}" aria-label="${esc(a.n)} ผลตอบแทน${LAB[j]}"><span>%</span></span></td>`).join('')}
-    <td class="x">${a.k ? '' : `<button type="button" class="del" data-del="${i}" aria-label="ลบ ${esc(a.n)}">×</button>`}</td></tr>`).join('');
-}
-function renderRules() {
-  $('rules').innerHTML = '<h2 style="font-size:17px;margin:0 0 2px">เงื่อนไขการจัดพอร์ต</h2>' + RULES.map(r => `<label class="rule"><input type="checkbox" data-rule="${r.k}" ${P2.rules[r.k] !== false ? 'checked' : ''}><span>${r.t}</span><span class="st" id="st-${r.k}"></span></label>`).join('');
-}
-function calcPort() {
-  let sum = 0; const res = [0, 0, 0], w = { bond: 0, re: 0, geq: 0, teq: 0, gold: 0, multi: 0 };
-  for (const a of P2.assets) { const v = Math.max(0, n2(a.w)); sum += v; if (a.k) w[a.k] += v; a.r.forEach((x, j) => res[j] += v * n2(x) / 100); }
-  const sumOk = Math.abs(sum - 100) < 1e-6;
-  $('wsum').textContent = pw(sum); $('wsum').style.color = sumOk ? 'var(--mintd)' : '#c2415a';
-  $('wleft').textContent = sumOk ? 'ครบ 100%' : sum < 100 ? `ขาดอีก ${pw(100 - sum)}` : `เกิน ${pw(sum - 100)}`;
-  $('wleft').style.color = sumOk ? 'var(--mintd)' : '#c2415a';
-  const bad = [];
-  for (const r of RULES) { const st = $('st-' + r.k);
-    if (P2.rules[r.k] === false) { st.className = 'st off'; st.textContent = 'ไม่ใช้'; continue; }
-    const ok = r.f(w); st.className = 'st ' + (ok ? 'ok' : 'no'); st.textContent = ok ? '✓ ผ่าน' : 'ไม่ผ่าน · ' + r.why(w); if (!ok) bad.push(r.t); }
-  const valid = sumOk && !bad.length;
-  $('verdict').className = 'verdict ' + (valid ? 'ok' : 'no');
-  $('verdict').textContent = valid ? 'พอร์ตนี้ผ่านเงื่อนไขทั้งหมด' : 'ยังไม่ผ่าน: ' + [...(sumOk ? [] : ['สัดส่วนต้องรวมเป็น 100%']), ...bad].join(' / ');
-  $('pAvg').textContent = pc(res[0]); $('pBad').textContent = pc(res[1]); $('pCri').textContent = pc(res[2]);
-  const live = P2.assets.filter(a => n2(a.w) > 0);
-  $('mix').innerHTML = live.map(a => `<span style="width:${n2(a.w) / Math.max(sum, 100) * 100}%;background:${a.c}" title="${esc(a.n)} ${pw(n2(a.w))}"></span>`).join('');
-  $('mixl').innerHTML = live.map(a => `<span><i class="sw" style="background:${a.c}"></i>${esc(a.n)} ${pw(n2(a.w))}</span>`).join('');
-  port = { avg: res[0], bad: res[1], cri: res[2], valid, sumOk, sum };
-  syncRate();
-}
-function risk() {
-  if (P2.pOn) { const bad = P2.sev === 'bad'; return { dd: bad ? port.bad : port.cri, sd: Math.max(0.5, port.avg - port.bad), sevT: bad ? 'ปีแย่' : 'วิกฤต' }; }
-  return { dd: n2(P2.dd), sd: Math.max(0, n2(P2.sd)), sevT: 'วิกฤต' };
-}
-function syncRate() {
-  const on = !!P2.pOn, box = $('rateBox'), hint = $('rateHint');
-  $('usePort').checked = on; $('useSorr').checked = !!P2.sOn; $('useExpT').checked = !!P2.eOn;
-  $('secPort').hidden = !on; $('secMc').hidden = !P2.sOn;
-  $('secExpB').hidden = !P2.eOn;
-  const rLink = on && !P2.rOwn, wLink = !!P2.eOn && !P2.wOwn;
-  $('rOwnL').hidden = !on; $('rOwn').checked = !!P2.rOwn; $('wOwnL').hidden = !P2.eOn; $('wOwn').checked = !!P2.wOwn;
-  $('rate').readOnly = rLink; box.classList.toggle('linked', rLink); hint.hidden = !on;
-  if (on) {
-    const v = Math.round(port.avg * 100) / 100;
-    if (rLink && S.rate !== v) { S.rate = v; $('rate').value = v; }
-    hint.className = 'rhint' + (!rLink || port.valid ? '' : ' no');
-    hint.textContent = !rLink ? `ใส่เอง · พอร์ตที่จัดได้เฉลี่ย ${pc(port.avg)}` : port.valid ? 'มาจากพอร์ตที่ใส่เอง' : 'พอร์ตที่ใส่เองยังไม่ครบ 100% หรือไม่ผ่านเงื่อนไข';
+    pvSave();
+    pvRun2();
+  });
+  $("pvM").addEventListener("click", (e) => {
+    const v = e.target.dataset.v;
+    if (!v) return;
+    PV.M = v;
+    pvSave();
+    pvFill2();
+    pvRun2();
+  });
+  armReset2($("pvReset"), "\u21BA \u0E25\u0E49\u0E32\u0E07\u0E04\u0E48\u0E32", () => {
+    PV = __spreadValues({}, PVDEF);
+    pvSave();
+    pvFill2();
+    pvRun2();
+  });
+  for (const b of document.querySelectorAll(".tabs:not(.sub) button")) b.onclick = () => {
+    setTab2(b.dataset.t);
+  };
+  const SRC = [
+    ["\u0E01\u0E2D\u0E07\u0E17\u0E38\u0E19\u0E2A\u0E33\u0E23\u0E2D\u0E07\u0E40\u0E25\u0E35\u0E49\u0E22\u0E07\u0E0A\u0E35\u0E1E (PVD)", "\u0E40\u0E07\u0E34\u0E19\u0E2A\u0E30\u0E2A\u0E21 + \u0E40\u0E07\u0E34\u0E19\u0E2A\u0E21\u0E17\u0E1A + \u0E1C\u0E25\u0E1B\u0E23\u0E30\u0E42\u0E22\u0E0A\u0E19\u0E4C"],
+    ["\u0E40\u0E07\u0E34\u0E19\u0E0A\u0E14\u0E40\u0E0A\u0E22\u0E15\u0E32\u0E21\u0E01\u0E0E\u0E2B\u0E21\u0E32\u0E22", "\u0E17\u0E33\u0E07\u0E32\u0E19 20 \u0E1B\u0E35\u0E02\u0E36\u0E49\u0E19\u0E44\u0E1B \u0E44\u0E14\u0E49 400 \u0E27\u0E31\u0E19\u0E02\u0E2D\u0E07\u0E04\u0E48\u0E32\u0E08\u0E49\u0E32\u0E07\u0E25\u0E48\u0E32\u0E2A\u0E38\u0E14"],
+    ["\u0E1B\u0E23\u0E30\u0E01\u0E31\u0E19\u0E2A\u0E31\u0E07\u0E04\u0E21 (\u0E01\u0E23\u0E13\u0E35\u0E0A\u0E23\u0E32\u0E20\u0E32\u0E1E)", "\u0E1A\u0E33\u0E19\u0E32\u0E0D\u0E23\u0E32\u0E22\u0E40\u0E14\u0E37\u0E2D\u0E19 \u0E2B\u0E23\u0E37\u0E2D \u0E1A\u0E33\u0E40\u0E2B\u0E19\u0E47\u0E08\u0E01\u0E49\u0E2D\u0E19\u0E40\u0E14\u0E35\u0E22\u0E27"],
+    ["\u0E01\u0E2D\u0E07\u0E17\u0E38\u0E19\u0E25\u0E14\u0E2B\u0E22\u0E48\u0E2D\u0E19\u0E20\u0E32\u0E29\u0E35", "RMF / SSF / ThaiESG"],
+    ["\u0E40\u0E07\u0E34\u0E19\u0E1D\u0E32\u0E01 / \u0E2A\u0E25\u0E32\u0E01\u0E2D\u0E2D\u0E21\u0E17\u0E23\u0E31\u0E1E\u0E22\u0E4C", "\u0E2D\u0E2D\u0E21\u0E17\u0E23\u0E31\u0E1E\u0E22\u0E4C \u0E1D\u0E32\u0E01\u0E1B\u0E23\u0E30\u0E08\u0E33 \u0E2A\u0E25\u0E32\u0E01\u0E2D\u0E2D\u0E21\u0E2A\u0E34\u0E19 \u0E18.\u0E01.\u0E2A."],
+    ["\u0E1B\u0E23\u0E30\u0E01\u0E31\u0E19\u0E1A\u0E33\u0E19\u0E32\u0E0D / \u0E2A\u0E30\u0E2A\u0E21\u0E17\u0E23\u0E31\u0E1E\u0E22\u0E4C", "\u0E40\u0E07\u0E34\u0E19\u0E04\u0E23\u0E1A\u0E01\u0E33\u0E2B\u0E19\u0E14 \u0E2B\u0E23\u0E37\u0E2D \u0E1A\u0E33\u0E19\u0E32\u0E0D\u0E23\u0E32\u0E22\u0E1B\u0E35"],
+    ["\u0E2B\u0E38\u0E49\u0E19 / \u0E2B\u0E38\u0E49\u0E19\u0E01\u0E39\u0E49 / \u0E01\u0E2D\u0E07\u0E17\u0E38\u0E19\u0E23\u0E27\u0E21", "\u0E1E\u0E2D\u0E23\u0E4C\u0E15\u0E25\u0E07\u0E17\u0E38\u0E19\u0E2A\u0E48\u0E27\u0E19\u0E15\u0E31\u0E27 \u0E41\u0E25\u0E30\u0E40\u0E07\u0E34\u0E19\u0E1B\u0E31\u0E19\u0E1C\u0E25"],
+    ["\u0E2D\u0E2A\u0E31\u0E07\u0E2B\u0E32\u0E2F \u0E43\u0E2B\u0E49\u0E40\u0E0A\u0E48\u0E32 / \u0E17\u0E35\u0E48\u0E14\u0E34\u0E19", "\u0E04\u0E48\u0E32\u0E40\u0E0A\u0E48\u0E32\u0E23\u0E32\u0E22\u0E40\u0E14\u0E37\u0E2D\u0E19 \u0E2B\u0E23\u0E37\u0E2D \u0E21\u0E39\u0E25\u0E04\u0E48\u0E32\u0E2B\u0E32\u0E01\u0E02\u0E32\u0E22"],
+    ["\u0E2D\u0E37\u0E48\u0E19 \u0E46", "\u0E18\u0E38\u0E23\u0E01\u0E34\u0E08\u0E2A\u0E48\u0E27\u0E19\u0E15\u0E31\u0E27 \u0E40\u0E07\u0E34\u0E19\u0E08\u0E32\u0E01\u0E25\u0E39\u0E01\u0E2B\u0E25\u0E32\u0E19 \u0E2F\u0E25\u0E2F"]
+  ];
+  const SPN = [["\u0E1A\u0E49\u0E32\u0E19 / \u0E23\u0E16", "\u0E0B\u0E48\u0E2D\u0E21\u0E41\u0E0B\u0E21 \u0E1B\u0E23\u0E31\u0E1A\u0E1B\u0E23\u0E38\u0E07\u0E1A\u0E49\u0E32\u0E19 \u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19\u0E23\u0E16"], ["\u0E04\u0E48\u0E32\u0E23\u0E31\u0E01\u0E29\u0E32 / \u0E40\u0E1A\u0E35\u0E49\u0E22\u0E1B\u0E23\u0E30\u0E01\u0E31\u0E19", "\u0E40\u0E1A\u0E35\u0E49\u0E22\u0E1B\u0E23\u0E30\u0E01\u0E31\u0E19\u0E2A\u0E38\u0E02\u0E20\u0E32\u0E1E\u0E17\u0E35\u0E48\u0E41\u0E1E\u0E07\u0E02\u0E36\u0E49\u0E19\u0E15\u0E32\u0E21\u0E2D\u0E32\u0E22\u0E38 \u0E41\u0E25\u0E30\u0E04\u0E48\u0E32\u0E23\u0E31\u0E01\u0E29\u0E32\u0E42\u0E23\u0E04\u0E23\u0E49\u0E32\u0E22"], ["\u0E17\u0E48\u0E2D\u0E07\u0E40\u0E17\u0E35\u0E48\u0E22\u0E27", "\u0E40\u0E17\u0E35\u0E48\u0E22\u0E27\u0E43\u0E19\u0E1D\u0E31\u0E19\u0E2B\u0E25\u0E31\u0E07\u0E40\u0E01\u0E29\u0E35\u0E22\u0E13 \u0E17\u0E31\u0E49\u0E07\u0E43\u0E19\u0E41\u0E25\u0E30\u0E15\u0E48\u0E32\u0E07\u0E1B\u0E23\u0E30\u0E40\u0E17\u0E28"], ["\u0E2B\u0E19\u0E35\u0E49\u0E17\u0E35\u0E48\u0E22\u0E31\u0E07\u0E40\u0E2B\u0E25\u0E37\u0E2D \u0E13 \u0E27\u0E31\u0E19\u0E40\u0E01\u0E29\u0E35\u0E22\u0E13", "\u0E1C\u0E48\u0E2D\u0E19\u0E1A\u0E49\u0E32\u0E19 \u0E1C\u0E48\u0E2D\u0E19\u0E23\u0E16 \u0E2B\u0E19\u0E35\u0E49\u0E2D\u0E37\u0E48\u0E19 \u0E46"], ["\u0E2D\u0E37\u0E48\u0E19 \u0E46", "\u0E17\u0E38\u0E19\u0E01\u0E32\u0E23\u0E28\u0E36\u0E01\u0E29\u0E32\u0E25\u0E39\u0E01\u0E2B\u0E25\u0E32\u0E19 \u0E2F\u0E25\u0E2F"]];
+  const RSDEF = { L: Array(9).fill(0), M: Array(9).fill(0), sp: Array(5).fill(0), R: "", Life: 85, I: 3, D: "", mt: "m" };
+  let RS = JSON.parse(JSON.stringify(RSDEF));
+  try {
+    const d = JSON.parse(localStorage.getItem("rw-rs2"));
+    if (d && Array.isArray(d.L)) RS = Object.assign(JSON.parse(JSON.stringify(RSDEF)), d);
+  } catch (e) {
   }
-  $('W').readOnly = wLink; $('wBox').classList.toggle('linked', wLink); $('wHint').hidden = !P2.eOn;
-  $('wHint').textContent = wLink ? 'มาจากรายการค่าใช้จ่ายด้านบน' : `ใส่เอง · รายการค่าใช้จ่ายรวม ${fmt(S.exp.reduce((s, e) => s + num(e[1]), 0))} บาท`;
-  if (wLink) sumExp();
-  $('manualRisk').hidden = on;
-  $('ddIn').value = P2.dd; $('sdIn').value = P2.sd; $('tgtAge').value = P2.tgt;
-  const k = risk();
-  $('riskNote').textContent = on ? `ใช้ค่าจากพอร์ตที่ใส่เอง: ${k.sevT} ${pc(k.dd)} · ความผันผวน (SD) ประมาณ ${pc(k.sd)} ต่อปี (ประมาณจาก ปีแย่ ≈ เฉลี่ย − 1 SD)` : 'ยังไม่ได้ใส่สินทรัพย์ลงทุนเอง จึงใช้ Max DD และ SD ที่กรอกด้านบน กับผลตอบแทนคาดหวังในส่วนที่ 1 · ติ๊ก "ใส่สินทรัพย์ลงทุนเอง" เพื่อคำนวณจากพอร์ต';
-  run();
-}
-
-/* ---- SORR ---- */
-const yrsOf = s => s.depleted ? s.n / s.ppy : Infinity;
-const ageTxt = s => s.depleted ? fmt(s.ageOut, 1) + ' ปี' : 'เกิน 100 ปี';
-
-$('atb').addEventListener('input', e => {
-  const tr = e.target.closest('tr'), f = e.target.dataset.f; if (!tr || !f) return;
-  const a = P2.assets[+tr.dataset.i];
-  if (f === 'n') a.n = e.target.value; else if (f === 'w') a.w = e.target.value; else { const j = +f[1]; a.r[j] = e.target.value; e.target.classList.toggle('neg', n2(e.target.value) < 0); }
-  p2save(); calcPort();
-});
-$('atb').addEventListener('click', e => { const d = e.target.dataset.del; if (d == null) return; P2.assets.splice(+d, 1); p2save(); renderRows(); calcPort(); });
-$('rules').addEventListener('change', e => { const k = e.target.dataset.rule; if (!k) return; P2.rules[k] = e.target.checked; p2save(); calcPort(); });
-$('fillBond').onclick = () => { const b = P2.assets.find(a => a.k === 'bond'); if (!b) return;
-  b.w = Math.max(0, Math.round((Math.max(0, n2(b.w)) + 100 - port.sum) * 100) / 100); p2save(); renderRows(); calcPort(); };
-$('addAsset').onclick = () => { P2.seq = (P2.seq || 0) + 1; const extra = P2.assets.filter(a => !a.k).length;
-  P2.assets.push({ n: `สินทรัพย์ใหม่ ${P2.seq}`, r: [0, 0, 0], w: 0, c: EXTRA_C[extra % EXTRA_C.length] });
-  p2save(); renderRows(); calcPort(); const inp = $('atb').querySelector('tr:last-child .nmin'); if (inp) { inp.focus(); inp.select(); } };
-$('resetR').onclick = () => { P2.assets.forEach(a => { const b = BASE.find(x => x.k && x.k === a.k); if (b) a.r = b.r.slice(); }); p2save(); renderRows(); calcPort(); };
-$('clearW').onclick = () => { P2.assets.forEach(a => a.w = 0); p2save(); renderRows(); calcPort(); };
-const goTo = id => $(id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-$('usePort').addEventListener('change', e => {
-  const on = e.target.checked;
-  if (on) P2.manualRate = S.rate; else { S.rate = P2.manualRate ?? DEF.rate; $('rate').value = S.rate; }
-  P2.pOn = on; p2save(); calcPort(); if (on) goTo('secPort');
-});
-$('useExpT').addEventListener('change', e => {
-  const on = e.target.checked;
-  if (on) P2.manualW = S.W; else { S.W = P2.manualW ?? DEF.W; $('W').value = fmt(S.W); }
-  P2.eOn = on; p2save(); syncRate(); if (on) goTo('secExpB');
-});
-$('useSorr').addEventListener('change', e => { P2.sOn = e.target.checked; p2save(); syncRate(); if (P2.sOn) goTo('secMc'); });
-$('rOwn').addEventListener('change', e => { P2.rOwn = e.target.checked; p2save(); syncRate(); if (P2.rOwn) $('rate').focus(); });
-$('wOwn').addEventListener('change', e => { P2.wOwn = e.target.checked; p2save(); syncRate(); if (P2.wOwn) $('W').focus(); });
-$('ddIn').addEventListener('input', e => { P2.dd = e.target.value; p2save(); run(); });
-$('sdIn').addEventListener('input', e => { P2.sd = e.target.value; p2save(); run(); });
-$('tgtAge').addEventListener('input', e => { P2.tgt = e.target.value; p2save(); mc(); });
-$('reroll').onclick = () => { P2.seed = (Math.random() * 2 ** 31) | 0; p2save(); mc(); };
-
-/* ---- สุ่ม 30 สถานการณ์ ---- */
-function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-const gmean = rs => rs.length ? (Math.pow(rs.reduce((p, r) => p * (1 + r), 1), 1 / rs.length) - 1) * 100 : 0;
-let MC = null;
-function mc() {
-  if (!P2.sOn || !LAST) return;
-  const avg = S.rate / 100, sd = risk().sd / 100, rnd = mulberry(P2.seed), ppy = R.ppy, tgt = n2(P2.tgt) || 85;
-  const nrm = () => { let u = 0, v = 0; while (!u) u = rnd(); while (!v) v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
-  $('mcDd').value = risk().dd.toLocaleString('th-TH', { maximumFractionDigits: 2 }); $('mcAvg').value = (S.rate).toLocaleString('th-TH', { maximumFractionDigits: 2 }); $('mcSd').value = (sd * 100).toLocaleString('th-TH', { maximumFractionDigits: 2 });
-  const NS = 30, HZ = 40, NC = 5, GAP = 5, dd = risk().dd / 100, toPer = r => ppy === 1 ? r : Math.pow(1 + r, 1 / 12) - 1;
-  const target = Math.pow(1 + avg, HZ);
-  const paths = [];
-  for (let i = 0; i < NS; i++) {
-    let cy; // 5 crisis years, at least GAP years apart, anywhere in 1..HZ
-    do { cy = Array.from({ length: NC }, () => 1 + Math.floor(rnd() * HZ)).sort((a, b) => a - b); } while (cy.some((v, j) => j && v - cy[j - 1] < GAP));
-    const noise = Array.from({ length: HZ }, () => sd * nrm());
-    const build = c => noise.map((z, j) => cy.includes(j + 1) ? dd : Math.max(-0.95, avg + z + c));
-    const prod = c => build(c).reduce((p, r) => p * (1 + r), 1);
-    let lo = -1, hi = 2; for (let t = 0; t < 80; t++) { const m = (lo + hi) / 2; if (prod(m) < target) lo = m; else hi = m; }
-    const yr = build((lo + hi) / 2), per = yr.map(toPer), perAvg = toPer(avg);
-    const s = calcWithdrawal({ ...LAST, rateAt: k => { const j = Math.ceil(k / ppy) - 1; return j < HZ ? per[j] : perAvg; } });
-    paths.push({ id: i + 1, s, yr, cy, avg5: gmean(yr.slice(0, 5)), avgAll: gmean(yr), yrs: yrsOf(s), age: s.depleted ? s.ageOut : Infinity });
-  }
-  const flat = calcWithdrawal({ ...LAST, rateAt: () => toPer(avg) });
-  const sorted = paths.slice().sort((a, b) => a.age - b.age);
-  const ok = paths.filter(p => p.age >= tgt).length, base = flat;
-  MC = { paths, sorted, ok, tgt, avg: S.rate, sd: sd * 100, dd: dd * 100, flat, HZ, NS };
-  const pct = c => Math.round(c / NS * 100) + '%';
-  const fAge = base.depleted ? base.ageOut : Infinity, earlier = paths.filter(p => p.age < fAge - 0.05).length;
-  MC.earlier = earlier;
-  $('mcHead').classList.toggle('warn', earlier >= NS / 2);
-  $('mcLab').textContent = `ถ้าได้ผลตอบแทน ${pc(S.rate)} เท่ากันทุกปี เงินหมดเมื่ออายุ ${ageTxt(base)} แต่จาก ${NS} สถานการณ์ที่ผลตอบแทนเฉลี่ยเท่ากัน เงินหมดเร็วกว่านั้น`;
-  $('mcBig').textContent = `${earlier} สถานการณ์ (${pct(earlier)})`;
-  $('mcSub').textContent = `เงินอยู่ถึงอายุเป้าหมาย ${fmt(tgt)} ปี ได้ ${ok} จาก ${NS} สถานการณ์ (${pct(ok)})` ;
-  const at = p => p.age === Infinity ? 'เกิน 100 ปี' : fmt(p.age, 1) + ' ปี';
-  const med = sorted[NS / 2 - 1], med2 = sorted[NS / 2];
-  const medAge = (med.age === Infinity || med2.age === Infinity) ? (med.age === Infinity ? Infinity : med.age) : (med.age + med2.age) / 2;
-  const cardM = (cls, t, v, sub) => `<div class="${cls}"><span>${t}</span><b>${v}</b><small>${sub}</small></div>`;
-  $('mcCards').innerHTML = cardM('k2', 'เงินหมดเร็วสุด', at(sorted[0]), `สถานการณ์ #${sorted[0].id} · วิกฤตปีที่ ${sorted[0].cy.join(', ')}`)
-    + cardM('k3', 'ค่ากลาง (Median)', medAge === Infinity ? 'เกิน 100 ปี' : fmt(medAge, 1) + ' ปี', 'ครึ่งหนึ่งของสถานการณ์เงินหมดก่อนอายุนี้')
-    + cardM('k1', 'เงินอยู่นานสุด', at(sorted[NS - 1]), `สถานการณ์ #${sorted[NS - 1].id} · วิกฤตปีที่ ${sorted[NS - 1].cy.join(', ')}`);
-  const early = paths.filter(p => p.cy[0] <= 5), later = paths.filter(p => p.cy[0] > 5);
-  const mAge = arr => { const f = arr.filter(p => isFinite(p.age)); return f.length === arr.length && f.length ? f.reduce((t, p) => t + p.age, 0) / f.length : null; };
-  let txt = `ผลตอบแทนเฉลี่ยตลอด ${HZ} ปีเท่ากันทุกสถานการณ์ ต่างกันแค่ "ช่วงเวลา" ที่เจอวิกฤต ${NC} ครั้ง (ครั้งละ ${pc(dd * 100)}) และปีปกติที่ขึ้นลงต่างกัน`;
-  if (early.length && later.length) { const ea = mAge(early), la = mAge(later);
-    txt += ` · ${early.length} สถานการณ์ที่เจอวิกฤตครั้งแรกภายใน 5 ปีแรกหลังเกษียณ เงินหมดเร็วกว่า` + (ea !== null && la !== null ? ` (เฉลี่ยอายุ ${fmt(ea, 1)} ปี เทียบกับ ${fmt(la, 1)} ปี ของ ${later.length} สถานการณ์ที่วิกฤตครั้งแรกมาหลังปีที่ 5)` : ''); }
-  txt += ` · เงินหมดเร็วสุดกับช้าสุดห่างกัน ${isFinite(sorted[NS - 1].age) && isFinite(sorted[0].age) ? fmt(sorted[NS - 1].age - sorted[0].age, 1) + ' ปี' : 'มากกว่า ' + fmt(100 + R.ageRet - sorted[0].age, 0) + ' ปี'} ทั้งที่ผลตอบแทนเฉลี่ยเท่ากัน นี่คือ Sequence of Return Risk`;
-  $('mcInsight').textContent = txt;
-  $('mcTbl').tBodies[0].innerHTML = sorted.map((p, i) => `<tr class="${p.age < tgt ? 'hi' : ''}"><td>${i + 1}</td><td>#${p.id}</td><td>${p.cy.join(', ')}</td><td>${pc(p.avg5)}</td><td>${pc(p.avgAll)}</td><td class="${p.age < tgt ? 'no' : 'ok'}">${at(p)}</td></tr>`).join('');
-  drawMc();
-}
-const mv = $('mcChart');
-function drawMc() {
-  if (!MC || $('secMc').hidden) return;
-  const W = mv.clientWidth, H = mv.clientHeight; if (!W || !H) return;
-  const sm = W < 520, L = sm ? 44 : 64, Rp = 16, T = 18, B = 30, ppy = R.ppy, a0 = R.ageRet;
-  const fin = MC.paths.filter(p => isFinite(p.age)).map(p => p.age);
-  const a1 = Math.min(a0 + 100, Math.max(MC.tgt + 3, (fin.length ? Math.max(...fin) : a0 + 40) + 2, isFinite(yrsOf(MC.flat)) ? MC.flat.ageOut + 2 : 0));
-  const maxB = Math.max(1, ...MC.paths.map(p => { let m = 0; for (const r of p.s.rows) if (a0 + r.n / ppy <= a1 && r.bal > m) m = r.bal; return m; }), ...MC.flat.rows.filter(r => a0 + r.n / ppy <= a1).map(r => r.bal));
-  const x = a => L + (Math.min(a, a1) - a0) / (a1 - a0) * (W - L - Rp), y = v => T + (1 - Math.min(Math.max(v, 0), maxB) / maxB) * (H - T - B);
-  let g = '';
-  const step = maxB > 8e6 ? 2e6 : maxB > 4e6 ? 1e6 : maxB > 1.5e6 ? 5e5 : maxB > 4e5 ? 1e5 : 5e4;
-  for (let v = 0; v <= maxB; v += step) g += `<line x1="${L}" x2="${W - Rp}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="var(--mute)">${v >= 1e6 ? fmt(v / 1e6, v % 1e6 ? 1 : 0) + ' ล.' : fmt(v / 1e3) + 'K'}</text>`;
-  const sp = a1 - a0, ast = sp > 30 ? 10 : sp > 12 ? 5 : sp > 5 ? 2 : 1;
-  for (let a = Math.ceil(a0 / ast) * ast; a <= a1; a += ast) g += `<text x="${x(a)}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--mute)">${sm ? a : 'อายุ ' + a}</text>`;
-  if (MC.tgt > a0 && MC.tgt <= a1) g += `<line x1="${x(MC.tgt)}" x2="${x(MC.tgt)}" y1="${T}" y2="${H - B}" stroke="var(--peachd)" stroke-dasharray="4 4"/><text x="${x(MC.tgt) - 6}" y="${T + 12}" text-anchor="end" font-size="12" fill="var(--peachd)">เป้าหมาย ${fmt(MC.tgt)} ปี</text>`;
-  const line = (s, c, w, dash) => { const pts = s.rows.filter(r => (r.n % ppy === 0 || r === s.rows.at(-1)) && a0 + r.n / ppy <= a1 + 1 / ppy).map(r => `${x(a0 + r.n / ppy).toFixed(1)},${y(r.bal).toFixed(1)}`);
-    return `<polyline points="${pts.join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"${dash ? ' stroke-dasharray="6 5"' : ''}/>`; };
-  const worst = MC.sorted[0], best = MC.sorted[MC.NS - 1];
-  for (const p of MC.paths) if (p !== worst && p !== best) g += line(p.s, '#c9bfe6', 1.4);
-  g += line(MC.flat, 'var(--ink)', 2, true) + line(best.s, 'var(--mintd)', 2.8) + line(worst.s, '#c2415a', 2.8);
-  if (isFinite(worst.age)) g += `<circle cx="${x(worst.age)}" cy="${y(0)}" r="6" fill="#c2415a" stroke="var(--card)" stroke-width="2"/>`;
-  mv.innerHTML = g;
-}
-new ResizeObserver(drawMc).observe(mv);
-
-for (const id of ['dl1', 'dl2']) $(id).onclick = e => exportXlsx(e.currentTarget);
-const ro = new ResizeObserver(draw); ro.observe(svg);
-
-/* ================= แท็บ: มูลค่ารายได้คงที่ ================= */
-const PVDEF = { P: 5000, R: 60, L: 85, I: 3, D: 3, M: 'm' };
-let PV = { ...PVDEF }, TAB = 'r';
-try { const d = JSON.parse(localStorage.getItem('rw-pv')); if (d) PV = Object.assign({ ...PVDEF }, d); } catch (e) {}
-try { TAB = localStorage.getItem('rw-tab') || 'r'; } catch (e) {}
-const pvSave = () => { try { localStorage.setItem('rw-pv', JSON.stringify(PV)); localStorage.setItem('rw-tab', TAB); } catch (e) {} };
-function setTab(t) {
-  TAB = ['r', 'w', 'p'].includes(t) ? t : 'r'; pvSave();
-  $('tabR').hidden = TAB !== 'r'; $('tabW').hidden = TAB !== 'w'; $('tabP').hidden = TAB !== 'p';
-  for (const [id, k] of [['tabBtnR', 'r'], ['tabBtnW', 'w'], ['tabBtnP', 'p']]) $(id).setAttribute('aria-selected', TAB === k);
-  if (TAB === 'r') rsRun();
-  setTimeout(markAll);
-  if (TAB === 'w') { draw(); if (P2.sOn) drawMc(); } else pvRun();
-}
-function pvFill() {
-  $('pvP').value = fmt(PV.P); $('pvR').value = PV.R; $('pvL').value = PV.L; $('pvI').value = PV.I; $('pvD').value = PV.D;
-  for (const b of $('pvM').children) b.setAttribute('aria-pressed', b.dataset.v === PV.M);
-}
-function pvRun() {
-  const P = num(PV.P), R = Math.round(num(PV.R)), L = Math.round(num(PV.L)), i = num(PV.I) / 100, d = num(PV.D) / 100, N = L - R;
-  const lump = PV.M === 'l';
-  $('pvDBox').hidden = !lump;
-  if (!(P > 0) || !(N > 0)) { $('pvLab').textContent = ''; $('pvBig').textContent = '–'; $('pvSub').textContent = !(N > 0) ? 'อายุขัยต้องมากกว่าอายุเกษียณ' : 'กรอกรายได้คงที่ต่อเดือน'; $('pvK').innerHTML = ''; $('pvBars').innerHTML = ''; $('pvHow').textContent = ''; return; }
-  // ปีที่ t (t = 0..N-1) นับจากวันเกษียณ: ได้ P บาท/เดือนเท่าเดิม แต่ค่าเงินจริง = P / (1+i)^t
-  const rows = Array.from({ length: N }, (_, t) => ({ t, age: R + t, real: P / Math.pow(1 + i, t), pv: 12 * P / Math.pow(1 + d, t) }));
-  const avgReal = rows.reduce((s, r) => s + r.real, 0) / N, lastReal = rows[N - 1].real, npv = rows.reduce((s, r) => s + r.pv, 0);
-  const total = 12 * P * N;
-  if (!lump) {
-    $('pvLab').textContent = `ได้ ${fmt(P)} บาท/เดือนคงที่ ตั้งแต่อายุ ${R} ถึง ${L} ปี มีค่าเท่ากับเงินที่ปรับตามเงินเฟ้อเฉลี่ยเดือนละ`;
-    $('pvBig').textContent = fmt(avgReal) + ' บาท';
-    $('pvSub').textContent = `(ค่าเงิน ณ วันเกษียณ) หรือประมาณ ${fmt(avgReal / P * 100)}% ของตัวเลขที่ได้รับ เพราะเงินเฟ้อ ${pc(num(PV.I))} ต่อปีทำให้ค่าเงินลดลงทุกปี`;
-    $('pvK').innerHTML = [[fmt(P) + ' บาท', 'ค่าจริงปีแรก (อายุ ' + R + ')'], [fmt(rows[Math.min(9, N - 1)].real) + ' บาท', `ค่าจริงปีที่ ${Math.min(10, N)} (อายุ ${rows[Math.min(9, N - 1)].age})`], [fmt(lastReal) + ' บาท', `ค่าจริงปีสุดท้าย (อายุ ${L - 1})`], [N + ' ปี', 'จำนวนปีที่ได้รับ']]
-      .map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
-    $('pvHow').textContent = `วิธีคิด: ปีที่ t หลังเกษียณ (t = 0 ถึง ${N - 1}) เงิน ${fmt(P)} บาทมีค่าจริงเท่ากับ ${fmt(P)} ÷ (1 + ${pc(num(PV.I))})^t แล้วเฉลี่ยทุกปี ได้ ${fmt(avgReal)} บาท/เดือน คือถ้าวางแผนค่าใช้จ่ายแบบปรับตามเงินเฟ้อ รายได้ก้อนนี้ช่วยได้เท่ากับค่าใช้จ่ายเดือนละ ${fmt(avgReal)} บาท (ราคา ณ วันเกษียณ) ไม่ใช่ ${fmt(P)} บาท`;
-  } else {
-    $('pvLab').textContent = `ได้ ${fmt(P)} บาท/เดือนคงที่ ตั้งแต่อายุ ${R} ถึง ${L} ปี คิดเป็นเงินก้อน (NPV) ณ วันเกษียณ`;
-    $('pvBig').textContent = fmt(npv) + ' บาท';
-    $('pvSub').textContent = `คิดลดด้วย ${pc(num(PV.D))} ต่อปี เทียบกับรับรวมทั้งหมด ${fmt(total)} บาท (ตัวเลขยังไม่หักผลของเวลา)`;
-    $('pvK').innerHTML = [[fmt(total) + ' บาท', `รับรวม ${N} ปี (ไม่คิดลด)`], [fmt(npv) + ' บาท', 'มูลค่า ณ วันเกษียณ (NPV)'], [fmt(npv / total * 100) + '%', 'NPV เทียบกับรับรวม'], [N + ' ปี', 'จำนวนปีที่ได้รับ']]
-      .map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
-    $('pvHow').textContent = `วิธีคิด: NPV = Σ 12 × ${fmt(P)} ÷ (1 + ${pc(num(PV.D))})^t สำหรับ t = 0 ถึง ${N - 1} (รับต้นปี คิดเป็นรายปี) คือเงินก้อนที่ต้องมี ณ วันเกษียณ ถ้าจะจ่ายตัวเองเดือนละ ${fmt(P)} บาทคงที่ไปจนอายุ ${L} ปี โดยเงินที่เหลือได้ผลตอบแทน ${pc(num(PV.D))} ต่อปี ใช้นำไปรวมกับเงินก้อนอื่นในวันเกษียณได้`;
-  }
-  // แถบเทียบรายปี (ทุก 5 ปี + ปีสุดท้าย)
-  const pick = rows.filter(r => r.t % 5 === 0 || r.t === N - 1);
-  const mx = lump ? 12 * P : P;
-  $('pvBarsH').textContent = lump ? 'มูลค่า ณ วันเกษียณของเงินที่ได้แต่ละปี' : 'ค่าจริงของเงินที่ได้แต่ละปี';
-  $('pvBarsN').textContent = lump ? `แถบส้ม = รับจริงปีละ ${fmt(12 * P)} บาท · แถบม่วง = มูลค่าเมื่อคิดลดกลับมาวันเกษียณ` : `แถบส้ม = ตัวเลขที่ได้รับ ${fmt(P)} บาท/เดือน · แถบม่วง = ค่าจริงหลังเงินเฟ้อ`;
-  $('pvBars').innerHTML = pick.map(r => { const v = lump ? r.pv : r.real;
-    return `<div class="bar"><span>อายุ ${r.age}</span><div class="tr"><i class="nom" style="width:100%"></i><i class="real" style="width:${(v / mx * 100).toFixed(1)}%"></i></div><b>${fmt(v)}</b></div>`; }).join('');
-}
-$('pvf').addEventListener('input', e => { const t = e.target, k = { pvP: 'P', pvR: 'R', pvL: 'L', pvI: 'I', pvD: 'D' }[t.id]; if (!k) return;
-  PV[k] = k === 'P' ? num(t.value) : t.value; if (k === 'P') { const p = t.value.length - t.selectionStart; t.value = fmt(num(t.value)); try { t.setSelectionRange(t.value.length - p, t.value.length - p) } catch (e) {} } pvSave(); pvRun(); });
-$('pvM').addEventListener('click', e => { const v = e.target.dataset.v; if (!v) return; PV.M = v; pvSave(); pvFill(); pvRun(); });
-armReset($('pvReset'), '↺ ล้างค่า', () => { PV = { ...PVDEF }; pvSave(); pvFill(); pvRun(); });
-for (const b of document.querySelectorAll('.tabs:not(.sub) button')) b.onclick = () => { setTab(b.dataset.t); };
-
-
-/* ================= แท็บ: เงินที่มีในวันเกษียณ ================= */
-const SRC = [
-  ['กองทุนสำรองเลี้ยงชีพ (PVD)', 'เงินสะสม + เงินสมทบ + ผลประโยชน์'],
-  ['เงินชดเชยตามกฎหมาย', 'ทำงาน 20 ปีขึ้นไป ได้ 400 วันของค่าจ้างล่าสุด'],
-  ['ประกันสังคม (กรณีชราภาพ)', 'บำนาญรายเดือน หรือ บำเหน็จก้อนเดียว'],
-  ['กองทุนลดหย่อนภาษี', 'RMF / SSF / ThaiESG'],
-  ['เงินฝาก / สลากออมทรัพย์', 'ออมทรัพย์ ฝากประจำ สลากออมสิน ธ.ก.ส.'],
-  ['ประกันบำนาญ / สะสมทรัพย์', 'เงินครบกำหนด หรือ บำนาญรายปี'],
-  ['หุ้น / หุ้นกู้ / กองทุนรวม', 'พอร์ตลงทุนส่วนตัว และเงินปันผล'],
-  ['อสังหาฯ ให้เช่า / ที่ดิน', 'ค่าเช่ารายเดือน หรือ มูลค่าหากขาย'],
-  ['อื่น ๆ', 'ธุรกิจส่วนตัว เงินจากลูกหลาน ฯลฯ']];
-const SPN = [['บ้าน / รถ', 'ซ่อมแซม ปรับปรุงบ้าน เปลี่ยนรถ'], ['ค่ารักษา / เบี้ยประกัน', 'เบี้ยประกันสุขภาพที่แพงขึ้นตามอายุ และค่ารักษาโรคร้าย'], ['ท่องเที่ยว', 'เที่ยวในฝันหลังเกษียณ ทั้งในและต่างประเทศ'], ['หนี้ที่ยังเหลือ ณ วันเกษียณ', 'ผ่อนบ้าน ผ่อนรถ หนี้อื่น ๆ'], ['อื่น ๆ', 'ทุนการศึกษาลูกหลาน ฯลฯ']];
-const RSDEF = { L: Array(9).fill(0), M: Array(9).fill(0), sp: Array(5).fill(0), R: '', Life: '', I: 3, D: '', mt: 'm' };
-let RS = JSON.parse(JSON.stringify(RSDEF));
-try { const d = JSON.parse(localStorage.getItem('rw-rs2')); if (d && Array.isArray(d.L)) RS = Object.assign(JSON.parse(JSON.stringify(RSDEF)), d); } catch (e) {}
-const rsSave = () => { try { localStorage.setItem('rw-rs2', JSON.stringify(RS)) } catch (e) {} };
-const mIn = (k, i, v) => `<input inputmode="numeric" data-g="${k}" data-i="${i}" value="${v ? fmt(v) : ''}" placeholder="0" aria-label="${k}">`;
-function rsFill() {
-  $('srcT').tBodies[0].innerHTML = SRC.map(([n, s], i) => `<tr><td class="no">${i + 1}</td><td>${n}<small>${s}</small></td><td class="in">${mIn('L', i, RS.L[i])}</td><td class="in">${mIn('M', i, RS.M[i])}</td></tr>`).join('');
-  $('spT').tBodies[0].innerHTML = SPN.map(([n, s], i) => `<tr><td class="no">${i + 1}</td><td>${n}<small>${s}</small></td><td class="in">${mIn('sp', i, RS.sp[i])}</td></tr>`).join('');
-  $('rsR').value = RS.R; $('rsL').value = RS.Life; $('rsI').value = RS.I; $('rsD').value = RS.D;
-  for (const b of $('rsM').children) b.setAttribute('aria-pressed', b.dataset.v === RS.mt);
-}
-// มูลค่ารายได้คงที่ เป็นเงินก้อน ณ วันเกษียณ (สูตรเดียวกับแท็บมูลค่ารายได้คงที่)
-function fixedValue(P, R, L, infl, disc, mt) {
-  const N = Math.round(L) - Math.round(R); if (!(P > 0) || !(N > 0)) return { v: 0, N: Math.max(N, 0), avg: 0 };
-  let sr = 0, sp = 0; for (let t = 0; t < N; t++) { sr += P / Math.pow(1 + infl, t); sp += 12 * P / Math.pow(1 + disc, t); }
-  const avg = sr / N; return { v: mt === 'l' ? sp : avg * 12 * N, N, avg };
-}
-let RSR = null;
-function rsRun() {
-  const L = RS.L.reduce((s, v) => s + num(v), 0), M = RS.M.reduce((s, v) => s + num(v), 0), SP = RS.sp.reduce((s, v) => s + num(v), 0);
-  const dRate = String(RS.D ?? '').trim() === '' ? num(RS.I) : num(RS.D);
-  const blankR = String(RS.R ?? '').trim() === '', blankL = String(RS.Life ?? '').trim() === '';
-  const effR = blankR ? 60 : num(RS.R), effL = blankL ? 85 : num(RS.Life);
-  const fv = fixedValue(M, effR, effL, num(RS.I) / 100, dRate / 100, RS.mt);
-  const B = L + fv.v, D = B - SP;
-  RSR = { L, M, SP, fv, B, D };
-  $('rsDBox').hidden = RS.mt !== 'l';
-  $('srcL').textContent = fmt(L); $('srcM').textContent = fmt(M);
-  $('spSum').textContent = fmt(SP) + ' บาท';
-  $('fiHint').textContent = !(M > 0) ? 'ยังไม่มีรายได้ต่อเดือนในข้อ 1–9' : !(fv.N > 0) ? `รายได้ต่อเดือนคงที่รวม ${fmt(M)} บาท · อายุขัยต้องมากกว่าอายุเกษียณ`
-    : `รายได้ต่อเดือนคงที่รวม ${fmt(M)} บาท (ข้อ 1–9) ไม่เพิ่มตามเงินเฟ้อ ตีเป็นเงินก้อนเพื่อนำไปรวมในทุนที่มีแล้ว` + (blankR || blankL ? ` · ตอนนี้คิดจากอายุ ${effR}–${effL} ปี แก้อายุได้ด้านล่าง` : '');
-  $('fiLab').textContent = fv.N > 0 && M > 0 ? (RS.mt === 'l' ? `NPV ${fv.N} ปี คิดลด ${pc(dRate)}` : `${fmt(fv.avg)} × 12 × ${fv.N} ปี (≈ ${fmt(fv.avg / M * 100)}%)`) : 'มูลค่ารายได้คงที่';
-  $('fiVal').textContent = fmt(fv.v) + ' บาท';
-  const empty = !(L > 0) && !(M > 0) && !(SP > 0);
-  $('eqB').textContent = empty ? '–' : fmt(B); $('eqBs').textContent = `เงินก้อน ${fmt(L)} + รายได้คงที่ตีเป็นเงินก้อน ${fmt(fv.v)}`;
-  $('eqS').textContent = empty ? '–' : fmt(SP); $('eqD').textContent = empty ? '–' : fmt(D);
-  $('eqD').style.color = D < 0 ? '#c2415a' : '';
-  $('eqNote').textContent = empty ? 'กรอกเงินก้อนหรือรายได้ต่อเดือนในตารางทุนที่มีแล้ว และทุนพิเศษ ผลจะคำนวณให้ทันที' : D < 0 ? 'ทุนพิเศษมากกว่าเงินที่มี ลองทบทวนทุนพิเศษ หรือหาเงินก้อนเพิ่ม' : `กด "ส่งค่าไปใช้ในโปรแกรมถอนเงิน" เพื่อใช้ ${fmt(D)} บาท เป็น "เงินรวมวันเกษียณ" และเงินเฟ้อ ${pc(num(RS.I))} ในแท็บประมาณการถอนเงิน`;
-}
-for (const id of ['srcT', 'spT']) $(id).addEventListener('input', e => { const t = e.target, g = t.dataset.g; if (!g) return;
-  const p = t.value.length - t.selectionStart; RS[g][+t.dataset.i] = num(t.value); t.value = num(t.value) ? fmt(num(t.value)) : t.value.replace(/[^\d]/g, '');
-  try { t.setSelectionRange(Math.max(0, t.value.length - p), Math.max(0, t.value.length - p)) } catch (e) {} rsSave(); rsRun(); });
-for (const [id, k] of [['rsR', 'R'], ['rsL', 'Life'], ['rsI', 'I'], ['rsD', 'D']]) $(id).addEventListener('input', e => { RS[k] = e.target.value; rsSave(); rsRun(); });
-$('rsM').addEventListener('click', e => { const v = e.target.dataset.v; if (!v) return; RS.mt = v; rsSave(); rsFill(); rsRun(); });
-armReset($('rsReset'), '↺ ล้างค่า', () => { RS = JSON.parse(JSON.stringify(RSDEF)); rsSave(); rsFill(); rsRun(); });
-function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 4000); }
-$('rsSend').onclick = () => {
-  if (!RSR || RSR.D <= 0) { toast('เงินใช้จ่ายประจำวันต้องมากกว่า 0 ก่อนส่งค่า'); return; }
-  S.P = Math.round(RSR.D); S.infl = num(RS.I); $('P').value = fmt(S.P); $('infl').value = S.infl;
-  setTab('w'); run(); window.scrollTo({ top: 0 });
-  toast(`ใส่เงินรวมวันเกษียณ ${fmt(S.P)} บาท และเงินเฟ้อ ${pc(S.infl)} ให้แล้ว`);
-};
-
-
-/* ===== ค่าตัวอย่าง: ช่องที่ยังเป็นค่าตัวอย่างแสดงสีจาง ===== */
-const nrm = v => { const s = String(v ?? '').replace(/,/g, '').trim(); return s === '' ? '' : String(+s); };
-function markEx(el) { if (!el || !el.dataset || el.dataset.ex === undefined) return; el.classList.toggle('ex', !el.readOnly && el.value !== '' && nrm(el.value) === nrm(el.dataset.ex)); }
-function markAll() { for (const el of document.querySelectorAll('input[data-ex]')) markEx(el); }
-document.addEventListener('input', e => setTimeout(() => markEx(e.target)), true);
-document.addEventListener('change', () => setTimeout(markAll), true);
-document.addEventListener('click', () => setTimeout(markAll), true);
-document.addEventListener('focusin', e => { if (e.target.classList && e.target.classList.contains('ex')) setTimeout(() => { try { e.target.select() } catch (x) {} }); });
-new MutationObserver(() => markAll()).observe(document.getElementById('exp'), { childList: true });
-new MutationObserver(() => markAll()).observe(document.getElementById('atb'), { childList: true });
-
-fillForm(); renderRows(); renderRules(); calcPort(); pvFill(); rsFill(); setTab(TAB); markAll();
+  if (String((_a = RS.Life) != null ? _a : "").trim() === "") RS.Life = 85;
+  const rsSave = () => {
+    try {
+      localStorage.setItem("rw-rs2", JSON.stringify(RS));
+    } catch (e) {
+    }
+  };
+  const mIn = (k, i, v) => '<input inputmode="numeric" data-g="'.concat(k, '" data-i="').concat(i, '" value="').concat(v ? fmt(v) : "", '" placeholder="0" aria-label="').concat(k, '">');
+  let RSR = null;
+  for (const id of ["srcT", "spT"]) $(id).addEventListener("input", (e) => {
+    const t = e.target, g = t.dataset.g;
+    if (!g) return;
+    const p = t.value.length - t.selectionStart;
+    RS[g][+t.dataset.i] = num(t.value);
+    t.value = num(t.value) ? fmt(num(t.value)) : t.value.replace(/[^\d]/g, "");
+    try {
+      t.setSelectionRange(Math.max(0, t.value.length - p), Math.max(0, t.value.length - p));
+    } catch (e2) {
+    }
+    rsSave();
+    rsRun2();
+  });
+  for (const [id, k] of [["rsR", "R"], ["rsL", "Life"], ["rsI", "I"], ["rsD", "D"]]) $(id).addEventListener("input", (e) => {
+    RS[k] = e.target.value;
+    rsSave();
+    rsRun2();
+  });
+  $("rsM").addEventListener("click", (e) => {
+    const v = e.target.dataset.v;
+    if (!v) return;
+    RS.mt = v;
+    rsSave();
+    rsFill2();
+    rsRun2();
+  });
+  armReset2($("rsReset"), "\u21BA \u0E25\u0E49\u0E32\u0E07\u0E04\u0E48\u0E32", () => {
+    RS = JSON.parse(JSON.stringify(RSDEF));
+    rsSave();
+    rsFill2();
+    rsRun2();
+  });
+  $("rsSend").onclick = () => {
+    if (!RSR || RSR.D <= 0) {
+      toast2("\u0E40\u0E07\u0E34\u0E19\u0E43\u0E0A\u0E49\u0E08\u0E48\u0E32\u0E22\u0E1B\u0E23\u0E30\u0E08\u0E33\u0E27\u0E31\u0E19\u0E15\u0E49\u0E2D\u0E07\u0E21\u0E32\u0E01\u0E01\u0E27\u0E48\u0E32 0 \u0E01\u0E48\u0E2D\u0E19\u0E2A\u0E48\u0E07\u0E04\u0E48\u0E32");
+      return;
+    }
+    S.P = Math.round(RSR.D);
+    S.infl = num(RS.I);
+    $("P").value = fmt(S.P);
+    $("infl").value = S.infl;
+    setTab2("w");
+    run2();
+    window.scrollTo({ top: 0 });
+    toast2("\u0E43\u0E2A\u0E48\u0E40\u0E07\u0E34\u0E19\u0E23\u0E27\u0E21\u0E27\u0E31\u0E19\u0E40\u0E01\u0E29\u0E35\u0E22\u0E13 ".concat(fmt(S.P), " \u0E1A\u0E32\u0E17 \u0E41\u0E25\u0E30\u0E40\u0E07\u0E34\u0E19\u0E40\u0E1F\u0E49\u0E2D ").concat(pc(S.infl), " \u0E43\u0E2B\u0E49\u0E41\u0E25\u0E49\u0E27"));
+  };
+  const nrm = (v) => {
+    const s = String(v != null ? v : "").replace(/,/g, "").trim();
+    return s === "" ? "" : String(+s);
+  };
+  document.addEventListener("input", (e) => setTimeout(() => markEx2(e.target)), true);
+  document.addEventListener("change", () => setTimeout(markAll2), true);
+  document.addEventListener("click", () => setTimeout(markAll2), true);
+  document.addEventListener("focusin", (e) => {
+    if (e.target.classList && e.target.classList.contains("ex")) setTimeout(() => {
+      try {
+        e.target.select();
+      } catch (x) {
+      }
+    });
+  });
+  new MutationObserver(() => markAll2()).observe(document.getElementById("exp"), { childList: true });
+  new MutationObserver(() => markAll2()).observe(document.getElementById("atb"), { childList: true });
+  fillForm2();
+  renderRows2();
+  renderRules2();
+  calcPort2();
+  pvFill2();
+  rsFill2();
+  setTab2(TAB);
+  markAll2();
+  window.__appOk = true;
 }
 </script>
 </body>
