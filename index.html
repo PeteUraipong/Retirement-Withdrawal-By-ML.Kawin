@@ -469,12 +469,14 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const thDate = d => d.toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric' });
 const thMonth = d => d.toLocaleDateString('th-TH', { year: '2-digit', month: 'short' });
 
-const DEF = { P: 5000000, retire: '2019-10-01', age: 60, rate: 4, infl: 3, W: 25000, freq: 'Monthly', timing: 'end',
+const TODAY_ISO = (() => { const t = new Date(), p = n => String(n).padStart(2, '0'); return `${t.getFullYear()}-${p(t.getMonth() + 1)}-${p(t.getDate())}`; })();
+const DEF = { P: 5000000, retire: TODAY_ISO, age: 60, rate: 4, infl: 3, W: 25000, freq: 'Monthly', timing: 'end',
   exp: [['ค่าอาหาร', 6000], ['ค่าเดินทาง', 2000], ['ค่าท่องเที่ยว', 0], ['ค่าบริจาค', 0], ['ซื้อของเข้าบ้าน', 3000], ['Entertain', 0], ['ค่าบำรุงตัวเอง', 10000], ['เหมา', 4000]],
   ext: [] };
 let S;
 try { S = JSON.parse(localStorage.getItem('rw-state')) } catch (e) {}
 if (!S || !S.exp) S = JSON.parse(JSON.stringify(DEF));
+if (!S.retire || S.retire === '2019-10-01') S.retire = TODAY_ISO; // ค่าเริ่มต้นเดิม → วันปัจจุบัน
 const save = () => { try { localStorage.setItem('rw-state', JSON.stringify(S)) } catch (e) {} };
 
 function fillForm() {
@@ -527,7 +529,7 @@ for (const g of ['freq', 'timing']) $(g).addEventListener('click', e => { const 
 let R, LAST;
 function run() {
   save();
-  const [y, m, d] = (S.retire || '2019-10-01').split('-').map(Number);
+  const [y, m, d] = (S.retire || TODAY_ISO).split('-').map(Number);
   const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const extras = {}; for (const [n, a] of S.ext) extras[n] = (extras[n] || 0) + num(a);
   LAST = { P: S.P, retire: new Date(y, m - 1, d), today, rate: S.rate / 100, infl: S.infl / 100, W: S.W, freq: S.freq, timing: S.timing, age: S.age, extras };
@@ -1040,13 +1042,16 @@ let RSR = null;
 function rsRun() {
   const L = RS.L.reduce((s, v) => s + num(v), 0), M = RS.M.reduce((s, v) => s + num(v), 0), SP = RS.sp.reduce((s, v) => s + num(v), 0);
   const dRate = String(RS.D ?? '').trim() === '' ? num(RS.I) : num(RS.D);
-  const fv = fixedValue(M, num(RS.R), num(RS.Life), num(RS.I) / 100, dRate / 100, RS.mt);
+  const blankR = String(RS.R ?? '').trim() === '', blankL = String(RS.Life ?? '').trim() === '';
+  const effR = blankR ? 60 : num(RS.R), effL = blankL ? 85 : num(RS.Life);
+  const fv = fixedValue(M, effR, effL, num(RS.I) / 100, dRate / 100, RS.mt);
   const B = L + fv.v, D = B - SP;
   RSR = { L, M, SP, fv, B, D };
   $('rsDBox').hidden = RS.mt !== 'l';
   $('srcL').textContent = fmt(L); $('srcM').textContent = fmt(M);
   $('spSum').textContent = fmt(SP) + ' บาท';
-  $('fiHint').textContent = !(M > 0) ? 'ยังไม่มีรายได้ต่อเดือนในข้อ 1–9' : !(fv.N > 0) ? `รายได้ต่อเดือนคงที่รวม ${fmt(M)} บาท · กรอกอายุเกษียณและอายุขัย (อายุขัยต้องมากกว่าอายุเกษียณ) เพื่อตีเป็นเงินก้อน` : `รายได้ต่อเดือนคงที่รวม ${fmt(M)} บาท (ข้อ 1–9) ไม่เพิ่มตามเงินเฟ้อ ตีเป็นเงินก้อนเพื่อนำไปรวมในทุนที่มีแล้ว`;
+  $('fiHint').textContent = !(M > 0) ? 'ยังไม่มีรายได้ต่อเดือนในข้อ 1–9' : !(fv.N > 0) ? `รายได้ต่อเดือนคงที่รวม ${fmt(M)} บาท · อายุขัยต้องมากกว่าอายุเกษียณ`
+    : `รายได้ต่อเดือนคงที่รวม ${fmt(M)} บาท (ข้อ 1–9) ไม่เพิ่มตามเงินเฟ้อ ตีเป็นเงินก้อนเพื่อนำไปรวมในทุนที่มีแล้ว` + (blankR || blankL ? ` · ตอนนี้คิดจากอายุ ${effR}–${effL} ปี แก้อายุได้ด้านล่าง` : '');
   $('fiLab').textContent = fv.N > 0 && M > 0 ? (RS.mt === 'l' ? `NPV ${fv.N} ปี คิดลด ${pc(dRate)}` : `${fmt(fv.avg)} × 12 × ${fv.N} ปี (≈ ${fmt(fv.avg / M * 100)}%)`) : 'มูลค่ารายได้คงที่';
   $('fiVal').textContent = fmt(fv.v) + ' บาท';
   const empty = !(L > 0) && !(M > 0) && !(SP > 0);
