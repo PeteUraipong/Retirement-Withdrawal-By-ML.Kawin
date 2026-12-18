@@ -232,8 +232,8 @@ window.addEventListener('error',function(e){if(window.__appOk)return;if(!e.filen
   </div>
 </section>
 <section class="band" style="padding-bottom:0">
-  <div class="two">
-    <div class="card" style="display:grid;gap:12px">
+  <div class="two" id="rsTwo">
+    <div class="card" style="display:grid;gap:12px" id="fiCard">
       <div class="form-h"><h2>รายได้ต่อเดือนคงที่ คิดเป็นเงินก้อน</h2></div>
       <p class="hint" style="margin:0" id="fiHint"></p>
       <div class="row2">
@@ -969,6 +969,8 @@ function calcWithdrawal(o) {
     $("fiHint").textContent = !(M > 0) ? "\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E21\u0E35\u0E23\u0E32\u0E22\u0E44\u0E14\u0E49\u0E15\u0E48\u0E2D\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E41\u0E1A\u0E1A\u0E04\u0E07\u0E17\u0E35\u0E48" : !(fv.N > 0) ? "\u0E23\u0E32\u0E22\u0E44\u0E14\u0E49\u0E15\u0E48\u0E2D\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E04\u0E07\u0E17\u0E35\u0E48\u0E23\u0E27\u0E21 ".concat(fmt(M), " \u0E1A\u0E32\u0E17 \xB7 \u0E2D\u0E32\u0E22\u0E38\u0E02\u0E31\u0E22\u0E15\u0E49\u0E2D\u0E07\u0E21\u0E32\u0E01\u0E01\u0E27\u0E48\u0E32\u0E2D\u0E32\u0E22\u0E38\u0E40\u0E01\u0E29\u0E35\u0E22\u0E13") : "\u0E23\u0E32\u0E22\u0E44\u0E14\u0E49\u0E15\u0E48\u0E2D\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E04\u0E07\u0E17\u0E35\u0E48\u0E23\u0E27\u0E21 ".concat(fmt(M), " \u0E1A\u0E32\u0E17 \u0E44\u0E21\u0E48\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E15\u0E32\u0E21\u0E40\u0E07\u0E34\u0E19\u0E40\u0E1F\u0E49\u0E2D \u0E15\u0E35\u0E40\u0E1B\u0E47\u0E19\u0E40\u0E07\u0E34\u0E19\u0E01\u0E49\u0E2D\u0E19 \u0E13 \u0E27\u0E31\u0E19\u0E40\u0E01\u0E29\u0E35\u0E22\u0E13 (NPV) \u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E19\u0E33\u0E44\u0E1B\u0E23\u0E27\u0E21\u0E43\u0E19\u0E17\u0E38\u0E19\u0E17\u0E35\u0E48\u0E21\u0E35\u0E41\u0E25\u0E49\u0E27") + (blankR || blankL ? " \xB7 \u0E15\u0E2D\u0E19\u0E19\u0E35\u0E49\u0E04\u0E34\u0E14\u0E08\u0E32\u0E01\u0E2D\u0E32\u0E22\u0E38 ".concat(effR, "\u2013").concat(effL, " \u0E1B\u0E35 \u0E41\u0E01\u0E49\u0E2D\u0E32\u0E22\u0E38\u0E44\u0E14\u0E49\u0E14\u0E49\u0E32\u0E19\u0E25\u0E48\u0E32\u0E07") : "");
     $("fiLab").textContent = fv.N > 0 && M > 0 ? "NPV ".concat(fv.N, " \u0E1B\u0E35 \u0E04\u0E34\u0E14\u0E25\u0E14 ").concat(pc(dRate)) : "\u0E21\u0E39\u0E25\u0E04\u0E48\u0E32\u0E23\u0E32\u0E22\u0E44\u0E14\u0E49\u0E04\u0E07\u0E17\u0E35\u0E48";
     $("fiVal").textContent = fmt(fv.v) + " \u0E1A\u0E32\u0E17";
+    $("fiCard").hidden = !(M > 0);
+    $("rsTwo").classList.toggle("one", !(M > 0));
     const empty = !(L > 0) && !(M > 0) && !(SP > 0);
     $("eqB").textContent = empty ? "\u2013" : fmt(B);
     $("eqBs").textContent = "\u0E40\u0E07\u0E34\u0E19\u0E01\u0E49\u0E2D\u0E19 ".concat(fmt(L), " + \u0E23\u0E32\u0E22\u0E44\u0E14\u0E49\u0E04\u0E07\u0E17\u0E35\u0E48\u0E15\u0E35\u0E40\u0E1B\u0E47\u0E19\u0E40\u0E07\u0E34\u0E19\u0E01\u0E49\u0E2D\u0E19 ").concat(fmt(fv.v));
