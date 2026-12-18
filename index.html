@@ -118,6 +118,10 @@ button.btn.send{background:linear-gradient(120deg,var(--mint),var(--sky));font-w
 .p2bar input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--lavd)}
 .p2bar p{margin:0;font-size:14px;color:var(--ink);opacity:.8;flex:1 1 100%}
 .two.one{grid-template-columns:minmax(0,1fr)}
+.exnote{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin:-6px 0 8px}
+.exnote i{font-style:italic;color:#a59fb8;background:var(--field);border:1.5px dashed var(--fieldline);border-radius:8px;padding:0 8px}
+input.ex{color:#a59fb8!important;font-style:italic;font-weight:400!important}
+input.ex:focus{color:var(--ink)!important;font-style:normal}
 .lblrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;column-gap:8px}
 label.own{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--lavd);margin:0 0 6px;white-space:nowrap;cursor:pointer}
 label.own::before{display:none}
@@ -277,6 +281,7 @@ label.own input{flex:none;width:16px;height:16px;min-height:0;padding:0;accent-c
 <section class="band" style="padding-bottom:0" id="secPort" hidden>
   <div class="card">
     <div class="form-h"><h2>ใส่สินทรัพย์ลงทุนเอง</h2><span class="chip">✎ กรอกได้</span></div>
+    <p class="exnote"><i>50</i> สัดส่วนสีจาง = ค่าตัวอย่าง พิมพ์ทับได้เลย</p>
     <p class="hint">ใส่สัดส่วนให้รวม 100% ผลตอบแทนเฉลี่ยของพอร์ตจะใช้แทน "ผลตอบแทน" ในส่วนที่ 1 ส่วนปีแย่และปีวิกฤต (Max Drawdown) ใช้ประเมินความเสี่ยงในส่วน SORR</p>
     <div class="pfgrid">
       <div style="display:grid;gap:12px">
@@ -312,18 +317,19 @@ label.own input{flex:none;width:16px;height:16px;min-height:0;padding:0;accent-c
   <form class="card" id="f" autocomplete="off" style="background:linear-gradient(180deg,var(--butter),var(--card) 140px)">
     <div class="form-h"><h2>ข้อมูลของคุณ</h2><span class="chip">✎ กรอกได้</span></div>
     <p class="hint">กรอกหรือแก้ตัวเลขในช่องกรอบม่วง ผลลัพธ์จะเปลี่ยนทันที</p>
+    <p class="exnote"><i>123</i> ตัวเลขสีจาง = ค่าตัวอย่าง พิมพ์ทับได้เลย</p>
     <label for="P">เงินรวมวันเกษียณ</label>
-    <div class="unit"><input id="P" inputmode="numeric" data-money placeholder="เช่น 5,000,000"><span>บาท</span></div>
+    <div class="unit"><input id="P" inputmode="numeric" data-money data-ex="5000000" placeholder="เช่น 5,000,000"><span>บาท</span></div>
     <div class="row2">
       <div><label for="retire">วันที่เกษียณ</label><input id="retire" type="date"></div>
-      <div><label for="age">อายุปัจจุบัน</label><div class="unit"><input id="age" type="number" min="0" max="120" step="1"><span>ปี</span></div></div>
+      <div><label for="age">อายุปัจจุบัน</label><div class="unit"><input id="age" type="number" min="0" max="120" step="1" data-ex="60"><span>ปี</span></div></div>
     </div>
     <div class="row2">
-      <div><div class="lblrow"><label for="rate">ผลตอบแทนคาดหวัง</label><label class="own" id="rOwnL" hidden><input type="checkbox" id="rOwn"> ใส่เอง</label></div><div class="unit" id="rateBox"><input id="rate" type="number" step="0.1"><span>%/ปี</span></div><p class="rhint" id="rateHint" hidden></p></div>
+      <div><div class="lblrow"><label for="rate">ผลตอบแทนคาดหวัง</label><label class="own" id="rOwnL" hidden><input type="checkbox" id="rOwn"> ใส่เอง</label></div><div class="unit" id="rateBox"><input id="rate" type="number" step="0.1" data-ex="4"><span>%/ปี</span></div><p class="rhint" id="rateHint" hidden></p></div>
       <div><label for="infl">เงินเฟ้อ</label><div class="unit"><input id="infl" type="number" step="0.1"><span>%/ปี</span></div></div>
     </div>
     <div class="lblrow"><label for="W">เงินที่นำออกต่องวด (ค่าเงินวันนี้)</label><label class="own" id="wOwnL" hidden><input type="checkbox" id="wOwn"> ใส่เอง</label></div>
-    <div class="unit" id="wBox"><input id="W" inputmode="numeric" data-money placeholder="เช่น 25,000"><span>บาท</span></div>
+    <div class="unit" id="wBox"><input id="W" inputmode="numeric" data-money data-ex="25000" placeholder="เช่น 25,000"><span>บาท</span></div>
     <p class="rhint" id="wHint" hidden>มาจากรายการค่าใช้จ่ายด้านบน</p>
     <label>รับเงิน</label>
     <div class="seg" id="freq"><button type="button" data-v="Monthly">รายเดือน</button><button type="button" data-v="Annually">รายปี</button></div>
@@ -368,15 +374,15 @@ label.own input{flex:none;width:16px;height:16px;min-height:0;padding:0;accent-c
   <div class="card" style="display:grid;gap:16px">
     <div class="form-h" style="justify-content:space-between;flex-wrap:wrap"><h2>ประเมินผลกระทบจาก SORR · สุ่ม 30 สถานการณ์ (วิกฤต 5 ครั้งใน 40 ปีหลังเกษียณ)</h2><button type="button" class="btn" id="reroll">🎲 สุ่มใหม่</button></div>
     <div class="mini" id="manualRisk">
-      <div><label for="ddIn">ผลตอบแทนปีวิกฤต (Max DD)</label><div class="unit"><input id="ddIn" type="number" step="1"><span>%</span></div></div>
-      <div><label for="sdIn">ความผันผวนของพอร์ต (SD)</label><div class="unit"><input id="sdIn" type="number" step="0.5" min="0"><span>%/ปี</span></div></div>
+      <div><label for="ddIn">ผลตอบแทนปีวิกฤต (Max DD)</label><div class="unit"><input id="ddIn" type="number" step="1" data-ex="-16"><span>%</span></div></div>
+      <div><label for="sdIn">ความผันผวนของพอร์ต (SD)</label><div class="unit"><input id="sdIn" type="number" step="0.5" min="0" data-ex="8"><span>%/ปี</span></div></div>
     </div>
     <p class="note" id="riskNote" style="margin:-6px 0 0"></p>
     <div class="mini">
       <div><label>ผลตอบแทนเฉลี่ย</label><div class="unit"><input id="mcAvg" readonly><span>%/ปี</span></div></div>
       <div><label>ความผันผวนปีปกติ (SD)</label><div class="unit"><input id="mcSd" readonly><span>%/ปี</span></div></div>
       <div><label>ปีวิกฤต (Max DD)</label><div class="unit"><input id="mcDd" readonly><span>%</span></div></div>
-      <div><label for="tgtAge">อยากให้เงินอยู่ถึงอายุ</label><div class="unit"><input id="tgtAge" type="number" step="1"><span>ปี</span></div></div>
+      <div><label for="tgtAge">อยากให้เงินอยู่ถึงอายุ</label><div class="unit"><input id="tgtAge" type="number" step="1" data-ex="85"><span>ปี</span></div></div>
     </div>
     <div class="mc-head" id="mcHead"><span id="mcLab"></span><div class="big" id="mcBig">–</div><p id="mcSub"></p></div>
     <div class="sc" id="mcCards"></div>
@@ -397,16 +403,17 @@ label.own input{flex:none;width:16px;height:16px;min-height:0;padding:0;accent-c
   <div class="pv-grid">
     <form class="card" id="pvf" autocomplete="off" style="background:linear-gradient(180deg,var(--butter),var(--card) 140px)">
       <div class="form-h"><h2>รายได้คงที่หลังเกษียณ</h2><span class="chip">✎ กรอกได้</span></div>
+      <p class="exnote"><i>123</i> ตัวเลขสีจาง = ค่าตัวอย่าง พิมพ์ทับได้เลย</p>
       <p class="hint">เช่น บำนาญหรือเงินที่ได้เท่าเดิมทุกเดือนจนเสียชีวิต ตัวเลขเท่าเดิมแต่ค่าของเงินลดลงทุกปีตามเงินเฟ้อ</p>
       <label for="pvP">รายได้คงที่ต่อเดือน</label>
-      <div class="unit"><input id="pvP" inputmode="numeric" placeholder="เช่น 5,000"><span>บาท</span></div>
+      <div class="unit"><input id="pvP" inputmode="numeric" data-ex="5000" placeholder="เช่น 5,000"><span>บาท</span></div>
       <div class="row2">
-        <div><label for="pvR">อายุเกษียณ</label><div class="unit"><input id="pvR" type="number" step="1"><span>ปี</span></div></div>
-        <div><label for="pvL">อายุขัย</label><div class="unit"><input id="pvL" type="number" step="1"><span>ปี</span></div></div>
+        <div><label for="pvR">อายุเกษียณ</label><div class="unit"><input id="pvR" type="number" step="1" data-ex="60"><span>ปี</span></div></div>
+        <div><label for="pvL">อายุขัย</label><div class="unit"><input id="pvL" type="number" step="1" data-ex="85"><span>ปี</span></div></div>
       </div>
       <label for="pvI">อัตราเงินเฟ้อ</label>
       <div class="unit"><input id="pvI" type="number" step="0.1"><span>%/ปี</span></div>
-      <div id="pvDBox"><label for="pvD">อัตราคิดลด (ผลตอบแทนหลังเกษียณ)</label><div class="unit"><input id="pvD" type="number" step="0.1"><span>%/ปี</span></div></div>
+      <div id="pvDBox"><label for="pvD">อัตราคิดลด (ผลตอบแทนหลังเกษียณ)</label><div class="unit"><input id="pvD" type="number" step="0.1" data-ex="3"><span>%/ปี</span></div></div>
       <div style="display:flex;gap:10px;margin-top:16px"><button type="button" class="btn reset" id="pvReset">↺ ล้างค่า</button></div>
     </form>
     <div class="hero">
@@ -486,7 +493,7 @@ function fillForm() {
   renderLists();
 }
 function renderLists() {
-  $('exp').innerHTML = S.exp.map((e, i) => `<div class="item"><input aria-label="รายการ" placeholder="ชื่อรายการ" data-i="${i}" data-k="0" value="${esc(e[0])}"><input aria-label="บาทต่อเดือน" placeholder="บาท" inputmode="numeric" data-i="${i}" data-k="1" value="${fmt(e[1])}"><button type="button" data-del="${i}" aria-label="ลบ">×</button></div>`).join('');
+  $('exp').innerHTML = S.exp.map((e, i) => `<div class="item"><input aria-label="รายการ" placeholder="ชื่อรายการ" data-i="${i}" data-k="0" value="${esc(e[0])}"><input aria-label="บาทต่อเดือน" placeholder="บาท" inputmode="numeric" data-i="${i}" data-k="1" value="${fmt(e[1])}"${DEF.exp[i] && DEF.exp[i][0] === e[0] ? ` data-ex="${DEF.exp[i][1]}"` : ''}><button type="button" data-del="${i}" aria-label="ลบ">×</button></div>`).join('');
   $('ext').innerHTML = S.ext.length ? S.ext.map((e, i) => `<div class="item"><input aria-label="งวดที่" type="number" min="0" data-i="${i}" data-k="0" value="${esc(e[0])}" placeholder="งวดที่"><input aria-label="จำนวนเงิน" placeholder="บาท" inputmode="numeric" data-i="${i}" data-k="1" value="${fmt(e[1])}"><button type="button" data-del="${i}" aria-label="ลบ">×</button></div>`).join('')
     : '<p class="note" style="margin:0">ยังไม่มีการถอนพิเศษ</p>';
   sumExp();
@@ -780,7 +787,7 @@ let port = { avg: 0, bad: 0, cri: 0, valid: false, sum: 0 };
 function renderRows() {
   $('atb').innerHTML = P2.assets.map((a, i) => `<tr data-i="${i}">
     <td><div class="nmw"><span class="sw" style="background:${a.c}"></span>${a.k ? esc(a.n) : `<input class="nmin" data-f="n" value="${esc(a.n)}" aria-label="ชื่อสินทรัพย์">`}</div></td>
-    <td class="c"><span class="pin w"><input data-f="w" inputmode="decimal" value="${esc(a.w)}" aria-label="สัดส่วน ${esc(a.n)}"><span>%</span></span></td>
+    <td class="c"><span class="pin w"><input data-f="w" inputmode="decimal" value="${esc(a.w)}"${a.k && BASE.find(x => x.k === a.k) ? ` data-ex="${BASE.find(x => x.k === a.k).w}"` : ''} aria-label="สัดส่วน ${esc(a.n)}"><span>%</span></span></td>
     ${a.r.map((v, j) => `<td class="c"><span class="pin"><input data-f="r${j}" inputmode="decimal" value="${esc(v)}" class="${n2(v) < 0 ? 'neg' : ''}" aria-label="${esc(a.n)} ผลตอบแทน${LAB[j]}"><span>%</span></span></td>`).join('')}
     <td class="x">${a.k ? '' : `<button type="button" class="del" data-del="${i}" aria-label="ลบ ${esc(a.n)}">×</button>`}</td></tr>`).join('');
 }
@@ -964,6 +971,7 @@ function setTab(t) {
   $('tabR').hidden = TAB !== 'r'; $('tabW').hidden = TAB !== 'w'; $('tabP').hidden = TAB !== 'p';
   for (const [id, k] of [['tabBtnR', 'r'], ['tabBtnW', 'w'], ['tabBtnP', 'p']]) $(id).setAttribute('aria-selected', TAB === k);
   if (TAB === 'r') rsRun();
+  setTimeout(markAll);
   if (TAB === 'w') { draw(); if (P2.sOn) drawMc(); } else pvRun();
 }
 function pvFill() {
@@ -1074,7 +1082,19 @@ $('rsSend').onclick = () => {
   toast(`ใส่เงินรวมวันเกษียณ ${fmt(S.P)} บาท และเงินเฟ้อ ${pc(S.infl)} ให้แล้ว`);
 };
 
-fillForm(); renderRows(); renderRules(); calcPort(); pvFill(); rsFill(); setTab(TAB);
+
+/* ===== ค่าตัวอย่าง: ช่องที่ยังเป็นค่าตัวอย่างแสดงสีจาง ===== */
+const nrm = v => { const s = String(v ?? '').replace(/,/g, '').trim(); return s === '' ? '' : String(+s); };
+function markEx(el) { if (!el || !el.dataset || el.dataset.ex === undefined) return; el.classList.toggle('ex', !el.readOnly && el.value !== '' && nrm(el.value) === nrm(el.dataset.ex)); }
+function markAll() { for (const el of document.querySelectorAll('input[data-ex]')) markEx(el); }
+document.addEventListener('input', e => setTimeout(() => markEx(e.target)), true);
+document.addEventListener('change', () => setTimeout(markAll), true);
+document.addEventListener('click', () => setTimeout(markAll), true);
+document.addEventListener('focusin', e => { if (e.target.classList && e.target.classList.contains('ex')) setTimeout(() => { try { e.target.select() } catch (x) {} }); });
+new MutationObserver(() => markAll()).observe(document.getElementById('exp'), { childList: true });
+new MutationObserver(() => markAll()).observe(document.getElementById('atb'), { childList: true });
+
+fillForm(); renderRows(); renderRules(); calcPort(); pvFill(); rsFill(); setTab(TAB); markAll();
 }
 </script>
 </body>
